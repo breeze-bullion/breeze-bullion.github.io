@@ -348,4 +348,40 @@ else if(typeof adminLogin=='function')adminLogin();
 else if(!found)alert('Admin Panel കിട്ടിയില്ല');
 };
 document.body.appendChild(ab);
+</script><script>
+var saved=JSON.parse(localStorage.getItem('bb_admin')||'{}');
+var panel=document.createElement('div');
+panel.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10005;display:none;align-items:center;justify-content:center;';
+panel.innerHTML='<div style="background:#fff;width:86vw;max-width:340px;border-radius:14px;padding:20px;box-sizing:border-box;">'
++'<div style="font-weight:bold;font-size:18px;margin-bottom:14px;">⚙️ Admin Panel</div>'
++'<label>GOLD Rate</label><input id="bb_gold" style="width:100%;padding:10px;margin:5px 0 12px;box-sizing:border-box;" value="'+(saved.gold||'')+'">'
++'<label>SILVER Rate</label><input id="bb_silver" style="width:100%;padding:10px;margin:5px 0 12px;box-sizing:border-box;" value="'+(saved.silver||'')+'">'
++'<label>INR Rate</label><input id="bb_inr" style="width:100%;padding:10px;margin:5px 0 12px;box-sizing:border-box;" value="'+(saved.inr||'')+'">'
++'<label>Message</label><textarea id="bb_msg" rows="3" style="width:100%;padding:10px;margin:5px 0 14px;box-sizing:border-box;">'+(saved.msg||'')+'</textarea>'
++'<button id="bb_save" style="width:100%;background:#f5c400;border:0;padding:13px;font-weight:bold;border-radius:9px;">Save</button>'
++'<button id="bb_close" style="width:100%;background:#eee;border:0;padding:11px;margin-top:9px;border-radius:9px;">Close</button></div>';
+document.body.appendChild(panel);
+var msgBar=document.createElement('div');
+msgBar.style.cssText='position:fixed;top:125px;left:0;width:100vw;z-index:9997;background:#fff3cd;color:#5a3a00;font-weight:bold;text-align:center;padding:8px;box-sizing:border-box;display:none;';
+document.body.appendChild(msgBar);
+function bbApply(){
+saved=JSON.parse(localStorage.getItem('bb_admin')||'{}');
+if(saved.msg){msgBar.textContent=saved.msg;msgBar.style.display='block';}else msgBar.style.display='none';
+var dec=[];
+document.querySelectorAll('*').forEach(function(e){
+if(e.children.length)return;
+var t=e.textContent.trim();
+if(saved.gold&&/^\d{4}(\.\d+)?$/.test(t))e.textContent=saved.gold;
+if(/^\d+\.\d{2}$/.test(t))dec.push(e);
+});
+if(saved.silver&&dec[0])dec[0].textContent=saved.silver;
+if(saved.inr&&dec[1])dec[1].textContent=saved.inr;
+}
+setInterval(bbApply,1000);bbApply();
+if(typeof ab!=='undefined')ab.onclick=function(){panel.style.display='flex';};
+document.getElementById('bb_close').onclick=function(){panel.style.display='none';};
+document.getElementById('bb_save').onclick=function(){
+localStorage.setItem('bb_admin',JSON.stringify({gold:document.getElementById('bb_gold').value,silver:document.getElementById('bb_silver').value,inr:document.getElementById('bb_inr').value,msg:document.getElementById('bb_msg').value}));
+panel.style.display='none';bbApply();alert('Saved ✅');
+};
 </script></body></html>
