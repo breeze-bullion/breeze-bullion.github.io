@@ -152,4 +152,18 @@ liveTime.textContent='Updated: '+new Date().toLocaleTimeString();
 }
 loadLive();setInterval(loadLive,10000);
 document.querySelectorAll('.mItem').forEach(m=>{if(m.textContent.includes('Live Rate'))m.onclick=()=>{closeMenu();liveSec.scrollIntoView({behavior:'smooth'})}});
+</script><script>
+let mcxCard=document.createElement('div');
+mcxCard.className='liveCard';
+mcxCard.innerHTML='<div>MCX Gold</div><b id="mcxP">...</b><span id="mcxC"></span>';
+liveSec.querySelector('div').appendChild(mcxCard);
+let oldMcx=null;
+setInterval(()=>{
+let g=parseFloat(goldP.textContent),u=parseFloat(inrP.textContent);
+if(!g||!u)return;
+let m=g*u/3.11035;
+if(oldMcx!=null){let d=m-oldMcx;mcxC.textContent=(d>=0?'+':'')+Math.round(d);mcxC.style.color=d>=0?'#2ecc71':'#e74c3c'}
+mcxP.textContent=Math.round(m).toLocaleString('en-IN');
+oldMcx=m;
+},1000);
 </script></body></html>
