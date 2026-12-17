@@ -42,3 +42,18 @@
 <label>SILVER</label><input id="asil" type="number"><label>LOCAL</label><input id="aloc" type="number">
 <label>MUMBAI</label><input id="amum" type="number"><label>SALEM</label><input id="aslm" type="number">
 <button onclick="saveR()">SAVE + NOTIFICATION</button></div>
+<script>
+var E=function(i){return document.getElementById(i)};
+var DB='https://breeze-bullion-default-rtdb.firebaseio.com';
+var r=JSON.parse(localStorage.getItem('bk2')||'null')||{k22:11700,k18:9580,k14:7495,k9:4786,sil:158,loc:12810,mum:12920,slm:12950};
+var hl={},inr=92.3,prev={},GP=0,SP=42.5,PAX=0,OFF=0,first=true;
+function tr(k,v){if(!hl[k])hl[k]={h:v,l:v};if(v>hl[k].h)hl[k].h=v;if(v<hl[k].l)hl[k].l=v;return hl[k]}
+function col(k,v){var c='g';if(prev[k]!=undefined&&v<prev[k])c='red';prev[k]=v;return c}
+function show(){var d=[['KGSMA/916',r.k22],['AKGSMA/916',r.k22],['TRICHUR/916',r.k22],['KGSDA/916',r.k22],['KJF/916',r.k22],['GOLD 18K',r.k18],['GOLD 14K',r.k14],['GOLD 9K',r.k9],['SILVER',r.sil]],h='';
+d.forEach(function(x){h+='<div class="r r2"><b>'+x[0]+'</b><span class="b">'+x[1]+'</span><span class="g">'+(x[1]*8)+'</span></div>'});
+E('rws').innerHTML=h;
+var L=[['CLT',r.loc],['TCR',r.loc],['EKM',r.loc],['PGT',r.loc],['MUM',r.mum],['CBE',r.mum],['SLM',r.slm],['SILVER/SALEM',154500]];h='';
+L.forEach(function(x){h+='<div class="r r2"><b>'+x[0]+'</b><span></span><span style="text-align:center">0/'+x[1]+'</span></div>'});
+E('loc').innerHTML=h;E('tk').innerText='22K '+r.k22+'/gm 8gm '+(r.k22*8)+' BREEZE ';
+E('a22').value=r.k22;E('a18').value=r.k18;E('a14').value=r.k14;E('a9').value=r.k9;E('asil').value=r.sil;E('aloc').value=r.loc;E('amum').value=r.mum;E('aslm').value=r.slm}
+function setD(){E('dt').innerText=new Date().toLocaleString('en-IN')}
