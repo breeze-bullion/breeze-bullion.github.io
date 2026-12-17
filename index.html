@@ -274,4 +274,14 @@ logoImg.src=c.toDataURL();
 };
 im.src=logoImg.src;
 }
+</script><script>
+document.querySelectorAll('marquee').forEach(function(m){m.style.display='none';if(m.parentElement)m.parentElement.style.display='none';});
+var st=document.createElement('style');
+st.innerHTML='@keyframes bbmove{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}';
+document.head.appendChild(st);
+var yb=document.createElement('div');
+yb.style.cssText='position:fixed;top:125px;left:0;width:100vw;z-index:9998;overflow:hidden;';
+yb.innerHTML='<div style="background:#f5c400;color:#5a3a00;font-weight:bold;padding:5px 0;overflow:hidden;white-space:nowrap;"><span style="display:inline-block;animation:bbmove 12s linear infinite;">Live Market</span></div><div style="background:#ffe27a;color:#5a3a00;font-weight:bold;padding:5px 0;overflow:hidden;white-space:nowrap;"><span style="display:inline-block;animation:bbmove 14s linear infinite;">Welcome to BREEZE BULLION</span></div>';
+document.body.appendChild(yb);
+document.body.style.paddingTop='185px';
 </script></body></html>
