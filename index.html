@@ -284,4 +284,17 @@ yb.style.cssText='position:fixed;top:125px;left:0;width:100vw;z-index:9998;overf
 yb.innerHTML='<div style="background:#f5c400;color:#5a3a00;font-weight:bold;padding:5px 0;overflow:hidden;white-space:nowrap;"><span style="display:inline-block;animation:bbmove 12s linear infinite;">Live Market</span></div><div style="background:#ffe27a;color:#5a3a00;font-weight:bold;padding:5px 0;overflow:hidden;white-space:nowrap;"><span style="display:inline-block;animation:bbmove 14s linear infinite;">Welcome to BREEZE BULLION</span></div>';
 document.body.appendChild(yb);
 document.body.style.paddingTop='185px';
+</script><script>
+var menu=document.createElement('div');
+menu.style.cssText='position:fixed;top:0;left:0;width:82vw;max-width:340px;height:100vh;background:linear-gradient(#6b4a1f,#3a2a12);z-index:10000;transform:translateX(-105%);transition:transform .3s;padding:25px 18px;box-sizing:border-box;color:#fff;box-shadow:4px 0 20px rgba(0,0,0,.5);';
+menu.innerHTML='<div style="text-align:center;color:#f5c400;font-size:22px;font-weight:bold;letter-spacing:2px;margin-bottom:30px;">BREEZE BULLION</div>'
++'<div onclick="bbClose()" style="background:linear-gradient(90deg,#f5c400,#ffe27a);color:#5a3a00;font-weight:bold;padding:14px;border-radius:10px;margin-bottom:18px;">🏠&nbsp; Home</div>'
++'<div onclick="bbClose()" style="font-weight:bold;padding:14px;">📊&nbsp; Live Rate</div>'
++'<div onclick="bbClose()" style="font-weight:bold;padding:14px;">📈&nbsp; Technical Analysis</div>'
++'<div onclick="bbClose()" style="font-weight:bold;padding:14px;">💬&nbsp; Messages</div>'
++'<div onclick="bbClose()" style="font-weight:bold;padding:14px;">📰&nbsp; News</div>';
+document.body.appendChild(menu);
+function bbClose(){menu.style.transform='translateX(-105%)';window.scrollTo(0,0);}
+if(typeof yb!=='undefined'){yb.style.cursor='pointer';yb.onclick=function(){menu.style.transform='translateX(0)';};}
+document.addEventListener('click',function(e){if(menu.style.transform=='translateX(0px)'&&!menu.contains(e.target)&&!yb.contains(e.target))bbClose();});
 </script></body></html>
