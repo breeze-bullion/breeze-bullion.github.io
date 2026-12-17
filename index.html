@@ -297,4 +297,12 @@ document.body.appendChild(menu);
 function bbClose(){menu.style.transform='translateX(-105%)';window.scrollTo(0,0);}
 if(typeof yb!=='undefined'){yb.style.cursor='pointer';yb.onclick=function(){menu.style.transform='translateX(0)';};}
 document.addEventListener('click',function(e){if(menu.style.transform=='translateX(0px)'&&!menu.contains(e.target)&&!yb.contains(e.target))bbClose();});
+</script><script>
+if(typeof yb!=='undefined')yb.style.display='none';
+document.body.style.paddingTop='130px';
+var hb=document.createElement('div');
+hb.innerHTML='☰';
+hb.style.cssText='position:fixed;top:38px;right:18px;z-index:10001;color:#f5c400;font-size:34px;font-weight:bold;cursor:pointer;';
+hb.onclick=function(){menu.style.transform='translateX(0)';};
+document.body.appendChild(hb);
 </script></body></html>
