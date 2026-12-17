@@ -186,4 +186,12 @@ document.body.appendChild(goldMenu);
 </script><script>
 let logoImg=document.querySelector('header img')||document.querySelector('img');
 if(logoImg) logoImg.style.marginLeft='55px';
+</script><script>
+if(logoImg){
+logoImg.style.marginLeft='0';
+logoImg.style.position='fixed';
+logoImg.style.top='6px';
+logoImg.style.right='55px';
+logoImg.style.zIndex='9998';
+}
 </script></body></html>
