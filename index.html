@@ -161,9 +161,13 @@ let oldMcx=null;
 setInterval(()=>{
 let g=parseFloat(goldP.textContent),u=parseFloat(inrP.textContent);
 if(!g||!u)return;
-let m=g*u/3.11035;
+let m=g*u/3.11035*1.158;
 if(oldMcx!=null){let d=m-oldMcx;mcxC.textContent=(d>=0?'+':'')+Math.round(d);mcxC.style.color=d>=0?'#2ecc71':'#e74c3c'}
 mcxP.textContent=Math.round(m).toLocaleString('en-IN');
 oldMcx=m;
 },1000);
+</script><script>
+document.querySelectorAll('button,div,span,a').forEach(e=>{
+if(e.children.length==0 && e.textContent.trim()=='☰') e.style.display='none';
+});
 </script></body></html>
