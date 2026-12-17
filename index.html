@@ -233,4 +233,15 @@ nh2.innerHTML='<div style="position:absolute;left:12px;top:65px;color:#ffd700;fo
 document.body.appendChild(nh2);
 document.body.style.paddingTop='170px';
 if(logoImg){nh2.appendChild(logoImg);logoImg.style.cssText='position:absolute;width:105px;height:auto;left:37%;top:8px;transform:translateX(-50%);';}
+</script><script>
+if(typeof nh2!=='undefined'){
+nh2.style.height='125px';
+document.body.style.paddingTop='125px';
+var ct=nh2.children[1];
+ct.style.width='45%';ct.style.right='4px';ct.style.top='35px';ct.style.fontSize='10px';ct.style.wordBreak='break-all';
+if(logoImg)logoImg.style.left='32%';
+}
+document.querySelectorAll('div,p,span,a').forEach(function(e){
+if(e.textContent.indexOf('breeze.sms@gmail.com')>-1 && !nh2.contains(e) && e.children.length<3)e.style.display='none';
+});
 </script></body></html>
