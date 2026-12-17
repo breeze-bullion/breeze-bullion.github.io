@@ -170,4 +170,11 @@ oldMcx=m;
 document.querySelectorAll('button,div,span,a').forEach(e=>{
 if(e.children.length==0 && e.textContent.trim()=='☰') e.style.display='none';
 });
+</script><script>
+let menuBtns=[...document.querySelectorAll('button,a')].filter(e=>{
+let r=e.getBoundingClientRect();
+return r.left<80 && r.top<120 && r.width>0;
+});
+menuBtns.sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top);
+if(menuBtns.length>1) menuBtns[0].style.display='none';
 </script></body></html>
