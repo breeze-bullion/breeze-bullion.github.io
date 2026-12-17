@@ -333,4 +333,19 @@ if(adm){
 document.body.appendChild(adm);
 adm.style.cssText='position:fixed;bottom:15px;right:15px;z-index:10002;background:#f5c400;color:#5a3a00;font-weight:bold;padding:10px 18px;border-radius:20px;display:block;cursor:pointer;';
 }
+</script><script>
+var ab=document.createElement('div');
+ab.innerHTML='⚙️ Admin';
+ab.style.cssText='position:fixed;bottom:15px;right:15px;z-index:10002;background:#f5c400;color:#5a3a00;font-weight:bold;padding:10px 18px;border-radius:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3);';
+ab.onclick=function(){
+var found=false;
+document.querySelectorAll('[id*="admin" i],[class*="admin" i]').forEach(function(e){
+if(e!==ab){e.style.display='block';e.style.visibility='visible';e.style.zIndex='10003';found=true;}
+});
+if(typeof openAdmin=='function')openAdmin();
+else if(typeof showAdmin=='function')showAdmin();
+else if(typeof adminLogin=='function')adminLogin();
+else if(!found)alert('Admin Panel കിട്ടിയില്ല');
+};
+document.body.appendChild(ab);
 </script></body></html>
