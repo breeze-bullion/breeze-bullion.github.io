@@ -57,3 +57,21 @@ L.forEach(function(x){h+='<div class="r r2"><b>'+x[0]+'</b><span></span><span st
 E('loc').innerHTML=h;E('tk').innerText='22K '+r.k22+'/gm 8gm '+(r.k22*8)+' BREEZE ';
 E('a22').value=r.k22;E('a18').value=r.k18;E('a14').value=r.k14;E('a9').value=r.k9;E('asil').value=r.sil;E('aloc').value=r.loc;E('amum').value=r.mum;E('aslm').value=r.slm}
 function setD(){E('dt').innerText=new Date().toLocaleString('en-IN')}
+function render(){if(!GP)return;
+var mg=Math.round(GP*inr/31.1035*10*1.155),ms=Math.round(SP*inr/31.1035*1000*1.18);
+var it=[['GOLD SPOT',GP-.29,GP,tr('g',GP),2],['SILVER SPOT',SP-.02,SP,tr('s',SP),2],['INR SPOT',inr-.05,inr,tr('i',inr),2],['GOLD (FEB)',mg-37,mg,tr('mg',mg),0],['SILVER (MAR)',ms-70,ms,tr('ms',ms),0]],h='';
+it.forEach(function(x){var c=col(x[0],x[2]);h+='<div class="r"><b>'+x[0]+'</b><span class="'+c+'">'+x[1].toFixed(x[4])+'</span><span class="'+c+'">'+x[2].toFixed(x[4])+'</span><span class="hl"><span class="hi">'+x[3].h.toFixed(x[4])+'</span><br><span class="lo">'+x[3].l.toFixed(x[4])+'</span></span></div>'});
+E('spt').innerHTML=h;
+var base=Math.round(GP*inr/31.1035*10*1.181)+300,sr=Math.round(SP*inr/31.1035*1000*1.205);
+var R=[['THRISSUR/995',base],['CALICUT/995',base],['KOCHI/995',base],['TRIVANDRUM/995',base],['MUMBAI/995',base-110],['BANGALORE/999',base+570],['CHENNAI/999',base+680],['SILVER/SALEM',sr]];h='';
+R.forEach(function(x){var y=tr(x[0],x[1]),c=col(x[0],x[1]);h+='<div class="r r2"><b>'+x[0]+'</b><span class="'+c+'">'+x[1]+'</span><span class="hl"><span class="hi">'+y.h+'</span><br><span class="lo">'+y.l+'</span></span></div>'});
+E('rtg').innerHTML=h}
+async function load(){try{
+var g=await(await fetch('https://api.gold-api.com/price/XAU')).json();
+if(PAX)OFF=g.price-PAX; else GP=g.price;
+var s=await(await fetch('https://api.gold-api.com/price/XAG')).json();SP=s.price;
+var f=await(await fetch('https://open.er-api.com/v6/latest/USD')).json();inr=f.rates.INR;
+render()}catch(e){}}
+function live(){var ws=new WebSocket('wss://stream.binance.com:9443/ws/paxgusdt@trade');
+ws.onmessage=function(e){var d=JSON.parse(e.data);PAX=+d.p;GP=PAX+OFF;render()};
+ws.onclose=function(){setTimeout(live,3000)}}
