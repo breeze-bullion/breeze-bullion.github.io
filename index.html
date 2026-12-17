@@ -96,4 +96,32 @@ if(res.ok)alert('Saved ✅ എല്ലാവർക്കും Rate മാറ�
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 show();setD();fetchRates();load();live();
 setInterval(fetchRates,15000);setInterval(load,60000);setInterval(setD,1000);
+</script><div id="menuBtn" onclick="openMenu()">☰</div>
+<div id="sideMenu">
+<div class="mHead">BREEZE<br><span>LIVE MARKET</span><b onclick="closeMenu()">✕</b></div>
+<div class="mItem" onclick="closeMenu()">🏠 Home</div>
+<div class="mItem" onclick="closeMenu()">📈 Live Rate</div>
+<div class="mItem" onclick="closeMenu()">💱 Forex</div>
+<div class="mItem" onclick="closeMenu()">📊 Technical Analysis</div>
+<div class="mItem" onclick="closeMenu()">📅 E-Calender</div>
+<div class="mItem" onclick="showNews()">💬 Messages</div>
+<div class="mItem" onclick="showNews()">📰 News</div>
+<div class="mItem" onclick="closeMenu()">📞 Contact</div>
+<div id="newsBox"><h3>📰 News</h3><p>ഇവിടെ ന്യൂസ് എഴുതാം</p></div>
+</div>
+<div id="menuBg" onclick="closeMenu()"></div>
+<style>
+#menuBtn{position:fixed;top:8px;left:12px;z-index:9999;color:#fff;font-size:30px;cursor:pointer}
+#sideMenu{position:fixed;top:0;left:-290px;width:280px;height:100%;background:#fff;z-index:10000;transition:.3s;overflow:auto;box-shadow:2px 0 15px #0008;font-family:sans-serif}
+.mHead{background:linear-gradient(#6b3a12,#3d2008);color:#f5c542;font-size:26px;font-weight:bold;padding:22px;position:relative}
+.mHead span{font-size:14px;letter-spacing:3px;color:#fff}
+.mHead b{position:absolute;right:16px;top:14px;color:#fff;font-size:22px;cursor:pointer}
+.mItem{padding:17px 22px;font-size:18px;border-bottom:1px solid #eee;cursor:pointer;color:#222}
+#newsBox{display:none;margin:16px;padding:16px;background:#fff8e6;border:1px solid #f5c542;border-radius:12px;color:#222}
+#menuBg{display:none;position:fixed;inset:0;background:#0008;z-index:9998}
+</style>
+<script>
+function openMenu(){sideMenu.style.left='0';menuBg.style.display='block'}
+function closeMenu(){sideMenu.style.left='-290px';menuBg.style.display='none'}
+function showNews(){newsBox.style.display='block';newsBox.scrollIntoView()}
 </script></body></html>
