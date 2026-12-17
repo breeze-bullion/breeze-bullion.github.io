@@ -1,0 +1,96 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>BREEZE BULLION</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#3b2d1a">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#f3f3f3;padding-bottom:20px}
+.top{background:#3b2d1a;text-align:center;padding:14px;position:relative}
+.mob{position:absolute;right:10px;top:10px;color:#fff;font-size:12px;font-weight:700}
+.logo{font-size:34px;color:#d4af37;font-weight:900;letter-spacing:3px;margin-top:24px}.sub{color:#d4af37;letter-spacing:3px}
+.tick{background:#f5d76e;font-weight:800;padding:10px;overflow:hidden;white-space:nowrap}
+.tick span{display:inline-block;animation:s 14s linear infinite}@keyframes s{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.bar{display:flex;justify-content:space-between;align-items:center;background:#fff;margin:10px;padding:10px;border-radius:12px;font-weight:700}
+.ic{width:50px;height:50px;border-radius:50%;background:#d4af37;display:flex;align-items:center;justify-content:center;font-size:22px;text-decoration:none}
+.h{background:#3b2d1a;color:#fff;margin:10px;border-radius:10px;padding:13px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:5px;font-weight:900;font-size:13px}
+.h2{grid-template-columns:1.3fr 1fr 1fr}.hg{background:#078a1e;grid-template-columns:1.3fr 1fr 1fr}
+.r{background:#fff;margin:7px 10px;border-radius:10px;padding:9px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:5px;align-items:center;font-weight:700;font-size:13px}
+.r2{grid-template-columns:1.3fr 1fr 1fr}.g{background:#078a1e;color:#fff;text-align:center;padding:10px 2px;border-radius:8px}
+.red{background:#e53935;color:#fff;text-align:center;padding:10px 2px;border-radius:8px}
+.b{background:#3b2d1a;color:#fff;text-align:center;padding:11px 2px;border-radius:8px}
+.hl{text-align:right}.hi{color:green}.lo{color:red}
+.btn{display:block;margin:12px;border-radius:30px;padding:15px;text-align:center;font-weight:800;text-decoration:none;border:0;width:calc(100% - 24px);font-size:16px}
+.wa{background:#25D366;color:#fff}.cl{background:#d4af37;color:#000}.nt{background:#3b2d1a;color:#f5d76e}
+.adm{background:#ddd;text-align:center;padding:10px;margin:12px;border-radius:10px}
+#adm{display:none;background:#fff;margin:12px;padding:15px;border-radius:14px}
+#adm input{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px}
+#adm label{font-size:12px;font-weight:700}
+#adm button{width:100%;padding:12px;background:#3b2d1a;color:#f5d76e;border:0;border-radius:9px;font-weight:800}
+</style></head><body>
+<div class="top"><div class="mob">9074 232130</div><div class="logo">♛ BREEZE</div><div class="sub">BULLION</div></div>
+<div class="tick"><span id="tk"></span></div>
+<div class="bar"><a class="ic" href="tel:+919074232130">📞</a><span id="dt"></span><a class="ic" href="https://wa.me/919074232130">💬</a></div>
+<button class="btn nt" onclick="enableNoti()">🔔 NOTIFICATION ON ചെയ്യൂ</button>
+<div class="h"><span>SPOT</span><span>BUY</span><span>SELL</span><span style="text-align:right">H/L</span></div><div id="spt"></div>
+<div class="h h2"><span>GOLD RATE</span><span>1GM</span><span>8GM</span></div><div id="rws"></div>
+<div class="h h2"><span>LOCAL BULLION</span><span></span><span>SELL</span></div><div id="loc"></div>
+<div class="h hg"><span>BULLION RTGS</span><span style="text-align:center">SELL</span><span style="text-align:right">H/L</span></div><div id="rtg"></div>
+<a class="btn wa" href="https://wa.me/919074232130">💬 WHATSAPP</a>
+<a class="btn cl" href="tel:+919074232130">📞 CALL 90742 32130</a>
+<div class="adm" onclick="document.getElementById('adm').style.display='block'">Admin - Rate</div>
+<div id="adm"><input id="p1" type="password" placeholder="Password">
+<label>22K</label><input id="a22" type="number"><label>18K</label><input id="a18" type="number">
+<label>14K</label><input id="a14" type="number"><label>9K</label><input id="a9" type="number">
+<label>SILVER</label><input id="asil" type="number"><label>LOCAL</label><input id="aloc" type="number">
+<label>MUMBAI</label><input id="amum" type="number"><label>SALEM</label><input id="aslm" type="number">
+<button onclick="saveR()">SAVE + NOTIFICATION</button></div>
+<script>
+var E=function(i){return document.getElementById(i)};
+var DBS=['https://breeze-bullion-default-rtdb.asia-southeast1.firebasedatabase.app','https://breeze-bullion-default-rtdb.firebaseio.com'];
+var DB=DBS[0];
+var r=JSON.parse(localStorage.getItem('bk2')||'null')||{k22:11700,k18:9580,k14:7495,k9:4786,sil:158,loc:12810,mum:12920,slm:12950};
+var hl={},inr=92.3,prev={},GP=0,SP=42.5,PAX=0,OFF=0,first=true;
+function tr(k,v){if(!hl[k])hl[k]={h:v,l:v};if(v>hl[k].h)hl[k].h=v;if(v<hl[k].l)hl[k].l=v;return hl[k]}
+function col(k,v){var c='g';if(prev[k]!=undefined&&v<prev[k])c='red';prev[k]=v;return c}
+function show(){var d=[['KGSMA/916',r.k22],['AKGSMA/916',r.k22],['TRICHUR/916',r.k22],['KGSDA/916',r.k22],['KJF/916',r.k22],['GOLD 18K',r.k18],['GOLD 14K',r.k14],['GOLD 9K',r.k9],['SILVER',r.sil]],h='';
+d.forEach(function(x){h+='<div class="r r2"><b>'+x[0]+'</b><span class="b">'+x[1]+'</span><span class="g">'+(x[1]*8)+'</span></div>'});
+E('rws').innerHTML=h;
+var L=[['CLT',r.loc],['TCR',r.loc],['EKM',r.loc],['PGT',r.loc],['MUM',r.mum],['CBE',r.mum],['SLM',r.slm],['SILVER/SALEM',154500]];h='';
+L.forEach(function(x){h+='<div class="r r2"><b>'+x[0]+'</b><span></span><span style="text-align:center">0/'+x[1]+'</span></div>'});
+E('loc').innerHTML=h;E('tk').innerText='22K '+r.k22+'/gm 8gm '+(r.k22*8)+' BREEZE ';
+E('a22').value=r.k22;E('a18').value=r.k18;E('a14').value=r.k14;E('a9').value=r.k9;E('asil').value=r.sil;E('aloc').value=r.loc;E('amum').value=r.mum;E('aslm').value=r.slm}
+function setD(){E('dt').innerText=new Date().toLocaleString('en-IN')}
+function render(){if(!GP)return;
+var mg=Math.round(GP*inr/31.1035*10*1.155),ms=Math.round(SP*inr/31.1035*1000*1.18);
+var it=[['GOLD SPOT',GP-.29,GP,tr('g',GP),2],['SILVER SPOT',SP-.02,SP,tr('s',SP),2],['INR SPOT',inr-.05,inr,tr('i',inr),2],['GOLD (FEB)',mg-37,mg,tr('mg',mg),0],['SILVER (MAR)',ms-70,ms,tr('ms',ms),0]],h='';
+it.forEach(function(x){var c=col(x[0],x[2]);h+='<div class="r"><b>'+x[0]+'</b><span class="'+c+'">'+x[1].toFixed(x[4])+'</span><span class="'+c+'">'+x[2].toFixed(x[4])+'</span><span class="hl"><span class="hi">'+x[3].h.toFixed(x[4])+'</span><br><span class="lo">'+x[3].l.toFixed(x[4])+'</span></span></div>'});
+E('spt').innerHTML=h;
+var base=Math.round(GP*inr/31.1035*10*1.181)+300,sr=Math.round(SP*inr/31.1035*1000*1.205);
+var R=[['THRISSUR/995',base],['CALICUT/995',base],['KOCHI/995',base],['TRIVANDRUM/995',base],['MUMBAI/995',base-110],['BANGALORE/999',base+570],['CHENNAI/999',base+680],['SILVER/SALEM',sr]];h='';
+R.forEach(function(x){var y=tr(x[0],x[1]),c=col(x[0],x[1]);h+='<div class="r r2"><b>'+x[0]+'</b><span class="'+c+'">'+x[1]+'</span><span class="hl"><span class="hi">'+y.h+'</span><br><span class="lo">'+y.l+'</span></span></div>'});
+E('rtg').innerHTML=h}
+async function load(){try{
+var g=await(await fetch('https://api.gold-api.com/price/XAU')).json();
+if(PAX)OFF=g.price-PAX; else GP=g.price;
+var s=await(await fetch('https://api.gold-api.com/price/XAG')).json();SP=s.price;
+var f=await(await fetch('https://open.er-api.com/v6/latest/USD')).json();inr=f.rates.INR;
+render()}catch(e){}}
+function live(){var ws=new WebSocket('wss://stream.binance.com:9443/ws/paxgusdt@trade');
+ws.onmessage=function(e){var d=JSON.parse(e.data);PAX=+d.p;GP=PAX+OFF;render()};
+ws.onclose=function(){setTimeout(live,3000)}}
+async function fetchRates(){for(var i=0;i<DBS.length;i++){try{
+var res=await fetch(DBS[i]+'/rates.json?t='+Date.now());var d=await res.json();
+if(d&&d.k22){DB=DBS[i];var old=r.k22;r=d;localStorage.setItem('bk2',JSON.stringify(r));show();
+if(!first&&old!=r.k22)notify(r);first=false;return}}catch(e){}}first=false}
+function notify(d){if(Notification.permission!='granted')return;
+var t='BREEZE BULLION Rate മാറി',b='22K: '+d.k22+'/gm | 8gm: '+(d.k22*8);
+if(navigator.serviceWorker&&navigator.serviceWorker.controller){navigator.serviceWorker.ready.then(function(reg){reg.showNotification(t,{body:b,icon:'icon.png'})})}
+else new Notification(t,{body:b})}
+async function enableNoti(){var p=await Notification.requestPermission();
+if(p=='granted'){alert('Notification ON ആയി ✅');notify(r)}else alert('Allow അമർത്തണം')}
+async function saveR(){if(E('p1').value!='breeze123')return alert('Wrong Password');
+r={k22:+E('a22').value,k18:+E('a18').value,k14:+E('a14').value,k9:+E('a9').value,sil:+E('asil').value,loc:+E('aloc').value,mum:+E('amum').value,slm:+E('aslm').value,time:Date.now()};
+localStorage.setItem('bk2',JSON.stringify(r));show();
+try{await fetch(DB+'/rates.json',{method:'PUT',body:JSON.stringify(r)});alert('Saved ✅ എല്ലാവർക്കും Rate മാറും')}catch(e){alert('Internet പ്രശ്നം, വീണ്ടും SAVE ചെയ്യൂ')}}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+show();setD();fetchRates();load();live();
+setInterval(fetchRates,15000);setInterval(load,60000);setInterval(setD,1000);
+</script></body></html>
