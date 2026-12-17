@@ -317,4 +317,11 @@ e.style.cursor='pointer';
 e.onclick=function(ev){ev.stopPropagation();menu.style.transform='translateX(0)';};
 }
 });
+</script><script>
+var cands=[];
+document.querySelectorAll('div,section').forEach(function(e){
+if(e.textContent.includes('Live Rate')&&e.textContent.includes('USDINR')&&e.textContent.includes('MCX'))cands.push(e);
+});
+cands.sort(function(a,b){return a.offsetHeight-b.offsetHeight;});
+if(cands[0])cands[0].style.display='none';
 </script></body></html>
