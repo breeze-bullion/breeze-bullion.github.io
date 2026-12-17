@@ -310,4 +310,11 @@ if(typeof hb!=='undefined')hb.style.display='none';
 </script><script>
 document.querySelectorAll('.tick').forEach(function(e){e.style.display='none';});
 document.querySelectorAll('body > div').forEach(function(e){if(e.textContent.trim()=='☰')e.remove();});
+</script><script>
+document.querySelectorAll('*').forEach(function(e){
+if(e.children.length==0 && e.textContent.trim()=='☰'){
+e.style.cursor='pointer';
+e.onclick=function(ev){ev.stopPropagation();menu.style.transform='translateX(0)';};
+}
+});
 </script></body></html>
