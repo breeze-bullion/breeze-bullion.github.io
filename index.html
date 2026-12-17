@@ -257,4 +257,21 @@ if(logoImg){
 logoImg.style.mixBlendMode='screen';
 logoImg.style.filter='brightness(1.15) contrast(1.1)';
 }
+</script><script>
+if(logoImg){
+logoImg.style.mixBlendMode='normal';
+logoImg.style.filter='none';
+var im=new Image();
+im.onload=function(){
+var c=document.createElement('canvas');c.width=im.width;c.height=im.height;
+var x=c.getContext('2d');x.drawImage(im,0,0);
+var d=x.getImageData(0,0,c.width,c.height),p=d.data;
+for(var i=0;i<p.length;i+=4){
+if(p[i+1]<85)p[i+3]=0;
+}
+x.putImageData(d,0,0);
+logoImg.src=c.toDataURL();
+};
+im.src=logoImg.src;
+}
 </script></body></html>
