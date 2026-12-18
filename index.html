@@ -464,3 +464,4 @@ fetch('https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(''https://wo
 .then(r=>r.text()).then(t=>alert(t.slice(0,900))).catch(e=>alert(e));
  }; </script></body></html>
 <script>alert('TEST2')</script>
+<script>var k=localStorage.getItem('bbk')||prompt('API Key');localStorage.setItem('bbk',k);fetch('https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent('https://workspace.nebulaapi.com/gold_price?city=Kozhikode&level=retail'),{headers:{'x-api-key':k}}).then(r=>r.text()).then(t=>alert(t.slice(0,300))).catch(e=>alert('ERR '+e))</script>
