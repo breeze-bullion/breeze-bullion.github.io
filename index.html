@@ -86,6 +86,7 @@ function notify(d){if(Notification.permission!='granted')return;
 var t='BREEZE BULLION Rate മാറി',b='22K: '+d.k22+'/gm | 8gm: '+(d.k22*8);
 if(navigator.serviceWorker){navigator.serviceWorker.ready.then(function(reg){reg.showNotification(t,{body:b})})}
 else new Notification(t,{body:b})}
+  <div style="background:#fff;padding:10px"><input id="bbk" placeholder="Key paste cheyyu" style="width:65%;padding:12px;font-size:16px"><button onclick="localStorage.setItem('bbk',document.getElementById('bbk').value.trim());this.textContent='SAVED'" style="padding:12px">SAVE</button></div>
 async function enableNoti(){var p=await Notification.requestPermission();
 if(p=='granted'){alert('Notification ON ആയി ✅');notify(r)}else alert('Allow അമർത്തണം')}
 async function saveR(){if(E('p1').value!='breeze123')return alert('Wrong Password');
