@@ -468,3 +468,4 @@ fetch('https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(''https://wo
 <script>fetch('https://workspace.nebulaapi.com/gold_price?city=Kozhikode&level=retail',{headers:{'x-api-key':localStorage.getItem('bbk')}}).then(r=>r.text()).then(t=>alert('DIR '+t.slice(0,300))).catch(e=>alert('DIR ERR '+e))</script>
 <script>fetch('https://corsproxy.io/?url='+encodeURIComponent('https://workspace.nebulaapi.com/gold_price?city=Kozhikode&level=retail'),{headers:{'x-api-key':localStorage.getItem('bbk')}}).then(r=>r.text()).then(t=>alert('P2 '+t.slice(0,300))).catch(e=>alert('P2 ERR '+e))</script>
 <script>fetch('https://api.allorigins.win/raw?url='+encodeURIComponent('https://workspace.nebulaapi.com/gold_price?city=Kozhikode&level=retail&x-api-key='+localStorage.getItem('bbk'))).then(r=>r.text()).then(t=>alert('P3 '+t.slice(0,300))).catch(e=>alert('P3 ERR '+e))</script>
+<script>anchor();setInterval(anchor,60000)</script>
