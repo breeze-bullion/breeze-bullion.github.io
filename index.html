@@ -459,7 +459,7 @@ localStorage.setItem('bb_rates',JSON.stringify(o));
 bbPanel2.style.display='none';bbApplyRates();bbApplyLocal();alert('Saved ✅');
 };
   </script><script>
-document.onclick=function(){document.onclick=null;var bbKey=prompt('API Key Paste 46');
+document.onclick=function(){document.onclick=null;var bbKey=localStorage.getItem('bbk')//('API');
 fetch('https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(''https://workspace.nebulaapi.com/gold_pricey?city=Kozhikode&level=retail'),{headers:{'x-api-key':bbKey}})
 .then(r=>r.text()).then(t=>alert(t.slice(0,900))).catch(e=>alert(e));
  }; </script></body></html>
