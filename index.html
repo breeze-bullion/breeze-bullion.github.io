@@ -71,7 +71,7 @@ R.forEach(function(x){var y=tr(x[0],x[1]),c=col(x[0],x[1]);h+='<div class="r r2"
 E('rtg').innerHTML=h}
 async function load(){try{
 var g=await(await fetch('https://api.gold-api.com/price/XAU')).json();
-if(PAX)OFF=g.price-PAX; else GP=g.price;
+GP=g.price;if(PAX)OFF
 var s=await(await fetch('https://api.gold-api.com/price/XAG')).json();SP=s.price;
 var f=await(await fetch('https://open.er-api.com/v6/latest/USD')).json();inr=f.rates.INR;
 render()}catch(e){}}
@@ -468,4 +468,4 @@ fetch('https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(''https://wo
 <script>fetch('https://workspace.nebulaapi.com/gold_price?city=Kozhikode&level=retail',{headers:{'x-api-key':localStorage.getItem('bbk')}}).then(r=>r.text()).then(t=>alert('DIR '+t.slice(0,300))).catch(e=>alert('DIR ERR '+e))</script>
 <script>fetch('https://corsproxy.io/?url='+encodeURIComponent('https://workspace.nebulaapi.com/gold_price?city=Kozhikode&level=retail'),{headers:{'x-api-key':localStorage.getItem('bbk')}}).then(r=>r.text()).then(t=>alert('P2 '+t.slice(0,300))).catch(e=>alert('P2 ERR '+e))</script>
 <script>fetch('https://api.allorigins.win/raw?url='+encodeURIComponent('https://workspace.nebulaapi.com/gold_price?city=Kozhikode&level=retail&x-api-key='+localStorage.getItem('bbk'))).then(r=>r.text()).then(t=>alert('P3 '+t.slice(0,300))).catch(e=>alert('P3 ERR '+e))</script>
-<script>anchor();setInterval(anchor,60000)</script>
+<script>load();setInterval(load,60000)</script>
