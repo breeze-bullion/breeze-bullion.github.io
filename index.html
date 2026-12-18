@@ -421,4 +421,40 @@ bbLabels.forEach(function(l,i){o[l]=document.getElementById('bb_r'+i).value;});
 localStorage.setItem('bb_rates',JSON.stringify(o));
 bbPanel.style.display='none';bbApplyRates();alert('Saved ✅');
 };
+</script><script>
+var bbLocal=['CLT','TCR','EKM','PGT','MUM','CBE','SLM','SILVER/SALEM'];
+var bbAll=bbLabels.concat(bbLocal);
+var bbPanel2=document.createElement('div');
+bbPanel2.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10007;display:none;align-items:center;justify-content:center;';
+var bbH='<div style="background:#fff;width:88vw;max-width:350px;max-height:88vh;overflow:auto;border-radius:14px;padding:20px;box-sizing:border-box;"><div style="font-weight:bold;font-size:18px;margin-bottom:12px;">⚙️ Rate മാറ്റുക</div>';
+bbAll.forEach(function(l,i){bbH+='<label>'+l+'</label><input id="bb_a'+i+'" type="number" style="width:100%;padding:10px;margin:4px 0 10px;box-sizing:border-box;" value="'+(bbRates[l]||'')+'">';});
+bbH+='<label>Message</label><textarea id="bb_amsg" rows="2" style="width:100%;padding:10px;margin:4px 0 12px;box-sizing:border-box;">'+(bbRates.msg||'')+'</textarea>'
++'<button id="bb_asave" style="width:100%;background:#f5c400;border:0;padding:13px;font-weight:bold;border-radius:9px;">Save</button>'
++'<button id="bb_aclose" style="width:100%;background:#eee;border:0;padding:11px;margin-top:9px;border-radius:9px;">Close</button></div>';
+bbPanel2.innerHTML=bbH;document.body.appendChild(bbPanel2);
+function bbApplyLocal(){
+bbRates=JSON.parse(localStorage.getItem('bb_rates')||'{}');
+bbLocal.forEach(function(l){
+if(!bbRates[l])return;
+document.querySelectorAll('*').forEach(function(e){
+if(e.children.length||e.textContent.trim()!==l)return;
+var row=e;
+for(var k=0;k<5&&row;k++){
+var done=false;
+row.querySelectorAll('*').forEach(function(x){if(!x.children.length&&/^\d+\/\d+$/.test(x.textContent.trim())){x.textContent='0/'+bbRates[l];done=true;}});
+if(done)break;
+row=row.parentElement;
+}
+});
+});
+}
+setInterval(bbApplyLocal,1000);
+if(typeof ab!=='undefined')ab.onclick=function(){bbPanel2.style.display='flex';};
+document.getElementById('bb_aclose').onclick=function(){bbPanel2.style.display='none';};
+document.getElementById('bb_asave').onclick=function(){
+var o={msg:document.getElementById('bb_amsg').value};
+bbAll.forEach(function(l,i){o[l]=document.getElementById('bb_a'+i).value;});
+localStorage.setItem('bb_rates',JSON.stringify(o));
+bbPanel2.style.display='none';bbApplyRates();bbApplyLocal();alert('Saved ✅');
+};
 </script></body></html>
