@@ -384,4 +384,41 @@ document.getElementById('bb_save').onclick=function(){
 localStorage.setItem('bb_admin',JSON.stringify({gold:document.getElementById('bb_gold').value,silver:document.getElementById('bb_silver').value,inr:document.getElementById('bb_inr').value,msg:document.getElementById('bb_msg').value}));
 panel.style.display='none';bbApply();alert('Saved ✅');
 };
+</script><script>
+var bbLabels=['KGSMA/916','AKGSMA/916','TRICHUR/916','KGSDA/916','KJF/916','GOLD 18K','GOLD 14K','GOLD 9K','SILVER'];
+var bbRates=JSON.parse(localStorage.getItem('bb_rates')||'{}');
+var bbPanel=document.createElement('div');
+bbPanel.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10006;display:none;align-items:center;justify-content:center;';
+var bbHtml='<div style="background:#fff;width:88vw;max-width:350px;max-height:88vh;overflow:auto;border-radius:14px;padding:20px;box-sizing:border-box;"><div style="font-weight:bold;font-size:18px;margin-bottom:12px;">⚙️ Rate മാറ്റുക</div>';
+bbLabels.forEach(function(l,i){bbHtml+='<label>'+l+' (1 gram)</label><input id="bb_r'+i+'" type="number" style="width:100%;padding:10px;margin:4px 0 10px;box-sizing:border-box;" value="'+(bbRates[l]||'')+'">';});
+bbHtml+='<label>Message</label><textarea id="bb_rmsg" rows="2" style="width:100%;padding:10px;margin:4px 0 12px;box-sizing:border-box;">'+(bbRates.msg||'')+'</textarea>'
++'<button id="bb_rsave" style="width:100%;background:#f5c400;border:0;padding:13px;font-weight:bold;border-radius:9px;">Save</button>'
++'<button id="bb_rclose" style="width:100%;background:#eee;border:0;padding:11px;margin-top:9px;border-radius:9px;">Close</button></div>';
+bbPanel.innerHTML=bbHtml;document.body.appendChild(bbPanel);
+function bbApplyRates(){
+bbRates=JSON.parse(localStorage.getItem('bb_rates')||'{}');
+bbLabels.forEach(function(l){
+if(!bbRates[l])return;
+document.querySelectorAll('*').forEach(function(e){
+if(e.children.length||e.textContent.trim()!==l)return;
+var row=e;
+for(var k=0;k<5&&row;k++){
+var nums=[];
+row.querySelectorAll('*').forEach(function(x){if(!x.children.length&&/^\d+$/.test(x.textContent.trim()))nums.push(x);});
+if(nums.length>=2){nums[0].textContent=bbRates[l];nums[1].textContent=bbRates[l]*8;break;}
+row=row.parentElement;
+}
+});
+});
+if(typeof msgBar!=='undefined'){if(bbRates.msg){msgBar.textContent=bbRates.msg;msgBar.style.display='block';}else msgBar.style.display='none';}
+}
+setInterval(bbApplyRates,1000);
+if(typeof ab!=='undefined')ab.onclick=function(){bbPanel.style.display='flex';};
+document.getElementById('bb_rclose').onclick=function(){bbPanel.style.display='none';};
+document.getElementById('bb_rsave').onclick=function(){
+var o={msg:document.getElementById('bb_rmsg').value};
+bbLabels.forEach(function(l,i){o[l]=document.getElementById('bb_r'+i).value;});
+localStorage.setItem('bb_rates',JSON.stringify(o));
+bbPanel.style.display='none';bbApplyRates();alert('Saved ✅');
+};
 </script></body></html>
