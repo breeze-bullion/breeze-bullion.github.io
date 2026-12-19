@@ -475,3 +475,4 @@ bbPanel2.style.display='none';bbApplyRates();bbApplyLocal();alert('Saved ✅');
 <script>for(var i=1;i<10000;i++)clearInterval(i);setInterval(()=>{document.body.style.background='skyblue'},200)</script>
 <script>for(var i=1;i<10000;i++)clearInterval(i);setInterval(()=>{document.body.style.background='pink'},200)</script>
 <script>setInterval(()=>{document.querySelectorAll('input').forEach(e=>{if(e.placeholder.includes('Key')){e.style.display='none';if(e.nextElementSibling)e.nextElementSibling.style.display='none'}})},200)</script>
+<script>setInterval(()=>{document.querySelectorAll('input').forEach(e=>{if(e.placeholder.includes('Key')&&e.parentElement)e.parentElement.style.display='none'})},200)</script>
