@@ -996,3 +996,21 @@ fetch('https://breeze-bullion-default-rtdb.firebaseio.com/users/'+m+'.json',{met
 .then(function(){document.getElementById('ae').textContent='✅ Saved: '+m;});
 };}
 </script>
+<script>
+var lg=localStorage.getItem('bb_login');
+if(lg&&location.hash!='#adduser'){
+fetch('https://breeze-bullion-default-rtdb.firebaseio.com/users/'+lg+'.json')
+.then(r=>r.json()).then(function(v){
+if(!v){localStorage.removeItem('bb_login');location.reload();}
+});}
+if(location.hash=='#blockuser'){
+var b=document.createElement('div');
+b.style.cssText='position:fixed;inset:0;z-index:100000;background:#111;color:#ff6666;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px';
+b.innerHTML='<h2>Block User</h2><input id="bm" type="tel" placeholder="Mobile Number" style="width:100%;max-width:320px;padding:14px;border-radius:10px;font-size:17px"><button id="bb2" style="width:100%;max-width:320px;padding:14px;border-radius:10px;background:#ff4444;color:#fff;border:none;font-weight:bold">BLOCK / DELETE</button><div id="be"></div>';
+document.body.appendChild(b);
+document.getElementById('bb2').onclick=function(){
+var m=document.getElementById('bm').value.trim();
+fetch('https://breeze-bullion-default-rtdb.firebaseio.com/users/'+m+'.json',{method:'DELETE'})
+.then(function(){document.getElementById('be').textContent='🚫 Blocked: '+m;});
+};}
+</script>
