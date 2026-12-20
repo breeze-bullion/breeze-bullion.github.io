@@ -938,3 +938,13 @@ break;
 }
 },700);
 </script>
+<script>
+setInterval(function(){
+if(document.getElementById('mynotif6'))return;
+var d=document.createElement('button');d.id='mynotif6';
+d.textContent='🔔 Notification ON ചെയ്യൂ';
+d.onclick=function(){Notification.requestPermission()};
+d.style.cssText='position:absolute;top:108px;right:12px;background:#ffd700;border:0;padding:6px 12px;border-radius:20px;font-weight:bold;z-index:99999';
+document.body.appendChild(d);
+},700);
+</script>
