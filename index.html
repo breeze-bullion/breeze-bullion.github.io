@@ -549,3 +549,23 @@ db.ref("content").once("value",s=>{var v=s.val()||{};am.value=v.messages||"";an.
 document.getElementById("as").onclick=function(){db.ref("content").set({messages:am.value,news:an.value,technical:at.value}).then(()=>_al("Saved! Ellarkkum kanam.")).catch(e=>_al("Error: "+e.message))};
 }
 </script>
+<script>
+var CU="https://breeze-bullion-default-rtdb.firebaseio.com/content.json",CC={};
+fetch(CU).then(r=>r.json()).then(v=>{if(v)CC=v});
+var ov2=document.createElement("div");
+ov2.style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:99999;padding:20px";
+ov2.innerHTML='<div style="background:#111;color:#fff;border:1px solid gold;border-radius:12px;padding:20px;max-width:500px;margin:60px auto"><h3 id="ovt2" style="color:gold"></h3><p id="ovb2" style="white-space:pre-wrap"></p><button id="ovc2" style="background:gold;border:0;padding:10px 20px;border-radius:8px;font-weight:bold">Close</button></div>';
+document.body.appendChild(ov2);
+document.getElementById("ovc2").onclick=()=>ov2.style.display="none";
+var _al2=window.alert;
+window.alert=function(m){m=String(m);var k=m.includes("Messages")?"messages":m.includes("News")?"news":m.includes("Technical")?"technical":null;
+if(k){fetch(CU).then(r=>r.json()).then(v=>{CC=v||{};document.getElementById("ovt2").textContent=k=="messages"?"💬 Messages":k=="news"?"📰 News":"📊 Technical Analysis";document.getElementById("ovb2").textContent=CC[k]||"Udane varum...";ov2.style.display="block"});return}_al2(m)};
+if(location.hash.includes("admin")){
+var p2=document.createElement("div");
+p2.style="position:fixed;left:10px;right:10px;bottom:10px;background:#111;color:#fff;border:1px solid gold;border-radius:12px;padding:15px;z-index:99998";
+p2.innerHTML='<b style="color:gold">Messages / News / Technical</b><textarea id="am2" placeholder="Messages" style="width:100%;height:45px;margin:5px 0"></textarea><textarea id="an2" placeholder="News" style="width:100%;height:45px;margin:5px 0"></textarea><textarea id="at2" placeholder="Technical Analysis" style="width:100%;height:45px;margin:5px 0"></textarea><button id="as2" style="background:gold;border:0;padding:10px;border-radius:8px;font-weight:bold;width:100%">Save &amp; Publish</button>';
+document.body.appendChild(p2);
+fetch(CU).then(r=>r.json()).then(v=>{v=v||{};am2.value=v.messages||"";an2.value=v.news||"";at2.value=v.technical||""});
+document.getElementById("as2").onclick=function(){fetch(CU,{method:"PUT",body:JSON.stringify({messages:am2.value,news:an2.value,technical:at2.value})}).then(r=>_al2(r.ok?"Saved! Ellarkkum kanam.":"Error "+r.status)).catch(e=>_al2("Error: "+e.message))};
+}
+</script>
