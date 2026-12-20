@@ -1,0 +1,11 @@
+<pre id="x" style="font-size:16px;white-space:pre-wrap">Loading...</pre>
+<script>
+fetch('index.html?x='+Date.now()).then(r=>r.text()).then(t=>{
+var out='';
+['Technical','Messages','News','localStorage'].forEach(function(k){
+var i=0,c=0;
+while(c<3){i=t.indexOf(k,i);if(i<0)break;out+=k+': '+t.substring(i-200,i+300)+'\n---\n';i+=k.length;c++;}
+});
+document.getElementById('x').textContent=out;
+});
+</script>
