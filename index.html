@@ -984,3 +984,15 @@ else document.getElementById('le').textContent='Number / Password thettaanu';
 });};
 }
 </script>
+<script>
+if(location.hash=='#adduser'){
+var a=document.createElement('div');
+a.style.cssText='position:fixed;inset:0;z-index:100000;background:#111;color:#d4af37;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px';
+a.innerHTML='<h2>Add User</h2><input id="am" type="tel" placeholder="Friend Mobile Number" style="width:100%;max-width:320px;padding:14px;border-radius:10px;font-size:17px"><input id="ap" placeholder="Password kodukkuka" style="width:100%;max-width:320px;padding:14px;border-radius:10px;font-size:17px"><button id="ab" style="width:100%;max-width:320px;padding:14px;border-radius:10px;background:#d4af37;border:none;font-weight:bold">SAVE USER</button><div id="ae"></div>';
+document.body.appendChild(a);
+document.getElementById('ab').onclick=function(){
+var m=document.getElementById('am').value.trim(),p=document.getElementById('ap').value;
+fetch('https://breeze-bullion-default-rtdb.firebaseio.com/users/'+m+'.json',{method:'PUT',body:JSON.stringify(p)})
+.then(function(){document.getElementById('ae').textContent='✅ Saved: '+m;});
+};}
+</script>
