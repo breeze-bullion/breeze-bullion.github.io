@@ -1,1 +1,1 @@
-{"name":"BREEZE BULLION","short_name":"BREEZE","start_url":"/","display":"standalone","background_color":"#3b2d1a","theme_color":"#3b2d1a","icons":[{"src":"https://cdn-icons-png.flaticon.com/512/744/744922.png","sizes":"512x512","type":"image/png"}]}
+{"name":"BREEZE BULLION","short_name":"BREEZE","start_url":"./","display":"standalone","background_color":"#0a0a0a","theme_color":"#0a0a0a","icons":[{"src":"logo.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
