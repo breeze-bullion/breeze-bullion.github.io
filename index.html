@@ -7,6 +7,36 @@
 setInterval(function(){
 fetch('https://breeze-bullion-default-rtdb.firebaseio.com/content.json')
 .then(r=>r.json()).then(c=>{window._news=c&&c.news?c.news:''});
+document.querySelectorAll('*').forEach(function(e){
+var t=e.textContent.trim();
+if((t.indexOf('SAVE READY')>-1||t.indexOf('NOTIFICATION ON')>-1) && t.length<40 && !e.classList.contains('scrollnews')){
+e.classList.add('scrollnews');
+e.innerHTML='<span>📰 '+(window._news||'')+'</span>';
+}
+});
+if(!document.getElementById('mynotif4')){
+var all=document.querySelectorAll('*');
+for(var i=0;i<all.length;i++){
+var t=all[i].textContent.trim();
+if(t.indexOf('breeze.sms@gmail.com')>-1 && t.length<40){
+var d=document.createElement('div');d.id='mynotif4';
+d.innerHTML='<button onclick="Notification.requestPermission()" style="background:#ffd700;border:0;padding:6px 12px;border-radius:20px;font-weight:bold">🔔 Notification ON ചെയ്യൂ</button>';
+d.style.textAlign='right';d.style.marginTop='6px';
+all[i].appendChild(d);
+break;
+}
+}
+}
+},700);
+</script><style>
+.scrollnews{overflow:hidden!important;white-space:nowrap!important}
+.scrollnews span{display:inline-block;animation:nscroll3 10s linear infinite;color:#ffd700}
+@keyframes nscroll3{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+</style>
+<script>
+setInterval(function(){
+fetch('https://breeze-bullion-default-rtdb.firebaseio.com/content.json')
+.then(r=>r.json()).then(c=>{window._news=c&&c.news?c.news:''});
 document.querySelectorAll('div,button,p,span').forEach(function(e){
 var t=e.textContent.trim();
 if(t.indexOf('SAVE READY')>-1 && t.length<30){
