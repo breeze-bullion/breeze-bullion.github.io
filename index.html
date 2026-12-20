@@ -580,3 +580,17 @@ fetch("https://breeze-bullion-default-rtdb.firebaseio.com/content.json").then(r=
 document.getElementById("as3").onclick=function(){fetch("https://breeze-bullion-default-rtdb.firebaseio.com/content.json",{method:"PUT",body:JSON.stringify({messages:am3.value,news:an3.value,technical:at3.value})}).then(r=>alert(r.ok?"Saved! Ellarkkum kanam.":"Error "+r.status))};
 }},1000);
 </script>
+<script>
+setInterval(function(){
+var p=document.getElementById("p3");
+if(p&&!document.getElementById("p3x")){
+var x=document.createElement("button");x.id="p3x";x.textContent="✕ Close";
+x.style="float:right;background:#333;color:#fff;border:0;padding:6px 12px;border-radius:8px";
+x.onclick=function(){p.style.display="none";
+var o=document.createElement("button");o.textContent="💬 Messages";
+o.style="position:fixed;right:10px;bottom:10px;background:gold;border:0;padding:10px;border-radius:8px;font-weight:bold;z-index:999999";
+o.onclick=function(){p.style.display="block";o.remove()};
+document.documentElement.appendChild(o)};
+p.prepend(x);
+}},1000);
+</script>
