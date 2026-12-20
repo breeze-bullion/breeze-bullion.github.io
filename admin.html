@@ -1,6 +1,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>body{font-family:sans-serif;padding:15px}input,textarea{width:100%;padding:12px;margin:5px 0 15px;box-sizing:border-box}button{width:100%;padding:15px;background:#b8860b;color:#fff;border:0;font-size:18px;margin-bottom:20px}label{font-weight:bold}</style>
-<h2>Admin</h2>
+<script>
+document.documentElement.style.display = 'none';
+if (sessionStorage.getItem('bb_admin') !== '1') {
+  var p = prompt('Admin Password');
+  if (p === '1234') {
+    sessionStorage.setItem('bb_admin', '1');
+    document.documentElement.style.display = '';
+  } else {
+    document.documentElement.style.display = '';
+    document.body.innerHTML = '<h2 style="font-family:sans-serif;text-align:center;margin-top:80px">Access Denied</h2>';
+    throw new Error('Access denied');
+  }
+} else {
+  document.documentElement.style.display = '';
+}
+</script><h2>Admin</h2>
 <label>Password</label><input id="p1" type="password" placeholder="Password">
 <label>22K</label><input id="a22" type="number">
 <label>18K</label><input id="a18" type="number">
