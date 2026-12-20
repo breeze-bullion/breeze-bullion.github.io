@@ -1,7 +1,6 @@
 <pre id="x" style="font-size:14px;white-space:pre-wrap">Loading...</pre>
 <script>
 fetch('index.html?x='+Date.now()).then(r=>r.text()).then(t=>{
-let d=new DOMParser().parseFromString(t,'text/html');
-x.textContent=d.getElementById('adm').innerHTML;
+x.textContent='plabel count: '+(t.split('plabel').length-1)+'\n\n'+t.substring(0,900);
 });
 </script>
