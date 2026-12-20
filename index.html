@@ -594,3 +594,10 @@ document.documentElement.appendChild(o)};
 p.prepend(x);
 }},1000);
 </script>
+<script>
+var _oa=window.alert,_lt=0;
+window.alert=function(m){
+var n=Date.now();
+if(n-_lt>10000){_lt=n;_oa(m)}
+};
+</script>
