@@ -1,4 +1,26 @@
+<style>
+#newsbar{display:none!important}
+.scrollnews{overflow:hidden!important;white-space:nowrap!important}
+.scrollnews span{display:inline-block;padding-left:100%;animation:nscroll2 15s linear infinite;color:#ffd700}
+@keyframes nscroll2{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+</style>
 <script>
+setInterval(function(){
+var els=document.querySelectorAll('div,button,p,h1,h2,h3');
+for(var i=0;i<els.length;i++){
+if(els[i].textContent.trim().indexOf('SAVE READY')>-1 && els[i].children.length<3){
+els[i].classList.add('scrollnews');
+els[i].innerHTML='<span id="newstxt2">Loading...</span>';
+fetch('https://breeze-bullion-default-rtdb.firebaseio.com/content.json')
+.then(r=>r.json()).then(c=>{
+var t=document.getElementById('newstxt2');
+if(t)t.textContent='📰 '+(c&&c.news?c.news:'');
+});
+break;
+}
+}
+},500);
+</script><script>
 setInterval(function(){
 var a=document.getElementById('adm');
 if(!a||document.getElementById('plabel'))return;
