@@ -1,0 +1,11 @@
+<pre id="x" style="font-size:16px;white-space:pre-wrap">Loading...</pre>
+<script>
+fetch('index.html?x='+Date.now()).then(r=>r.text()).then(t=>{
+var out='';
+['function saveR','function showNews','newsBox','DB+'].forEach(function(k){
+var i=t.indexOf(k);
+out+=k+': '+(i<0?'illa':t.substring(i,i+900))+'\n---\n';
+});
+document.getElementById('x').textContent=out;
+});
+</script>
