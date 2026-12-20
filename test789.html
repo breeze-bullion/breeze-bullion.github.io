@@ -1,0 +1,7 @@
+<pre id="x" style="font-size:18px;white-space:pre-wrap">Loading...</pre>
+<script>
+fetch('index.html?x='+Date.now()).then(r=>r.text()).then(t=>{
+var i=t.indexOf('Wrong Password');
+document.getElementById('x').textContent=t.substring(i-600,i+200);
+});
+</script>
