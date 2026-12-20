@@ -1,0 +1,7 @@
+<pre id="x" style="font-size:16px;white-space:pre-wrap">Loading...</pre>
+<script>
+fetch('index.html?x='+Date.now()).then(r=>r.text()).then(t=>{
+var i=t.indexOf('DB=');
+document.getElementById('x').textContent=t.substring(i-100,i+300);
+});
+</script>
