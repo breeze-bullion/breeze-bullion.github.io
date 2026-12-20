@@ -526,3 +526,26 @@ bbPanel2.style.display='none';bbApplyRates();bbApplyLocal();alert('Saved ✅');
 <script>let _p=window.prompt,_c=null,_t=0;window.prompt=(m,d)=>{if(m&&m.includes('Password')&&Date.now()-_t<5000)return _c;_c=_p(m,d);_t=Date.now();return _c}</script>
 <script>let _a=window.alert;window.alert=m=>{if(['Thudangi','File kandu','Rate save aayi'].includes(m)||String(m).startsWith('Token length')||String(m).startsWith('Status:'))return;_a(m)}</script>
 <script>let _p2=window.prompt,_c2=null,_t2=0;window.prompt=(m,d)=>{if(String(m).toLowerCase().includes('password')&&_c2&&Date.now()-_t2<120000)return _c2;_c2=_p2(m,d);_t2=Date.now();return _c2}</script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script>
+firebase.initializeApp({apiKey:"AIzaSyDjynJkaXZNI-k7EgKHfQFaFHuTcLg7K5w",authDomain:"breeze-bullion.firebaseapp.com",databaseURL:"https://breeze-bullion-default-rtdb.firebaseio.com",projectId:"breeze-bullion",messagingSenderId:"223784038415",appId:"1:223784038415:web:e6101520d5a17205f7f37a"});
+var db=firebase.database(),C={messages:"",news:"",technical:""};
+db.ref("content").on("value",s=>{if(s.val())C=s.val()});
+var ov=document.createElement("div");
+ov.style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:99999;padding:20px";
+ov.innerHTML='<div style="background:#111;color:#fff;border:1px solid gold;border-radius:12px;padding:20px;max-width:500px;margin:60px auto"><h3 id="ovt" style="color:gold"></h3><p id="ovb" style="white-space:pre-wrap"></p><button onclick="this.closest(\'div\').parentNode.style.display=\'none\'" style="background:gold;border:0;padding:10px 20px;border-radius:8px;font-weight:bold">Close</button></div>';
+document.body.appendChild(ov);
+var _al=window.alert;
+window.alert=function(m){m=String(m);var k=m.includes("Messages")?"messages":m.includes("News")?"news":m.includes("Technical")?"technical":null;
+if(k){document.getElementById("ovt").textContent=k=="messages"?"💬 Messages":k=="news"?"📰 News":"📊 Technical Analysis";
+document.getElementById("ovb").textContent=C[k]||"Udane varum...";ov.style.display="block";return}_al(m)};
+if(location.hash.includes("admin")){
+var p=document.createElement("div");
+p.style="position:fixed;left:10px;right:10px;bottom:10px;background:#111;color:#fff;border:1px solid gold;border-radius:12px;padding:15px;z-index:99998";
+p.innerHTML='<b style="color:gold">Messages / News / Technical</b><textarea id="am" placeholder="Messages" style="width:100%;height:50px;margin:5px 0"></textarea><textarea id="an" placeholder="News" style="width:100%;height:50px;margin:5px 0"></textarea><textarea id="at" placeholder="Technical Analysis" style="width:100%;height:50px;margin:5px 0"></textarea><button id="as" style="background:gold;border:0;padding:10px 20px;border-radius:8px;font-weight:bold;width:100%">Save &amp; Publish</button>';
+document.body.appendChild(p);
+db.ref("content").once("value",s=>{var v=s.val()||{};am.value=v.messages||"";an.value=v.news||"";at.value=v.technical||""});
+document.getElementById("as").onclick=function(){db.ref("content").set({messages:am.value,news:an.value,technical:at.value}).then(()=>_al("Saved! Ellarkkum kanam.")).catch(e=>_al("Error: "+e.message))};
+}
+</script>
