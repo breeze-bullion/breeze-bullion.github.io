@@ -1,1 +1,17 @@
 <h1 style="font-size:60px;color:red">HELLO ADMIN</h1>
+<h1 style="font-size:40px">Cache clearing...</h1>
+<script>
+(async function(){
+if('serviceWorker' in navigator){
+var r=await navigator.serviceWorker.getRegistrations();
+for(var i=0;i<r.length;i++) await r[i].unregister();
+}
+if(window.caches){
+var k=await caches.keys();
+for(var i=0;i<k.length;i++) await caches.delete(k[i]);
+}
+localStorage.clear();
+sessionStorage.clear();
+document.body.innerHTML='<h1 style="font-size:40px;color:green">DONE</h1><a href="/?v=200" style="font-size:40px">Open Site</a>';
+})();
+</script>
