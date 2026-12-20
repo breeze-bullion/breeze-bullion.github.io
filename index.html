@@ -1,4 +1,29 @@
-<style>
+<div id="cbox" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#111;color:#fff;z-index:2147483646;padding:70px 20px;box-sizing:border-box;overflow:auto">
+<button onclick="cbox.style.display='none'" style="float:right;font-size:22px">✕</button>
+<h2 id="ctitle" style="color:#f5c542"></h2>
+<p id="ctext" style="font-size:18px;white-space:pre-wrap;line-height:1.6"></p>
+</div>
+<script>
+var _c={tech:'',msg:'',news:''};
+window.addEventListener('load',function(){
+fetch(DB+'/content.json?x='+Date.now()).then(r=>r.json()).then(d=>{if(d)_c=d;}).catch(e=>{});
+var a=document.getElementById('adm');
+if(a){a.innerHTML+='<h3>Technical Analysis</h3><textarea id="ctech" style="width:95%;height:80px;font-size:16px"></textarea><h3>Messages</h3><textarea id="cmsg" style="width:95%;height:80px;font-size:16px"></textarea><h3>News</h3><textarea id="cnews" style="width:95%;height:80px;font-size:16px"></textarea><br><button onclick="saveC()" style="padding:14px;font-size:18px;width:95%">SAVE CONTENT</button>';
+setTimeout(function(){ctech.value=_c.tech||'';cmsg.value=_c.msg||'';cnews.value=_c.news||'';},1500);}
+});
+function saveC(){
+if(document.getElementById('p').value!='breeze123')return alert('Wrong Password');
+_c={tech:ctech.value,msg:cmsg.value,news:cnews.value};
+fetch(DB+'/content.json',{method:'PUT',body:JSON.stringify(_c)}).then(r=>alert(r.ok?'Saved ✅':'Save error '+r.status));
+}
+document.addEventListener('click',function(e){
+var t=e.target.textContent||'';
+var k=t.includes('Technical')?'tech':t.includes('Messages')?'msg':t.trim()=='📰 News'?'news':'';
+if(k&&!e.target.closest('#adm')){e.preventDefault();e.stopPropagation();
+ctitle.textContent=t.trim();ctext.textContent=_c[k]||'Update udane varum.';
+cbox.style.display='block';}
+},true);
+</script><style>
 html body #adm{display:none!important}
 html body #adm:target{display:block!important;position:fixed!important;top:0!important;left:0!important;width:100%!important;background:#fff!important;z-index:2147483647!important;padding:20px!important}
 </style><style>
