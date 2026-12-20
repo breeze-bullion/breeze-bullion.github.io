@@ -620,3 +620,13 @@ b.onclick=function(){location.hash="admin";location.reload()};
 document.body.appendChild(b);
 }},1000);
 </script>
+<script>
+setInterval(function(){
+if(!document.getElementById("admBtn3")){
+var b=document.createElement("button");
+b.id="admBtn3";b.textContent="🔐 Admin";
+b.style.cssText="position:fixed!important;left:10px!important;top:45%!important;width:130px!important;height:55px!important;background:red!important;color:#fff!important;border-radius:10px!important;font-size:20px!important;font-weight:bold!important;z-index:2147483647!important;display:block!important";
+b.onclick=function(){location.hash="admin";location.reload()};
+document.body.appendChild(b);
+}},1000);
+</script>
