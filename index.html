@@ -1,4 +1,15 @@
 <script>
+setInterval(function(){
+document.querySelectorAll('button').forEach(function(b){
+if(b.textContent.includes('SAVE CONTENT'))b.onclick=function(){
+if(document.getElementById('p').value!='1234')return alert('Wrong Password');
+var d={tech:ctech.value,msg:cmsg.value,news:cnews.value};
+fetch('https://breeze-bullion-default-rtdb.firebaseio.com/content.json',{method:'PUT',body:JSON.stringify(d)})
+.then(r=>alert(r.ok?'Saved ✅':'Error '+r.status)).catch(e=>alert('Error '+e));
+};
+});
+},1000);
+</script><script>
 window.addEventListener('load',function(){
 window.saveC=function(){
 if(document.getElementById('p').value!='1234')return alert('Wrong Password');
