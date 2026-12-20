@@ -601,3 +601,12 @@ var n=Date.now();
 if(n-_lt>10000){_lt=n;_oa(m)}
 };
 </script>
+<script>
+if(!document.getElementById("admBtn")){
+var b=document.createElement("button");
+b.id="admBtn";b.textContent="🔐 Admin";
+b.style="position:fixed;left:10px;bottom:10px;background:#111;color:gold;border:1px solid gold;padding:10px 14px;border-radius:8px;font-weight:bold;z-index:999999";
+b.onclick=function(){location.hash="admin";location.reload()};
+document.documentElement.appendChild(b);
+}
+</script>
