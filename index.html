@@ -1024,3 +1024,14 @@ fetch('https://breeze-bullion-default-rtdb.firebaseio.com/users/'+m+'.json',{met
 .then(function(){document.getElementById('be').textContent='🚫 Blocked: '+m;});
 };}
 </script>
+<script>
+if(location.hash=='#admin'){
+var x=document.createElement('div');
+x.style.cssText='position:fixed;inset:0;z-index:100001;background:#111;color:#d4af37;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px';
+x.innerHTML='<h2>Admin Password</h2><input id="xp" type="password" placeholder="Password" style="width:100%;max-width:320px;padding:14px;border-radius:10px;font-size:17px"><button id="xb" style="width:100%;max-width:320px;padding:14px;border-radius:10px;background:#d4af37;border:none;font-weight:bold">OPEN</button><div id="xe" style="color:#ff6666"></div>';
+document.body.appendChild(x);
+document.getElementById('xb').onclick=function(){
+if(document.getElementById('xp').value=='2306')x.remove();
+else document.getElementById('xe').textContent='Password thettaanu';
+};}
+</script>
