@@ -1,5 +1,23 @@
 <script>
 setInterval(function(){
+var a=document.getElementById('adm');
+if(!a||document.getElementById('plabel'))return;
+a.childNodes.forEach(function(n){
+if(n.nodeType==3&&['22K','18K','14K','9K','SILVER','LOCAL','MUMBAI','SLM'].includes(n.textContent.trim()))n.textContent='';
+});
+var L={p1:'Password',a22:'22K',a18:'18K',a14:'14K',a9:'9K',asil:'SILVER',aloc:'LOCAL',amum:'MUMBAI',aslm:'SLM'};
+Object.keys(L).forEach(function(id){
+var e=document.getElementById(id);if(!e)return;
+var s=document.createElement('div');
+s.id=id=='p1'?'plabel':'';
+s.textContent=L[id];
+s.style.cssText='font-weight:bold;margin-top:12px';
+e.parentNode.insertBefore(s,e);
+e.style.width='100%';
+});
+},500);
+</script><script>
+setInterval(function(){
 document.querySelectorAll('button').forEach(function(b){
 if(b.textContent.includes('NOTIFICATION')){
 b.textContent='SAVE READY ✅';
