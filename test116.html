@@ -1,6 +1,11 @@
-<pre id="x" style="font-size:16px;white-space:pre-wrap">Loading...</pre>
+<pre id="x" style="font-size:18px;white-space:pre-wrap">Loading...</pre>
 <script>
 fetch('index.html?x='+Date.now()).then(r=>r.text()).then(t=>{
-x.textContent='p1 count: '+(t.split('p1').length-1)+'\n\nMukalil ullathu:\n'+t.substring(0,700);
+let d=new DOMParser().parseFromString(t,'text/html');
+let s='';
+d.querySelectorAll('input,textarea').forEach(e=>{
+s+=e.tagName+' id='+(e.id||'illa')+' type='+(e.type||'')+' placeholder='+(e.placeholder||'')+'\n';
+});
+x.textContent=s;
 });
 </script>
