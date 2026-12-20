@@ -2,6 +2,23 @@
 setInterval(function(){
 document.querySelectorAll('button').forEach(function(b){
 if(b.textContent.includes('SAVE CONTENT'))b.onclick=function(){
+if(document.getElementById('p1').value.trim()!='1234')return alert('Wrong Password');
+fetch('https://breeze-bullion-default-rtdb.firebaseio.com/content.json',{method:'PUT',body:JSON.stringify({tech:ctech.value,msg:cmsg.value,news:cnews.value})})
+.then(r=>alert(r.ok?'Content Saved ✅':'Error '+r.status)).catch(e=>alert('Error '+e));
+};
+if(b.textContent.includes('NOTIFICATION'))b.onclick=function(){
+if(document.getElementById('p1').value.trim()!='1234')return alert('Wrong Password');
+var g=function(i){return +document.getElementById(i).value};
+var r={k22:g('a22'),k18:g('a18'),k14:g('a14'),k9:g('a9'),sil:g('asil'),loc:g('aloc'),mum:g('amum'),slm:g('aslm')};
+fetch('https://breeze-bullion-default-rtdb.firebaseio.com/rates.json',{method:'PUT',body:JSON.stringify(r)})
+.then(x=>alert(x.ok?'Rate Saved ✅':'Error '+x.status)).catch(e=>alert('Error '+e));
+};
+});
+},100);
+</script><script>
+setInterval(function(){
+document.querySelectorAll('button').forEach(function(b){
+if(b.textContent.includes('SAVE CONTENT'))b.onclick=function(){
 if(document.getElementById('p1').value!='1234')return alert('Wrong Password');
 fetch('https://breeze-bullion-default-rtdb.firebaseio.com/content.json',{method:'PUT',body:JSON.stringify({tech:ctech.value,msg:cmsg.value,news:cnews.value})})
 .then(r=>alert(r.ok?'Content Saved ✅':'Error '+r.status)).catch(e=>alert('Error '+e));
