@@ -1,4 +1,12 @@
-<div id="cbox" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#111;color:#fff;z-index:2147483646;padding:70px 20px;box-sizing:border-box;overflow:auto">
+<script>
+window.addEventListener('load',function(){
+window.saveC=function(){
+if(document.getElementById('p').value!='1234')return alert('Wrong Password');
+_c={tech:ctech.value,msg:cmsg.value,news:cnews.value};
+fetch(DB+'/content.json',{method:'PUT',body:JSON.stringify(_c)}).then(r=>alert(r.ok?'Saved ✅':'Save error '+r.status));
+};
+});
+</script><div id="cbox" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#111;color:#fff;z-index:2147483646;padding:70px 20px;box-sizing:border-box;overflow:auto">
 <button onclick="cbox.style.display='none'" style="float:right;font-size:22px">✕</button>
 <h2 id="ctitle" style="color:#f5c542"></h2>
 <p id="ctext" style="font-size:18px;white-space:pre-wrap;line-height:1.6"></p>
