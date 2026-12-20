@@ -954,3 +954,14 @@ var d=document.getElementById('mynotif7');
 if(d){d.style.fontSize='18px';d.style.padding='12px 20px';}
 },500);
 </script>
+<script>
+setInterval(function(){
+fetch('https://breeze-bullion-default-rtdb.firebaseio.com/content.json')
+.then(r=>r.json()).then(c=>{
+var news='📰 '+(c&&c.news?c.news:'');
+document.querySelectorAll('.scrollnews span').forEach(function(s){
+if(s.textContent!=news)s.textContent=news;
+});
+});
+},1000);
+</script>
