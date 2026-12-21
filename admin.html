@@ -37,7 +37,7 @@ fetch(DB+'rates.json').then(r=>r.json()).then(r=>{if(r){a22.value=r.k22||'';a18.
 fetch(DB+'content.json').then(r=>r.json()).then(c=>{if(c){ctech.value=c.tech||'';cmsg.value=c.msg||'';cnews.value=c.news||'';}});
 function ok(){if(p1.value.trim()!='1234'){alert('Wrong Password');return false;}return true;}
 function saveR(){if(!ok())return;var g=i=>+document.getElementById(i).value;
-fetch(DB+'rates.json',{method:'PUT',body:JSON.stringify({k22:g('a22'),k18:g('a18'),k14:g('a14'),k9:g('a9'),sil:g('asil'),loc:g('aloc'),mum:g('amum'),slm:g('aslm')})})
+fetch(DB+'rates.json',{method:'PUT',body:JSON.stringify({k22:g('a22'),k18:g('a18'),k14:g('a14'),k9:g('a9'),sil:g('asil'),clt:g('aclt'),loc:g('aloc'),mum:g('amum'),slm:g('aslm',cbe:g('acbe'),che:g('ache'),mys:g('amys'),hyd:g('ahyd'))})})
 .then(r=>alert(r.ok?'Rate Saved ✅':'Error '+r.status));}
 function saveC(){if(!ok())return;
 fetch(DB+'content.json',{method:'PUT',body:JSON.stringify({tech:ctech.value,msg:cmsg.value,news:cnews.value})})
