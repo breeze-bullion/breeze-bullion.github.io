@@ -1143,3 +1143,27 @@ a[g+1].textContent=LG[0].toFixed(2);a[g+2].textContent=LG[1].toFixed(2);
 a[s+1].textContent=LS[0].toFixed(2);a[s+2].textContent=LS[1].toFixed(2);
 },300);
 </script>
+<script>
+let LG2=0,LS2=0;
+let ws2=new WebSocket('wss://fstream.binance.com/stream?streams=xauusdt@bookTicker/xagusdt@bookTicker');
+ws2.onmessage=e=>{
+let d=JSON.parse(e.data).data;
+if(d.s=='XAUUSDT')LG2=[+d.b,+d.a];
+if(d.s=='XAGUSDT')LS2=[+d.b,+d.a];
+};
+setInterval(()=>{
+if(!LG2||!LS2)return;
+let a=[...document.querySelectorAll('*')].filter(e=>e.children.length==0&&e.textContent.trim());
+let g=a.findIndex(e=>e.textContent.trim()=='GOLD SPOT');
+let s=a.findIndex(e=>e.textContent.trim()=='SILVER SPOT');
+let f=a.findIndex(e=>e.textContent.trim()=='GOLD (FEB)');
+let m=a.findIndex(e=>e.textContent.trim()=='SILVER (MAR)');
+if(g<0||s<0||f<0||m<0)return;
+a[g+1].textContent=(LG2[0]-6.5).toFixed(2);a[g+2].textContent=(LG2[1]-6.5).toFixed(2);
+a[s+1].textContent=(LS2[0]-0.1).toFixed(2);a[s+2].textContent=(LS2[1]-0.1).toFixed(2);
+let feb=Math.round(LG2[1]*INR/31.1035*10*1.1577);
+let mar=Math.round(LS2[1]*INR/31.1035*1000*1.1881);
+a[f+1].textContent=feb-26;a[f+2].textContent=feb;
+a[m+1].textContent=mar-54;a[m+2].textContent=mar;
+},300);
+</script>
