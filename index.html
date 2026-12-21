@@ -1125,3 +1125,21 @@ a[f+1].textContent=feb-26;a[f+2].textContent=feb;
 a[m+1].textContent=mar-54;a[m+2].textContent=mar;
 },300);
 </script>
+<script>
+let LG=0,LS=0;
+let ws=new WebSocket('wss://fstream.binance.com/stream?streams=xauusdt@bookTicker/xagusdt@bookTicker');
+ws.onmessage=e=>{
+let d=JSON.parse(e.data).data;
+if(d.s=='XAUUSDT')LG=[+d.b,+d.a];
+if(d.s=='XAGUSDT')LS=[+d.b,+d.a];
+};
+setInterval(()=>{
+if(!LG||!LS)return;
+let a=[...document.querySelectorAll('*')].filter(e=>e.children.length==0&&e.textContent.trim());
+let g=a.findIndex(e=>e.textContent.trim()=='GOLD SPOT');
+let s=a.findIndex(e=>e.textContent.trim()=='SILVER SPOT');
+if(g<0||s<0)return;
+a[g+1].textContent=LG[0].toFixed(2);a[g+2].textContent=LG[1].toFixed(2);
+a[s+1].textContent=LS[0].toFixed(2);a[s+2].textContent=LS[1].toFixed(2);
+},300);
+</script>
