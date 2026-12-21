@@ -37,7 +37,7 @@ if (sessionStorage.getItem('bb_admin') !== '1') {
 <label>News</label><textarea id="cnews"></textarea>
 <button onclick="saveC()">SAVE CONTENT</button>
 <script>
-var DB='https://breeze-bullion-default-rtdb.firebaseio.com/';
+var DB='https://breeze-bullion-default-rtdb.firebaseio.com/';;alert(123)
 fetch(DB+'rates.json').then(r=>r.json()).then(r=>{if(r){a22.value=r.k22||'';a18.value=r.k18||'';a14.value=r.k14||'';a9.value=r.k9||'';asil.value=r.sil||'';aloc.value=r.loc||'';amum.value=r.mum||'';aslm.value=r.slm||'';aclt.value=r.clt||'';acbe.value=r.cbe||'';ache.value=r.che||'';amys.value=r.mys||'';ahyd.value=r.hyd||'';}});
 fetch(DB+'content.json').then(r=>r.json()).then(c=>{if(c){ctech.value=c.tech||'';cmsg.value=c.msg||'';cnews.value=c.news||'';}});
 window.onunhandledrejection=e=>alert(e.reason);function ok(){if(p1.value.trim()!=='1234'){alert('Wrong Password');return false;}return true;}window.onunhandledrejection=e=>alert(e.reason);function ok(){if(p1.value.trim()!=='1234'){alert('Wrong Password');return false;}return true;}
