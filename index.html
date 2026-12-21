@@ -1037,11 +1037,12 @@ else document.getElementById('xe').textContent='Password thettaanu';
 </script>
 <script>OFF=19;</script>
 <script>
-let HL={};
+let HL={};try{let d=new Date().toDateString(),s=JSON.parse(localStorage.getItem('bbHL')||'{}');if(s.d==d)HL=s.v||{};}catch(e){}
 setInterval(()=>{
 let a=[...document.querySelectorAll('*')].filter(e=>e.children.length==0&&e.textContent.trim());
 [['GOLD SPOT',2],['SILVER SPOT',2],['INR SPOT',2],['GOLD (FEB)',0],['SILVER (MAR)',0]].forEach(([n,d])=>{
 let i=a.findIndex(e=>e.textContent.trim()==n);if(i<0)return;
+  try{localStorage.setItem('bbHL',JSON.stringify({d:new Date().toDateString(),v:HL}));}catch(e){}
 let v=parseFloat(a[i+2].textContent.replace(/,/g,''));if(!v)return;
 if(!HL[n])HL[n]=[v,v];
 HL[n][0]=Math.max(HL[n][0],v);HL[n][1]=Math.min(HL[n][1],v);
