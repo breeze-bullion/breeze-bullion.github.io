@@ -1,0 +1,30 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin</title><style>body{font-family:sans-serif;background:#111;color:#fff;padding:15px}input,textarea{width:100%;padding:10px;margin:5px 0 12px;box-sizing:border-box}button{width:100%;padding:14px;background:gold;border:0;font-weight:bold;margin:10px 0}</style></head><body>
+<h2>Breeze Admin</h2>
+<label>Password</label><input id="p1" type="password">
+<label>22K</label><input id="a22" type="number">
+<label>18K</label><input id="a18" type="number">
+<label>14K</label><input id="a14" type="number">
+<label>9K</label><input id="a9" type="number">
+<label>Silver</label><input id="asil" type="number">
+<label>CLT</label><input id="aclt" type="number">
+<label>TCR/EKM/PGT</label><input id="aloc" type="number">
+<label>Mumbai</label><input id="amum" type="number">
+<label>CBE</label><input id="acbe" type="number">
+<label>Salem</label><input id="aslm" type="number">
+<label>Chennai</label><input id="ache" type="number">
+<label>Mysore</label><input id="amys" type="number">
+<label>Hyderabad</label><input id="ahyd" type="number">
+<button onclick="saveR()">SAVE RATE</button>
+<label>Tech</label><textarea id="ctech"></textarea>
+<label>Message</label><textarea id="cmsg"></textarea>
+<label>News</label><textarea id="cnews"></textarea>
+<button onclick="saveC()">SAVE CONTENT</button>
+<script>
+var DB='https://breeze-bullion-default-rtdb.firebaseio.com/';
+function g(i){return document.getElementById(i)}
+fetch(DB+'rates.json').then(r=>r.json()).then(d=>{if(!d)return;a22.value=d.k22||'';a18.value=d.k18||'';a14.value=d.k14||'';a9.value=d.k9||'';asil.value=d.sil||'';aclt.value=d.clt||'';aloc.value=d.loc||'';amum.value=d.mum||'';acbe.value=d.cbe||'';aslm.value=d.slm||'';ache.value=d.che||'';amys.value=d.mys||'';ahyd.value=d.hyd||''}).catch(e=>alert(e));
+fetch(DB+'content.json').then(r=>r.json()).then(d=>{if(!d)return;ctech.value=d.tech||'';cmsg.value=d.msg||'';cnews.value=d.news||''}).catch(e=>alert(e));
+function ok(){if(p1.value.trim()!=='1234'){alert('Wrong Password');return false}return true}
+function saveR(){if(!ok())return;var v=i=>+g(i).value;fetch(DB+'rates.json',{method:'PUT',body:JSON.stringify({k22:v('a22'),k18:v('a18'),k14:v('a14'),k9:v('a9'),sil:v('asil'),clt:v('aclt'),loc:v('aloc'),mum:v('amum'),cbe:v('acbe'),slm:v('aslm'),che:v('ache'),mys:v('amys'),hyd:v('ahyd')})}).then(r=>alert(r.ok?'Rate Saved':'Error '+r.status)).catch(e=>alert(e))}
+function saveC(){if(!ok())return;fetch(DB+'content.json',{method:'PUT',body:JSON.stringify({tech:ctech.value,msg:cmsg.value,news:cnews.value})}).then(r=>alert(r.ok?'Content Saved':'Error '+r.status)).catch(e=>alert(e))}
+</script></body></html>
