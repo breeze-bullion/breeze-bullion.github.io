@@ -1077,3 +1077,12 @@ a[i+2].textContent=(INR+0.015).toFixed(2);
 HL['INR SPOT']=[92.44,92.25];
 },300);
 </script>
+<script>
+async function liveINR(){try{
+let r=await fetch('https://www.currencyexchangetool.com/api/v1/convert?amount=1&from=USD&to=INR');
+let d=await r.json();let x=d.data||d;
+let v=x.rate||x.result||x.converted||x.converted_amount||x.amount;
+if(v>80&&v<110)INR=parseFloat(v);
+}catch(e){}}
+liveINR();setInterval(liveINR,10000);
+</script>
