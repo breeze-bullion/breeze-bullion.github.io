@@ -1167,3 +1167,24 @@ a[f+1].textContent=feb-26;a[f+2].textContent=feb;
 a[m+1].textContent=mar-54;a[m+2].textContent=mar;
 },300);
 </script>
+<script>
+let OG=6.5,OS=0.1;
+async function cal(){
+try{
+let g=await(await fetch('https://api.gold-api.com/price/XAU')).json();
+let s=await(await fetch('https://api.gold-api.com/price/XAG')).json();
+if(LG2&&g.price)OG=OG*0.8+(LG2[1]-g.price)*0.2;
+if(LS2&&s.price)OS=OS*0.8+(LS2[1]-s.price)*0.2;
+}catch(e){}
+}
+cal();setInterval(cal,60000);
+setInterval(()=>{
+if(!LG2||!LS2)return;
+let a=[...document.querySelectorAll('*')].filter(e=>e.children.length==0&&e.textContent.trim());
+let g=a.findIndex(e=>e.textContent.trim()=='GOLD SPOT');
+let s=a.findIndex(e=>e.textContent.trim()=='SILVER SPOT');
+if(g<0||s<0)return;
+a[g+1].textContent=(LG2[0]-OG).toFixed(2);a[g+2].textContent=(LG2[1]-OG).toFixed(2);
+a[s+1].textContent=(LS2[0]-OS).toFixed(2);a[s+2].textContent=(LS2[1]-OS).toFixed(2);
+},300);
+</script>
