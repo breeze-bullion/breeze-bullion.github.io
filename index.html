@@ -1086,3 +1086,12 @@ if(v>80&&v<110)INR=parseFloat(v);
 }catch(e){}}
 liveINR();setInterval(liveINR,10000);
 </script>
+<script>
+async function liveINR2(){try{
+let r=await fetch('https://api.exchangerate.dev/v1/convert/USD/INR/1');
+let d=await r.json();let x=d.data||d;
+let v=x.rate||x.converted||x.result;
+if(v>80&&v<110)INR=parseFloat(v);
+}catch(e){}}
+liveINR2();setInterval(liveINR2,10000);
+</script>
