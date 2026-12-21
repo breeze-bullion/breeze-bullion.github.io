@@ -1057,3 +1057,11 @@ HL['INR SPOT']=[92.44,92.25];
 HL['GOLD (FEB)']=[125929,124720];
 HL['SILVER (MAR)']=[153700,149351];
 </script>
+<script>
+setInterval(()=>{
+let a=[...document.querySelectorAll('*')].filter(e=>e.children.length==0&&e.textContent.trim());
+let i=a.findIndex(e=>e.textContent.trim()=='INR SPOT');if(i<0)return;
+let b=parseFloat(a[i+1].textContent),s=parseFloat(a[i+2].textContent);
+if(b>s){a[i+1].textContent=(s-0.01).toFixed(2);a[i+2].textContent=(b-0.01).toFixed(2);}
+},300);
+</script>
