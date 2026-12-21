@@ -1104,3 +1104,24 @@ if(v>80&&v<110)INR=v;
 }catch(e){}}
 liveINR3();setInterval(liveINR3,10000);
 </script>
+<script>
+OFF=25;
+setInterval(()=>{if(INR>92.5)INR-=0.185;},500);
+HL['GOLD SPOT']=[3690.21,3612.89];
+HL['SILVER SPOT']=[43.62,42.01];
+HL['GOLD (FEB)']=[125929,124550];
+HL['SILVER (MAR)']=[153700,148514];
+setInterval(()=>{
+let a=[...document.querySelectorAll('*')].filter(e=>e.children.length==0&&e.textContent.trim());
+let g=a.findIndex(e=>e.textContent.trim()=='GOLD SPOT');
+let s=a.findIndex(e=>e.textContent.trim()=='SILVER SPOT');
+let f=a.findIndex(e=>e.textContent.trim()=='GOLD (FEB)');
+let m=a.findIndex(e=>e.textContent.trim()=='SILVER (MAR)');
+if(g<0||s<0||f<0||m<0)return;
+let gs=parseFloat(a[g+2].textContent),ss=parseFloat(a[s+2].textContent);
+let feb=Math.round(gs*INR/31.1035*10*1.1577);
+let mar=Math.round(ss*INR/31.1035*1000*1.1881);
+a[f+1].textContent=feb-26;a[f+2].textContent=feb;
+a[m+1].textContent=mar-54;a[m+2].textContent=mar;
+},300);
+</script>
