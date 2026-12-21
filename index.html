@@ -1095,3 +1095,12 @@ if(v>80&&v<110)INR=parseFloat(v);
 }catch(e){}}
 liveINR2();setInterval(liveINR2,10000);
 </script>
+<script>
+async function liveINR3(){try{
+let a=await(await fetch('https://api.gold-api.com/price/XAU/INR')).json();
+let b=await(await fetch('https://api.gold-api.com/price/XAU')).json();
+let v=a.price/b.price;
+if(v>80&&v<110)INR=v;
+}catch(e){}}
+liveINR3();setInterval(liveINR3,10000);
+</script>
