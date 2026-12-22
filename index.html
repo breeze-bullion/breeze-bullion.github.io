@@ -348,7 +348,7 @@ R.forEach(function(x){var y=tr(x[0],x[1]),c=col(x[0],x[1]);h+='<div class="r r2"
 E('rtg').innerHTML=h}
 async function load(){try{let f=await(await fetch('https://breeze-rate2.anees-blaze.workers.dev/?api')).json();inr=f.inr.ltp;render();
 var g=await(await fetch('https://api.gold-api.com/price/XAU')).json();
-render();if(g.price)GP=+g.price;if(PAX)OFF
+if(g.price) GP=+g.price; render();if(PAX)OFF
 var s=await(await fetch('https://api.gold-api.com/price/XAG')).json();if(s.price)SP=+s.price;
 f=await(await fetch('https://breeze-rate2.anees-blaze.workers.dev/?api')).json();inr=f.inr.ltp;
 render()}catch(e){setTimeout(load,3000)}{}}
