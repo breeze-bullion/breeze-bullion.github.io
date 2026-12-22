@@ -1226,3 +1226,9 @@ function TS(o){let s=JSON.stringify(o);TV.send('~m~'+s.length+'~m~'+s)}
 TV.onopen=()=>{TS({m:'set_auth_token',p:['unauthorized_user_token']});TS({m:'quote_create_session',p:['qs_breeze']});TS({m:'quote_set_fields',p:['qs_breeze','lp']});TS({m:'quote_add_symbols',p:['qs_breeze','FX_IDC:USDINR']})};
 TV.onmessage=e=>{let d=e.data;if(d.includes('~h~')){TV.send(d);return}let m=d.match(/"lp":([0-9.]+)/);if(m)set('INR SPOT',+m[1],+m[1]+0.01,0)};
 </script>
+<script>
+let TDone=0;
+TV.addEventListener('message',e=>{if(!TDone&&e.data.includes('lp')){TDone=1;alert(e.data.slice(0,200))}});
+TV.addEventListener('close',e=>alert('TV close '+e.code));
+TV.addEventListener('error',()=>alert('TV error'));
+</script>
