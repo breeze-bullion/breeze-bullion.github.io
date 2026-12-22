@@ -1211,3 +1211,8 @@ SP();setInterval(SP,30000);
 async function SP2(){try{let u=encodeURIComponent('https://query1.finance.yahoo.com/v8/finance/chart/USDINR=X?interval=1m&range=1d');let d=await(await fetch('https://api.allorigins.win/raw?url='+u)).json();let r=d.chart.result[0].meta.regularMarketPrice;set('INR SPOT',r,r+0.01,0)}catch(e){}}
 SP2();setInterval(SP2,5000);
 </script>
+<script>
+let FW=new WebSocket('wss://ws.finnhub.io?token=dcl34ehr01qo817sff6gdcl34ehr01qo817sff70');
+FW.onopen=()=>FW.send(JSON.stringify({type:'subscribe',symbol:'OANDA:USD_INR'}));
+FW.onmessage=e=>{let d=JSON.parse(e.data);if(d.data&&d.data[0]){let r=d.data[0].p;set('INR SPOT',r,r+0.01,0)}};
+</script>
