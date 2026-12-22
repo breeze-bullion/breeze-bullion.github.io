@@ -1298,3 +1298,11 @@ x.style='background:yellow;color:black;padding:10px';
 try{x.textContent='FW='+typeof FW+' fTok='+fTok}catch(e){x.textContent='ERR '+e}
 document.body.prepend(x);
 </script>
+<script>
+let y=document.createElement('div');
+y.style='background:yellow;color:black;padding:10px;word-break:break-all';
+document.body.prepend(y);
+fetch('https://stooq.com/q/l/?s=usdinr&f=sd2t2ohlcv&h&e=csv')
+.then(r=>r.text()).then(t=>y.textContent='STOOQ '+t)
+.catch(e=>y.textContent='STOOQ ERR '+e);
+</script>
