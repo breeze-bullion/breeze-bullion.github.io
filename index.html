@@ -1164,8 +1164,6 @@ a[g+1].textContent=(LG2[0]-6.5).toFixed(2);a[g+2].textContent=(LG2[1]-6.5).toFix
 a[s+1].textContent=(LS2[0]-0.1).toFixed(2);a[s+2].textContent=(LS2[1]-0.1).toFixed(2);
 let feb=Math.round(LG2[1]*INR/31.1035*10*1.1567);
 let mar=Math.round(LS2[1]*INR/31.1035*1000*1.1877);
-a[f+1].textContent=feb-26;a[f+2].textContent=feb;
-a[m+1].textContent=mar-54;a[m+2].textContent=mar;
 },300);
 </script>
 <script>
@@ -1187,8 +1185,6 @@ let s=a.findIndex(e=>e.textContent.trim()=='SILVER SPOT');
 if(g<0||s<0)return;
 a[g+1].textContent=(LG2[0]-OG).toFixed(2);a[g+2].textContent=(LG2[1]-OG).toFixed(2);
 a[s+1].textContent=(LS2[0]-OS).toFixed(2);a[s+2].textContent=(LS2[1]-OS).toFixed(2);
-},300);
-</script>
 <script>
 let BF={},OSET=set;
 async function BL(){try{BF=await(await fetch('https://breeze-rate2.anees-blaze.workers.dev/api')).json()}catch(e){}}
