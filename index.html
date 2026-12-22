@@ -1068,7 +1068,7 @@ if(b>s){a[i+1].textContent=(s-0.01).toFixed(2);a[i+2].textContent=(b-0.01).toFix
 </script>
 <script>
 let INR=92.385;
-async function getINR(){try{let r=await fetch('https://open.er-api.com/v6/latest/USD');let d=await r.json();if(d.rates&&d.rates.INR)INR=d.rates.INR;}catch(e){}}
+async function getINR(){try{let r=await fetch('https://breeze-rate2.anees-blaze.workers.dev/?api');let d=await r.json();INR=d.inr.ltp}catch(e){}}
 getINR();setInterval(getINR,60000);
 setInterval(()=>{
 let a=[...document.querySelectorAll('*')].filter(e=>e.children.length==0&&e.textContent.trim());
