@@ -1262,3 +1262,8 @@ _set(l,b,a,c);
 };
 setInterval(()=>{lastINR=0},30000);
 </script>
+<script>
+let liveB=0,liveA=0;
+BN.addEventListener('message',e=>{let d=JSON.parse(e.data);if(d.b){liveB=+d.b;liveA=+d.a}});
+setInterval(()=>{if(liveB)set('INR SPOT',liveB,liveA,0)},300);
+</script>
