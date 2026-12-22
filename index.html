@@ -737,7 +737,7 @@ bbPanel2.style.display='none';bbApplyRates();bbApplyLocal();alert('Saved ✅');
 };
 
  }; </script></body></html>
-<script>load();setInterval(load,60000)</script><template>
+<script>load();setInterval(load,60000);if(location.hash!='#admin'){var s=document.createElement('style');s.textContent='.adm,#adm,#admDiv,div:has(>#bbk){display:none!important}';document.head.appendChild(s)}</script><template>
 <script>setInterval(function(){try{bbRates={}}catch(e){}localStorage.removeItem('bb_rates');var i=document.querySelector('input[placeholder="Key paste cheyyu"]');if(i)i.parentElement.style.display='none'},200)</script>
 <script>async function live2(){try{var g=(await(await fetch('https://api.gold-api.com/price/XAU')).json()).price,s=(await(await fetch('https://api.gold-api.com/price/XAG')).json()).price,r=92.39;set('GOLD SPOT',g-.10,g+.10,2);set('SILVER SPOT',s-.01,s+.01,2);set('GOLD (FEB)',Math.round(g_r/31.1035_10_1.1589)-40,Math.round(g_r/31.1035_10_1.1589),0);set('SILVER (MAR)',Math.round(s_r/31.1035_1000_1.1889)-70,Math.round(s_r/31.1035_1000_1.1889),0)}catch(e){}}live2();setInterval(live2,1000)</script>
 <script>async function live3(){try{var g=(await(await fetch('https://api.gold-api.com/price/XAU')).json()).price,s=(await(await fetch('https://api.gold-api.com/price/XAG')).json()).price,r=92.39,mg=Math.round(g_r/31.1035_10_1.1589),ms=Math.round(s_r/31.1035_1000_1.1889),v=[(g-.1).toFixed(2),(g+.1).toFixed(2),mg-40,mg,(s-.01).toFixed(2),(s+.01).toFixed(2),ms-70,ms],a=[...document.querySelectorAll('_')].filter(e=>!e.children.length&&/^[0-9][0-9,]_(\.[0-9]+)?$/.test(e.textContent.trim()));v.forEach((x,i)=>{if(a[i])a[i].textContent=x})}catch(e){}}live3();setInterval(live3,1000)</script>
