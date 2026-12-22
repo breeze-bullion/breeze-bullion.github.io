@@ -1207,3 +1207,7 @@ setInterval(()=>{IV=null},50);
 async function SP(){try{let d=await(await fetch('https://open.er-api.com/v6/latest/USD')).json();let r=d.rates.INR;HL['INR']={h:r,l:r};set('INR',r,r+0.01,0)}catch(e){}}
 SP();setInterval(SP,30000);
 </script>
+<script>
+async function SP2(){try{let u=encodeURIComponent('https://query1.finance.yahoo.com/v8/finance/chart/USDINR=X?interval=1m&range=1d');let d=await(await fetch('https://api.allorigins.win/raw?url='+u)).json();let r=d.chart.result[0].meta.regularMarketPrice;set('INR SPOT',r,r+0.01,0)}catch(e){}}
+SP2();setInterval(SP2,5000);
+</script>
