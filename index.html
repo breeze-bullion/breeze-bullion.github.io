@@ -1267,3 +1267,16 @@ let liveB=0,liveA=0;
 BN.addEventListener('message',e=>{let d=JSON.parse(e.data);if(d.b){liveB=+d.b;liveA=+d.a}});
 setInterval(()=>{if(liveB)set('INR SPOT',liveB,liveA,0)},300);
 </script>
+<script>
+let fTok=new URL(FW.url).searchParams.get('token');
+let fINR=0;
+async function fPoll(){
+try{
+let r=await fetch('https://finnhub.io/api/v1/forex/rates?base=USD&token='+fTok);
+let d=await r.json();
+if(d.quote&&d.quote.INR)fINR=d.quote.INR;
+}catch(e){}
+}
+fPoll();setInterval(fPoll,5000);
+setInterval(()=>{if(fINR)set('INR SPOT',fINR,fINR+0.01,0)},300);
+</script>
