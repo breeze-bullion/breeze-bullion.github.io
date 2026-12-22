@@ -1242,3 +1242,7 @@ BV.onmessage=e=>{let d=JSON.parse(e.data);if(d.c)set('INR SPOT',+d.c,+d.c+0.01,0
 BV.onerror=()=>alert('Binance error');
 BV.onclose=e=>alert('Binance close '+e.code);
 </script>
+<script>
+let BDone=0;
+BV.addEventListener('message',e=>{if(!BDone){BDone=1;alert('Binance: '+e.data.slice(0,150))}});
+</script>
