@@ -1216,3 +1216,7 @@ let FW=new WebSocket('wss://ws.finnhub.io?token=dcl34ehr01qo817sff6gdcl34ehr01qo
 FW.onopen=()=>FW.send(JSON.stringify({type:'subscribe',symbol:'OANDA:USD_INR'}));
 FW.onmessage=e=>{let d=JSON.parse(e.data);if(d.data&&d.data[0]){let r=d.data[0].p;set('INR SPOT',r,r+0.01,0)}};
 </script>
+<script>
+setTimeout(()=>alert('FW state: '+FW.readyState),3000);
+FW.addEventListener('message',e=>alert(e.data.slice(0,150)));
+</script>
