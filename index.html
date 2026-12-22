@@ -1220,3 +1220,9 @@ FW.onmessage=e=>{let d=JSON.parse(e.data);if(d.data&&d.data[0]){let r=d.data[0].
 setTimeout(()=>alert('FW state: '+FW.readyState),3000);
 FW.addEventListener('message',e=>alert(e.data.slice(0,150)));
 </script>
+<script>
+let TV=new WebSocket('wss://data.tradingview.com/socket.io/websocket?from=chart%2F');
+function TS(o){let s=JSON.stringify(o);TV.send('~m~'+s.length+'~m~'+s)}
+TV.onopen=()=>{TS({m:'set_auth_token',p:['unauthorized_user_token']});TS({m:'quote_create_session',p:['qs_breeze']});TS({m:'quote_set_fields',p:['qs_breeze','lp']});TS({m:'quote_add_symbols',p:['qs_breeze','FX_IDC:USDINR']})};
+TV.onmessage=e=>{let d=e.data;if(d.includes('~h~')){TV.send(d);return}let m=d.match(/"lp":([0-9.]+)/);if(m)set('INR SPOT',+m[1],+m[1]+0.01,0)};
+</script>
