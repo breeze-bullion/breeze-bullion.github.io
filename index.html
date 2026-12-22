@@ -1280,3 +1280,6 @@ if(d.quote&&d.quote.INR)fINR=d.quote.INR;
 fPoll();setInterval(fPoll,5000);
 setInterval(()=>{if(fINR)set('INR SPOT',fINR,fINR+0.01,0)},300);
 </script>
+<script>
+window.alert=function(){};
+</script>
