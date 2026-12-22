@@ -1187,7 +1187,7 @@ a[g+1].textContent=(LG2[0]-OG).toFixed(2);a[g+2].textContent=(LG2[1]-OG).toFixed
 a[s+1].textContent=(LS2[0]-OS).toFixed(2);a[s+2].textContent=(LS2[1]-OS).toFixed(2);
 <script>
 let BF={},OSET=set;
-async function BL(){try{BF=await(await fetch('https://breeze-rate2.anees-blaze.workers.dev?api')).json()}catch(e){}}
+async function BL(){try{BF=await(await fetch('https://breeze-rate2.anees-blaze.workers.dev/api')).json()}catch(e){}}
 function BS(){let L=(a,b)=>{let e=[...document.querySelectorAll('*')].find(x=>x.children.length==0&&new RegExp('^'+a+' \\([A-Z]{3}\\)$').test(x.textContent.trim()));if(e)e.textContent=b};if(BF.gold){L('GOLD','GOLD (FEB)');HL['GOLD (FEB)']={h:BF.gold.high,l:BF.gold.low};OSET('GOLD (FEB)',BF.gold.buy,BF.gold.sell,0);L('GOLD','GOLD ('+(BF.gold.symbol.match(/[A-Z]{3}(?=\d{2}FUT)/)||['FEB'])[0]+')')}if(BF.silver){L('SILVER','SILVER (MAR)');HL['SILVER (MAR)']={h:BF.silver.high,l:BF.silver.low};OSET('SILVER (MAR)',BF.silver.buy,BF.silver.sell,0);L('SILVER','SILVER ('+(BF.silver.symbol.match(/[A-Z]{3}(?=\d{2}FUT)/)||['MAR'])[0]+')')}}
 set=function(n,b,s,d){if(n=='GOLD (FEB)'&&BF.gold){b=BF.gold.buy;s=BF.gold.sell}if(n=='SILVER (MAR)'&&BF.silver){b=BF.silver.buy;s=BF.silver.sell}OSET(n,b,s,d)};
 BL();setInterval(BL,1000);setInterval(BS,100);
