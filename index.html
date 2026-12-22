@@ -1232,3 +1232,7 @@ TV.addEventListener('message',e=>{if(!TDone&&e.data.includes('lp')){TDone=1;aler
 TV.addEventListener('close',e=>alert('TV close '+e.code));
 TV.addEventListener('error',()=>alert('TV error'));
 </script>
+<script>
+let BN=new WebSocket('wss://stream.binance.com:9443/ws/usdtinr@bookTicker');
+BN.onmessage=e=>{let d=JSON.parse(e.data);if(d.b)set('INR SPOT',+d.b,+d.a,0)};
+</script>
