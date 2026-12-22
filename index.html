@@ -1322,3 +1322,4 @@ fetch('https://query1.finance.yahoo.com/v8/finance/chart/USDINR=X?interval=1m&ra
 .then(r=>r.text()).then(t=>w.textContent='YAHOO '+t.slice(0,200))
 .catch(e=>w.textContent='YAHOO ERR '+e);
 </script>-->
+<script>setInterval(()=>{document.querySelectorAll('div,button,a,span').forEach(e=>{let t=e.textContent.trim();if(t=='Admin'||t=='⚙ Admin'||(t.includes('9539272306')&&e.children.length==0))e.remove()})},500)</script>
