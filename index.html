@@ -1085,7 +1085,7 @@ let d=await r.json();let x=d.data||d;
 let v=x.rate||x.result||x.converted||x.converted_amount||x.amount;
 if(v>80&&v<110)INR=parseFloat(v);
 }catch(e){}}
-liveINR();setInterval(liveINR,10000);
+//liveINR();setInterval(liveINR,10000);
 </script>
 <script>
 async function liveINR2(){try{
@@ -1094,7 +1094,7 @@ let d=await r.json();let x=d.data||d;
 let v=x.rate||x.converted||x.result;
 if(v>80&&v<110)INR=parseFloat(v);
 }catch(e){}}
-liveINR2();setInterval(liveINR2,10000);
+//liveINR2();setInterval(liveINR2,10000);
 </script>
 <script>
 async function liveINR3(){try{
@@ -1103,11 +1103,11 @@ let b=await(await fetch('https://api.gold-api.com/price/XAU')).json();
 let v=a.price/b.price;
 if(v>80&&v<110)INR=v;
 }catch(e){}}
-liveINR3();setInterval(liveINR3,10000);
+//liveINR3();setInterval(liveINR3,10000);
 </script>
 <script>
 OFF=25;
-setInterval(()=>{if(INR>92.5)INR-=0.185;},500);
+//setInterval(()=>{if(INR>92.5)INR-=0.185;},500);
 HL['GOLD SPOT']=[3690.21,3612.89];
 HL['SILVER SPOT']=[43.62,42.01];
 HL['GOLD (FEB)']=[125929,124550];
