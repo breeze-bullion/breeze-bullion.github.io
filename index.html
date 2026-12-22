@@ -1283,7 +1283,7 @@ setInterval(()=>{if(fINR)set('INR SPOT',fINR,fINR+0.01,0)},300);
 <script>
 window.alert=function(){};
 </script>
-<script>
+<!--<script>
 fetch('https://finnhub.io/api/v1/forex/rates?base=USD&token='+fTok)
 .then(r=>r.text()).then(t=>{
 let d=document.createElement('div');
@@ -1321,4 +1321,4 @@ document.body.prepend(w);
 fetch('https://query1.finance.yahoo.com/v8/finance/chart/USDINR=X?interval=1m&range=1d')
 .then(r=>r.text()).then(t=>w.textContent='YAHOO '+t.slice(0,200))
 .catch(e=>w.textContent='YAHOO ERR '+e);
-</script>
+</script>-->
