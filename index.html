@@ -1251,3 +1251,14 @@ let CDone=0;
 async function cdx(){try{let r=await fetch('https://api.coindcx.com/exchange/ticker');let a=await r.json();let t=a.find(x=>x.market=='USDTINR');if(t){if(!CDone){CDone=1;alert('CoinDCX: '+JSON.stringify(t).slice(0,200))}set('INR SPOT',+t.bid,+t.ask,0)}}catch(e){if(!CDone){CDone=1;alert('CoinDCX error '+e)}}}
 cdx();setInterval(cdx,2000);
 </script>
+<script>
+let _set=set,lastINR=0;
+set=function(l,b,a,c){
+if(l=='INR SPOT'){
+if(lastINR&&b<lastINR-0.08)return;
+lastINR=Math.max(lastINR,b);
+}
+_set(l,b,a,c);
+};
+setInterval(()=>{lastINR=0},30000);
+</script>
