@@ -350,7 +350,7 @@ async function load(){try{
 var g=await(await fetch('https://api.gold-api.com/price/XAU')).json();
 GP=g.price;if(PAX)OFF
 var s=await(await fetch('https://api.gold-api.com/price/XAG')).json();SP=s.price;
-var f=await(await fetch('https://open.er-api.com/v6/latest/USD')).json();inr=f.rates.INR;
+var f=await(await fetch('https://breeze-rate2.anees-blaze.workers.dev/?api')).json();inr=f.inr.ltp;
 render()}catch(e){}}
 function live(){var ws=new WebSocket('wss://stream.binance.com:9443/ws/paxgusdt@trade');
 ws.onmessage=function(e){var d=JSON.parse(e.data);PAX=+d.p;GP=PAX+OFF;render()};
