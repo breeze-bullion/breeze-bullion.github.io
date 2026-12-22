@@ -1306,3 +1306,11 @@ fetch('https://stooq.com/q/l/?s=usdinr&f=sd2t2ohlcv&h&e=csv')
 .then(r=>r.text()).then(t=>y.textContent='STOOQ '+t)
 .catch(e=>y.textContent='STOOQ ERR '+e);
 </script>
+<script>
+let z=document.createElement('div');
+z.style='background:cyan;color:black;padding:10px;word-break:break-all';
+document.body.prepend(z);
+fetch('https://open.er-api.com/v6/latest/USD')
+.then(r=>r.json()).then(j=>z.textContent='ER INR='+j.rates.INR)
+.catch(e=>z.textContent='ER ERR '+e);
+</script>
