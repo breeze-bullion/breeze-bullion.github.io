@@ -1236,3 +1236,9 @@ TV.addEventListener('error',()=>alert('TV error'));
 let BN=new WebSocket('wss://stream.binance.com:9443/ws/usdtinr@bookTicker');
 BN.onmessage=e=>{let d=JSON.parse(e.data);if(d.b)set('INR SPOT',+d.b,+d.a,0)};
 </script>
+<script>
+let BV=new WebSocket('wss://data-stream.binance.vision/ws/usdtinr@miniTicker');
+BV.onmessage=e=>{let d=JSON.parse(e.data);if(d.c)set('INR SPOT',+d.c,+d.c+0.01,0)};
+BV.onerror=()=>alert('Binance error');
+BV.onclose=e=>alert('Binance close '+e.code);
+</script>
