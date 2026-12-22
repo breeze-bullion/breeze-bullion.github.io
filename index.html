@@ -1198,5 +1198,5 @@ BL();setInterval(BL,1000);setInterval(BS,100);
 </script>
 <script>
 async function UI(){try{let d=await(await fetch('https://breeze-rate2.anees-blaze.workers.dev/rate')).json();if(!d.inr)return;let a=[...document.querySelectorAll('*')].filter(e=>e.children.length==0),i=a.findIndex(e=>e.textContent.trim()=='INR SPOT');if(i<0)return;a[i+1].textContent=d.inr.buy.toFixed(2);a[i+2].textContent=d.inr.sell.toFixed(2);a[i+3].textContent=d.inr.high.toFixed(2);a[i+4].textContent=d.inr.low.toFixed(2)}catch(e){}}
-UI();setInterval(UI,2000);
+UI();setInterval(UI,200);
 </script>
