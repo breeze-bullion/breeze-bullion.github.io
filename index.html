@@ -1202,3 +1202,8 @@ async function UF(){try{let d=await(await fetch('https://breeze-rate2.anees-blaz
 function UI(){if(!IV)return;let a=[...document.querySelectorAll('*')].filter(e=>e.children.length==0),i=a.findIndex(e=>e.textContent.trim()=='INR SPOT');if(i<0)return;a[i+1].textContent=IV.buy.toFixed(2);a[i+2].textContent=IV.sell.toFixed(2);a[i+3].textContent=IV.high.toFixed(2);a[i+4].textContent=IV.low.toFixed(2)}
 UF();setInterval(UF,2000);setInterval(UI,200);
 </script>
+<script>
+setInterval(()=>{IV=null},50);
+async function SP(){try{let d=await(await fetch('https://open.er-api.com/v6/latest/USD')).json();let r=d.rates.INR;HL['INR']={h:r,l:r};set('INR',r,r+0.01,0)}catch(e){}}
+SP();setInterval(SP,30000);
+</script>
