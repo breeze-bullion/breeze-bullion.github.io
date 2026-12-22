@@ -1292,3 +1292,9 @@ d.textContent=t.slice(0,300);
 document.body.prepend(d);
 }).catch(e=>{document.title='ERR '+e});
 </script>
+<script>
+let x=document.createElement('div');
+x.style='background:yellow;color:black;padding:10px';
+try{x.textContent='FW='+typeof FW+' fTok='+fTok}catch(e){x.textContent='ERR '+e}
+document.body.prepend(x);
+</script>
