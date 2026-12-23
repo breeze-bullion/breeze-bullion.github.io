@@ -1464,12 +1464,12 @@ let g=t=>{let i=e.findIndex(x=>x.textContent.trim()==t);return i<0?[]:e.slice(i+
 let a=g('GOLD SPOT'),b=g('GOLD (FEB)');
 if(a.length<2||b.length<2)return;
 let c={gb:a[0].textContent,gs:a[1].textContent,fb:b[0].textContent,fs:b[1].textContent};
-if(!A||parseFloat(c.gb)-parseFloat(A.gb)<=8){A=c;O=null;return;}
+if(!A||parseFloat(c.gb)-parseFloat(A.gb)<=5){A=c;O=null;return;}
 if(!O)O=Date.now();
-if(Date.now()-O>15000){A=c;O=null;return;}
+if(Date.now()-O>45000){A=c;O=null;return;}
 a[0].textContent=A.gb;a[1].textContent=A.gs;
 b[0].textContent=A.fb;b[1].textContent=A.fs;
 };
-new MutationObserver(()=>requestAnimationFrame(F)).observe(document.body,{childList:true,subtree:true,characterData:true});
+new MutationObserver(()=>F(F)).observe(document.body,{childList:true,subtree:true,characterData:true});
 setInterval(F,16);})();
 </script>
