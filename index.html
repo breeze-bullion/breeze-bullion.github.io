@@ -1324,3 +1324,11 @@ fetch('https://query1.finance.yahoo.com/v8/finance/chart/USDINR=X?interval=1m&ra
 </script>-->
 <script>setInterval(()=>{document.querySelectorAll('div,button,a,span').forEach(e=>{let t=e.textContent.trim();if(t=='Admin'||t=='⚙ Admin'||(t.includes('9539272306')&&e.children.length==0))e.remove()})},500)</script>
 <script>setInterval(()=>{document.querySelectorAll('div,button,a,span').forEach(e=>{let t=e.textContent.trim();if((t.endsWith('Admin')&&t.length<10)||(t.includes('9074232130')&&e.children.length==0))e.remove()})},500)</script>
+<script>
+setInterval(()=>{
+let e=[...document.querySelectorAll('*')].filter(x=>!x.children.length&&x.textContent.trim());
+let f=t=>{let i=e.findIndex(x=>x.textContent.trim()==t);return i<0?null:e.slice(i+1).find(x=>/^[0-9.]+$/.test(x.textContent.trim()))};
+let s=f('SPOT SILVER'),r=f('USD INR'),m=f('SILVER (MAR)');
+if(s&&r&&m)m.textContent=Math.round(parseFloat(s.textContent)*parseFloat(r.textContent)/31.1035*1000*1.1889)-70;
+},1000);
+</script>
