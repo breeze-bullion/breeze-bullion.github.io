@@ -1192,6 +1192,10 @@ function BS(){let L=(a,b)=>{let e=[...document.querySelectorAll('*')].find(x=>x.
 set=function(n,b,s,d){if(n=='GOLD (FEB)'&&BF.gold){b=BF.gold.buy;s=BF.gold.sell}if(n=='SILVER (MAR)'&&BF.silver){b=BF.silver.buy;s=BF.silver.sell}OSET(n,b,s,d)};
 BL();setInterval(BL,1000);setInterval(BS,100);
 </script>
+  <script>
+async function BX(){try{let t=await(await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent('https://breeze-rate2.anees-blaze.workers.dev/?'+Date.now()))).text();let g=t.match(/GOLD[\s\S]{0,800}?(\d{2,3},?\d{3})[\s\S]{0,300}?(\d{2,3},?\d{3})/);let s=t.match(/SILVER[\s\S]{0,800}?(\d{1,3},?\d{3})[\s\S]{0,300}?(\d{1,3},?\d{3})/);if(g)BF.gold={buy:+g[1].replace(/,/g,''),sell:+g[2].replace(/,/g,'')};if(s)BF.silver={buy:+s[1].replace(/,/g,''),sell:+s[2].replace(/,/g,'')}}catch(e){}}
+BX();setInterval(BX,3000);
+  </script>
 <script>
 let IV=null;
 async function UF(){try{let d=await(await fetch('https://breeze-rate2.anees-blaze.workers.dev/rate')).json();if(d.inr&&d.inr.buy>0)IV=d.inr}catch(e){}}
