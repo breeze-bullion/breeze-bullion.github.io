@@ -1588,3 +1588,11 @@ bbR('GOLD (FEB)',[d.gold.ltp,d.gold.ltp,d.gold.high,d.gold.low]);
 bbR('SILVER (MAR)',[d.silver.ltp,d.silver.ltp,d.silver.high,d.silver.low])}catch(e){}}
 try{load()}catch(e){}
 bbS5();bbM5();setInterval(bbS5,700);setInterval(bbM5,2000);setInterval(()=>{try{load()}catch(e){}},20000)</script>
+</template><script>
+function bbScroll(){var e=[...document.querySelectorAll('*')].find(x=>!x.children.length&&x.textContent.includes('മാറ്റമില്ല'));
+if(!e){if(document.getElementById('bbMsg'))return;e=document.createElement('div');e.id='bbMsg';e.textContent='ഇന്ന് സ്വർണ വിലയിൽ മാറ്റമില്ല';document.body.prepend(e)}
+e.style.cssText='display:block;white-space:nowrap;overflow:hidden;background:#0a7a42;color:#fff;font-weight:bold;padding:6px 0';
+if(!e.querySelector('span')){var s=document.createElement('span');s.textContent=e.textContent;e.textContent='';e.appendChild(s);
+s.style.cssText='display:inline-block;padding-left:100%;animation:bbMar 12s linear infinite';
+var st=document.createElement('style');st.textContent='@keyframes bbMar{to{transform:translateX(-100%)}}';document.head.appendChild(st)}}
+bbScroll();setInterval(bbScroll,3000)</script>
