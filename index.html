@@ -328,6 +328,7 @@ var DB='https://breeze-bullion-default-rtdb.firebaseio.com';
 var r=JSON.parse(localStorage.getItem('bk2')||'null')||{k22:11700,k18:9580,k14:7495,k9:4786,sil:158,loc:12810,mum:12920,slm:12950};
 var hl={},inr=92.3,prev={},GP=0,SP=42.5,PAX=0,OFF=0,first=true;
 function tr(k,v){if(!hl[k])hl[k]={h:v,l:v};if(v>hl[k].h)hl[k].h=v;if(v<hl[k].l)hl[k].l=v;return hl[k]}
+[['XAUUSDT','GOLD SPOT'],['XAGUSDT','SILVER SPOT']].forEach(function(x){fetch('https://fapi.binance.com/fapi/v1/ticker/24hr?symbol='+x[0]).then(function(r){return r.json()}).then(function(d){hl[x[1]]={h:+d.highPrice,l:+d.lowPrice};render()}).catch(function(){})});
 function col(k,v){var c='g';if(prev[k]!=undefined&&v<prev[k])c='red';prev[k]=v;return c}
 function show(){var d=[['KGSMA/916',r.k22],['AKGSMA/916',r.k22],['TRICHUR/916',r.k22],['KGSDA/916',r.k22],['KJF/916',r.k22],['GOLD 18K',r.k18],['GOLD 14K',r.k14],['GOLD 9K',r.k9],['SILVER',r.sil]],h='';
 d.forEach(function(x){h+='<div class="r r2"><b>'+x[0]+'</b><span class="b">'+x[1]+'</span><span class="g">'+(x[1]*8)+'</span></div>'});
