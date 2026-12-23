@@ -1641,3 +1641,20 @@ logoImg.src=c.toDataURL();
 im.src=logoImg.src;
 }
 </script>
+<script>
+var old=document.querySelector('.hd img')||document.querySelector('header img')||document.querySelector('img');
+var src=old?old.src:'';
+document.querySelectorAll('.hd,header').forEach(function(e){e.style.display='none';});
+document.querySelectorAll('body *').forEach(function(e){
+if(e.children.length===0&&/notification/i.test(e.textContent)){
+var p=e;for(var i=0;i<4&&p.parentElement;i++){p=p.parentElement;if(p.offsetHeight<80)break;}
+p.style.display='none';
+}
+});
+var h=document.createElement('div');
+h.style.cssText='background:#000;text-align:center;padding:10px;position:sticky;top:0;z-index:9999;border-bottom:2px solid #d4af37';
+h.innerHTML='<img id="newLogo" style="height:90px;max-width:90%;object-fit:contain">';
+document.body.insertBefore(h,document.body.firstChild);
+var nl=document.getElementById('newLogo');
+nl.src=src;
+</script>
