@@ -1621,3 +1621,23 @@ if(d.s=='XAGUSDT')LS=[+d.b,+d.a];
 };
 setInterval(()=>{
 <script>window.bbOpen=false;window.bbSeen=0;window.bbMake=function(){if(document.getElementById('bbMenu'))return;var m=document.createElement('div');m.id='bbMenu';m.style.cssText='position:fixed;left:0;top:0;width:82%;max-width:340px;height:100%;background:linear-gradient(#6b4a1f,#3d2708);color:#fff;z-index:999999;padding:80px 22px;box-sizing:border-box;font-size:20px;font-weight:bold';var it='padding:16px 18px;border-radius:14px;margin-bottom:14px;cursor:pointer';m.innerHTML='<div id="bbClose" style="position:absolute;right:18px;top:14px;font-size:32px;cursor:pointer">×</div><div style="'+it+';background:linear-gradient(#ffe27a,#f5c542);color:#3d2708">🏠&nbsp; Home</div><div style="'+it+'">📊&nbsp; Live Rate</div><div style="'+it+'">📈&nbsp; Technical Analysis</div><div style="'+it+'">💬&nbsp; Messages</div><div style="'+it+'">📰&nbsp; News</div>';document.body.appendChild(m);};window.bbCloseMenu=function(){window.bbSeen=0;window.bbOpen=false;var m=document.getElementById('bbMenu');if(m)m.remove();};addEventListener('click',function(e){if(e.target.id=='bbClose'){e.stopPropagation();window.bbCloseMenu();return;}var h=document.getElementById('bbHeader');if(h&&h.contains(e.target)&&e.target.tagName=='SPAN'){e.stopPropagation();e.preventDefault();window.bbOpen=!window.bbOpen;if(window.bbOpen){window.bbSeen=Date.now();window.bbMake();}else window.bbCloseMenu();}},true);setInterval(function(){if(document.getElementById('bbMenu'))window.bbSeen=Date.now();else if(window.bbOpen&&window.bbSeen)window.bbMake();},300);</script>
+<script>
+var logoImg=document.querySelector('.hd img')||document.querySelector('header img');
+if(logoImg){
+logoImg.style.mixBlendMode='normal';
+logoImg.style.filter='none';
+var im=new Image();
+im.crossOrigin='anonymous';
+im.onload=function(){
+var c=document.createElement('canvas');c.width=im.width;c.height=im.height;
+var x=c.getContext('2d');x.drawImage(im,0,0);
+var d=x.getImageData(0,0,c.width,c.height),p=d.data;
+for(var i=0;i<p.length;i+=4){
+if(p[i]<60&&p[i+1]<60&&p[i+2]<60)p[i+3]=0;
+}
+x.putImageData(d,0,0);
+logoImg.src=c.toDataURL();
+};
+im.src=logoImg.src;
+}
+</script>
