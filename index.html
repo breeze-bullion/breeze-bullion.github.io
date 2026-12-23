@@ -1495,3 +1495,13 @@ queueMicrotask(()=>W=false);};
 new MutationObserver(()=>F()).observe(document.body,{childList:true,subtree:true,characterData:true});})();
 </script>
 <script>setInterval(()=>{document.body.style.background='#cceeff';},1);</script>
+<script>
+let D=document.createElement('div');
+D.style.cssText='position:fixed;bottom:0;left:0;right:0;background:black;color:lime;font-size:14px;z-index:99999;padding:6px';
+document.body.appendChild(D);
+setInterval(()=>{
+let e=[...document.querySelectorAll('*')].filter(x=>!x.children.length&&x.textContent.trim());
+let g=t=>{let i=e.findIndex(x=>x.textContent.trim()==t);return i<0?['NO']:e.slice(i+1).filter(x=>/^[0-9.]+$/.test(x.textContent.trim())).slice(0,4).map(x=>x.textContent.trim())};
+D.textContent='SPOT:'+g('GOLD SPOT').join(' | ')+'  FEB:'+g('GOLD (FEB)').join(' | ');
+},500);
+</script>
