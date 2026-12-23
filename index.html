@@ -1477,12 +1477,13 @@ setInterval(F,16);})();
 -->
 </script>
 <script>
-<script>
 (()=>{let H=[],L=null,S=null;
+let D=document.createElement('div');D.style.cssText='position:fixed;top:0;left:0;right:0;background:red;color:white;z-index:99999;padding:6px';document.body.appendChild(D);
 let F=()=>{
 let e=[...document.querySelectorAll('*')].filter(x=>!x.children.length&&x.textContent.trim());
 let g=t=>{let r=[];e.forEach((x,i)=>{if(x.textContent.trim()==t){let n=e.slice(i+1).filter(y=>/^[0-9.]+$/.test(y.textContent.trim()));if(n.length>=2)r.push(n)}});return r};
 let A=g('GOLD SPOT'),B=g('GOLD (FEB)');
+D.textContent='A='+A.length+' B='+B.length+' v='+(A.length?A[0][0].textContent:'-');
 if(!A.length||!B.length)return;
 let v=parseFloat(A[0][0].textContent),now=Date.now();
 if(v<2000||v>6000)return;
@@ -1491,11 +1492,11 @@ let m=H.reduce((p,x)=>Math.min(p,x[1]),1e9);
 if(v<=m+5){S=null;L={gb:A[0][0].textContent,gs:A[0][1].textContent,fb:B[0][0].textContent,fs:B[0][1].textContent};return;}
 if(!S)S=now;
 if(now-S>150000){H=[[now,v]];S=null;L={gb:A[0][0].textContent,gs:A[0][1].textContent,fb:B[0][0].textContent,fs:B[0][1].textContent};return;}
-window._D.textContent='A='+A.length+' B='+B.length+' v='+(A.length?A[0][0].textContent:'-');
-if(!A.length||!B.length)return;0].textContent=L.gb;a[1].textContent=L.gs});
+if(!L)return;
+A.forEach(a=>{a[0].textContent=L.gb;a[1].textContent=L.gs});
 B.forEach(b=>{b[0].textContent=L.fb;b[1].textContent=L.fs});
 };
-let D=document.createElement('div');D.style.cssText='position:fixed;top:0;left:0;right:0;background:red;color:white;z-index:99999;padding:6px';document.body.appendChild(D);window._D=D;setInterval(F,200);})();
+setInterval(F,200);})();
 </script>
 <script>setInterval(()=>{document.body.style.background='#cceeff';},1);</script>
 <script>
