@@ -1484,7 +1484,7 @@ let g=t=>{let i=e.findIndex(x=>x.textContent.trim()==t);return i<0?[]:e.slice(i+
 let a=g('GOLD SPOT'),b=g('GOLD (FEB)');
 if(a.length<2||b.length<2)return;
 let v=parseFloat(a[0].textContent),now=Date.now();
-let v=parseFloat(a[0].textContent),now=Date.now();if(v<2000||v>6000)return;
+let v=parseFloat(a[0].textContent),now=Date.now();if(v<2000||v>6000)return;H.push([now,v]);H=H.filter(x=>now-x[0]<240000);
 let m=H.reduce((p,x)=>Math.min(p,x[1]),240000);
 if(v<=m+5){S=null;L={gb:a[0].textContent,gs:a[1].textContent,fb:b[0].textContent,fs:b[1].textContent};return;}
 if(!S)S=now;
@@ -1505,4 +1505,3 @@ let g=t=>{let i=e.findIndex(x=>x.textContent.trim()==t);return i<0?['NO']:e.slic
 D.textContent='SPOT:'+g('GOLD SPOT').join(' | ')+'  FEB:'+g('GOLD (FEB)').join(' | ');
 },500);
 </script>
-H.push([now,v]);H=H.filter(x=>now-x[0]<240000);
