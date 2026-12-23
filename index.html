@@ -737,7 +737,7 @@ if(typeof openAdmin=='function')openAdmin();
 else if(typeof showAdmin=='function')showAdmin();
 else if(typeof adminLogin=='function')adminLogin();
 else if(!found)alert('Admin Panel കിട്ടിയില്ല');
-<script>load();setInterval(load,60000);function fix(){if(location.hash=='#admin')return;document.querySelectorAll('.adm,#admDiv,#bbk,header').forEach(function(e){e.style.setProperty('display','none','important');if(e.id=='bbk'&&e.parentElement)e.parentElement.style.setProperty('display','none','important')})}fix();setInterval(fix,500);
+<script>load();setInterval(load,60000);function fix(){if(location.hash=='#admin')return;document.querySelectorAll('.adm,#admDiv,#bbk,header').forEach(function(e){e.style.setProperty('display','none','important');if(e.id=='bbk'&&e.parentElement)e.parentElement.style.setProperty('display','none','important')})}fix();setInterval(fix,500);<script>load();setInterval(load,60000);function fix(){if(location.hash=='#admin')return;document.querySelectorAll('.adm,#admDiv,#bbk,header,.header,.hdr').forEach(function(e){e.style.setProperty('display','none','important');if(e.id=='bbk'&&e.parentElement)e.parentElement.style.setProperty('display','none','important')})}fix();setInterval(fix,500);
 var saved=JSON.parse(localStorage.getItem('bb_admin')||'{}');
 var panel=document.createElement('div');
 panel.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10005;display:none;align-items:center;justify-content:center;';
