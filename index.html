@@ -1375,3 +1375,26 @@ let s=g('SILVER SPOT')[1],r=g('INR SPOT')[1],m=g('SILVER (MAR)');
 if(s&&r&&m[1]){let v=Math.round(parseFloat(s.textContent)*parseFloat(r.textContent)/31.1035*1000*1.1889)-70;m[0].textContent=v;m[1].textContent=v+70;}
 },100);
 </script>
+<script>
+let labels=['GOLD SPOT','SILVER SPOT','INR SPOT','GOLD (FEB)','SILVER (MAR)'];
+let day=new Date().toDateString();
+let fixHL=()=>{
+let e=[...document.querySelectorAll('*')].filter(x=>!x.children.length&&x.textContent.trim());
+labels.forEach(t=>{
+let i=e.findIndex(x=>x.textContent.trim()==t);if(i<0)return;
+let m=e.slice(i+1).filter(x=>/^[0-9.]+$/.test(x.textContent.trim()));
+if(m.length<4)return;
+let buy=parseFloat(m[0].textContent),sell=parseFloat(m[1].textContent);
+let k='hl_'+day+'_'+t,st=JSON.parse(localStorage.getItem(k)||'null');
+if(!st)st={h:parseFloat(m[2].textContent),l:buy};
+st.h=Math.max(st.h,sell);st.l=Math.min(st.l,buy);
+localStorage.setItem(k,JSON.stringify(st));
+let dec=(m[0].textContent.split('.')[1]||'').length;
+let h=st.h.toFixed(dec),l=st.l.toFixed(dec);
+if(m[2].textContent!=h)m[2].textContent=h;
+if(m[3].textContent!=l)m[3].textContent=l;
+});
+};
+new MutationObserver(()=>requestAnimationFrame(fixHL)).observe(document.body,{childList:true,subtree:true,characterData:true});
+setInterval(fixHL,16);
+</script>
