@@ -1732,3 +1732,19 @@ function bbTicker(){
 }
 bbTicker(); setInterval(bbTicker,2000);
 </script>
+<script>
+if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(r=>r.forEach(x=>x.unregister()));}
+if(window.caches){caches.keys().then(k=>k.forEach(x=>caches.delete(x)));}
+async function manualRate(){
+  try{
+    let r=await (await fetch('https://breeze-bullion-default-rtdb.firebaseio.com/rates.json?t='+Date.now())).json();
+    let map={k22:r.k22,k18:r.k18,k14:r.k14,k9:r.k9,sil:r.sil,silver:r.sil,clt:r.clt,loc:r.loc,kgsma:r.loc,mum:r.mum,slm:r.slm,che:r.che,cbe:r.cbe,hyd:r.hyd,mys:r.mys};
+    for(let id in map){
+      if(!map[id])continue;
+      let e=document.getElementById(id)||document.querySelector('[data-rate="'+id+'"]');
+      if(e)e.textContent='₹'+Number(map[id]).toLocaleString('en-IN');
+    }
+  }catch(e){}
+}
+manualRate();setInterval(manualRate,3000);
+</script>
