@@ -1477,21 +1477,23 @@ setInterval(F,16);})();
 -->
 </script>
 <script>
+<script>
 (()=>{let H=[],L=null,S=null;
 let F=()=>{
 let e=[...document.querySelectorAll('*')].filter(x=>!x.children.length&&x.textContent.trim());
-let g=t=>{let i=e.findIndex(x=>x.textContent.trim()==t);return i<0?[]:e.slice(i+1).filter(x=>/^[0-9.]+$/.test(x.textContent.trim()))};
-let a=g('GOLD SPOT'),b=g('GOLD (FEB)');
-if(a.length<2||b.length<2)return;
-let v=parseFloat(a[0].textContent),now=Date.now();
+let g=t=>{let r=[];e.forEach((x,i)=>{if(x.textContent.trim()==t){let n=e.slice(i+1).filter(y=>/^[0-9.]+$/.test(y.textContent.trim()));if(n.length>=2)r.push(n)}});return r};
+let A=g('GOLD SPOT'),B=g('GOLD (FEB)');
+if(!A.length||!B.length)return;
+let v=parseFloat(A[0][0].textContent),now=Date.now();
 if(v<2000||v>6000)return;
 H.push([now,v]);H=H.filter(x=>now-x[0]<240000);
 let m=H.reduce((p,x)=>Math.min(p,x[1]),1e9);
-if(v<=m+5){S=null;L={gb:a[0].textContent,gs:a[1].textContent,fb:b[0].textContent,fs:b[1].textContent};return;}
+if(v<=m+5){S=null;L={gb:A[0][0].textContent,gs:A[0][1].textContent,fb:B[0][0].textContent,fs:B[0][1].textContent};return;}
 if(!S)S=now;
-if(now-S>150000){H=[[now,v]];S=null;L={gb:a[0].textContent,gs:a[1].textContent,fb:b[0].textContent,fs:b[1].textContent};return;}
+if(now-S>150000){H=[[now,v]];S=null;L={gb:A[0][0].textContent,gs:A[0][1].textContent,fb:B[0][0].textContent,fs:B[0][1].textContent};return;}
 if(!L)return;
-a[0].textContent=L.gb;a[1].textContent=L.gs;b[0].textContent=L.fb;b[1].textContent=L.fs;
+A.forEach(a=>{a[0].textContent=L.gb;a[1].textContent=L.gs});
+B.forEach(b=>{b[0].textContent=L.fb;b[1].textContent=L.fs});
 };
 setInterval(F,200);})();
 </script>
