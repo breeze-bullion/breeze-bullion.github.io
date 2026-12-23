@@ -1490,7 +1490,7 @@ if(v<=m+5){S=null;L={gb:a[0].textContent,gs:a[1].textContent,fb:b[0].textContent
 if(!S)S=now;
 if(now-S>150000){H=[[now,v]];S=null;L={gb:a[0].textContent,gs:a[1].textContent,fb:b[0].textContent,fs:b[1].textContent};return;}
 if(!L)return;
-W=true;a[0].textContent=L.gb;a[1].textContent=L.gs;b[0].textContent=L.fb;b[1].textContent=L.fs;
+W=false;a[0].textContent=L.gb;a[1].textContent=L.gs;b[0].textContent=L.fb;b[1].textContent=L.fs;
 queueMicrotask(()=>W=false);};
 new MutationObserver(()=>F()).observe(document.body,{childList:true,subtree:true,characterData:true});})();
 </script>
