@@ -1477,9 +1477,10 @@ setInterval(F,16);})();
 -->
 </script>
 <script>
-(()=>{let H=[],L=null,S=null;
-let D=document.createElement('div');D.style.cssText='position:fixed;top:0;left:0;right:0;background:red;color:white;z-index:99999;padding:6px';document.body.appendChild(D);
+(()=>{let H=[],L=null,S=null,D=null;
 let F=()=>{
+if(!document.body)return;
+if(!D){D=document.createElement('div');D.style.cssText='position:fixed;top:0;left:0;right:0;background:red;color:white;z-index:99999;padding:6px';document.body.appendChild(D);}
 let e=[...document.querySelectorAll('*')].filter(x=>!x.children.length&&x.textContent.trim());
 let g=t=>{let r=[];e.forEach((x,i)=>{if(x.textContent.trim()==t){let n=e.slice(i+1).filter(y=>/^[0-9.]+$/.test(y.textContent.trim()));if(n.length>=2)r.push(n)}});return r};
 let A=g('GOLD SPOT'),B=g('GOLD (FEB)');
@@ -1497,6 +1498,7 @@ A.forEach(a=>{a[0].textContent=L.gb;a[1].textContent=L.gs});
 B.forEach(b=>{b[0].textContent=L.fb;b[1].textContent=L.fs});
 };
 setInterval(F,200);})();
+</script>
 </script>
 <script>setInterval(()=>{document.body.style.background='#cceeff';},1);</script>
 <script>
