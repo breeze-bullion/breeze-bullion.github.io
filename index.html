@@ -1509,3 +1509,16 @@ let g=t=>{let i=e.findIndex(x=>x.textContent.trim()==t);return i<0?['NO']:e.slic
 D.textContent='SPOT:'+g('GOLD SPOT').join(' | ')+'  FEB:'+g('GOLD (FEB)').join(' | ');
 },500);
 </script>
+<script>for(var i=1;i<10000;i++)clearInterval(i);
+async function bbSpot(){try{
+var g=await(await fetch('https://biquote.io/api/XAUUSD')).json(),
+s=await(await fetch('https://biquote.io/api/XAGUSD')).json(),
+a=[...document.querySelectorAll('*')].filter(e=>!e.children.length&&/^[0-9][0-9,]*(\.[0-9]+)?$/.test(e.textContent.trim())),
+v={0:g.bid.toFixed(2),1:g.ask.toFixed(2),2:g.high.toFixed(2),3:g.low.toFixed(2),4:s.bid.toFixed(3),5:s.ask.toFixed(3),6:s.high.toFixed(3),7:s.low.toFixed(3)};
+for(var i in v)if(a[i])a[i].textContent=v[i]}catch(e){}}
+async function bbMcx(){try{
+var d=await(await fetch('https://breeze-rate2.anees-blaze.workers.dev/?api')).json(),
+a=[...document.querySelectorAll('*')].filter(e=>!e.children.length&&/^[0-9][0-9,]*(\.[0-9]+)?$/.test(e.textContent.trim())),
+v={8:d.inr.ltp.toFixed(2),9:d.inr.ltp.toFixed(2),12:d.gold.ltp,13:d.gold.ltp,14:d.gold.high,15:d.gold.low,16:d.silver.ltp,17:d.silver.ltp,18:d.silver.high,19:d.silver.low};
+for(var i in v)if(a[i])a[i].textContent=v[i]}catch(e){}}
+bbSpot();bbMcx();setInterval(bbSpot,1000);setInterval(bbMcx,3000)</script>
