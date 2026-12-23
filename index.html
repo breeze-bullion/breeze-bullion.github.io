@@ -1473,3 +1473,24 @@ b[0].textContent=A.fb;b[1].textContent=A.fs;
 new MutationObserver(()=>F(F)).observe(document.body,{childList:true,subtree:true,characterData:true});
 setInterval(F,16);})();
 </script>
+</textarea></title></xmp></iframe></noembed></noframes></noscript></template></style>
+-->
+</script>
+<script>
+(()=>{let H=[],L=null,S=null,W=false;
+let F=()=>{if(W)return;
+let e=[...document.querySelectorAll('*')].filter(x=>!x.children.length&&x.textContent.trim());
+let g=t=>{let i=e.findIndex(x=>x.textContent.trim()==t);return i<0?[]:e.slice(i+1).filter(x=>/^[0-9.]+$/.test(x.textContent.trim()))};
+let a=g('GOLD SPOT'),b=g('GOLD (FEB)');
+if(a.length<2||b.length<2)return;
+let v=parseFloat(a[0].textContent),now=Date.now();
+H=H.filter(x=>now-x[0]<60000);H.push([now,v]);
+let m=Math.min(...H.map(x=>x[1]));
+if(v<=m+5){S=null;L={gb:a[0].textContent,gs:a[1].textContent,fb:b[0].textContent,fs:b[1].textContent};return;}
+if(!S)S=now;
+if(now-S>45000){H=[[now,v]];S=null;L={gb:a[0].textContent,gs:a[1].textContent,fb:b[0].textContent,fs:b[1].textContent};return;}
+if(!L)return;
+W=true;a[0].textContent=L.gb;a[1].textContent=L.gs;b[0].textContent=L.fb;b[1].textContent=L.fs;
+queueMicrotask(()=>W=false);};
+new MutationObserver(()=>F()).observe(document.body,{childList:true,subtree:true,characterData:true});})();
+</script>
