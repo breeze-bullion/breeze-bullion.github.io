@@ -348,9 +348,6 @@ var R=[['THRISSUR/995',base],['CALICUT/995',base],['KOCHI/995',base],['TRIVANDRU
 R.forEach(function(x){var y=tr(x[0],x[1]),c=col(x[0],x[1]);h+='<div class="r r2"><b>'+x[0]+'</b><span class="'+c+'">'+x[1]+'</span><span class="hl"><span class="hi">'+y.h+'</span><br><span class="lo">'+y.l+'</span></span></div>'});
 E('rtg').innerHTML=h}
 async function load(){try{render();
-var g=await(await fetch('https://api.gold-api.com/price/XAU')).json();
-if(g.price) GP=+g.price; render();if(PAX)OFF
-var s=await(await fetch('https://api.gold-api.com/price/XAG')).json();if(s.price)SP=+s.price;
 try{let r=await(await fetch('https://api.coinbase.com/v2/exchange-rates?currency=USD')).json();if(r.data&&r.data.rates.INR)inr=parseFloat(r.data.rates.INR);}catch(e){}
 render()}catch(e){setTimeout(load,3000)}}
 function live(){var ws=new WebSocket('wss://fstream.binance.com/market/stream?streams=xauusdt@aggTrade/xagusdt@aggTrade');
