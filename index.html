@@ -1348,3 +1348,12 @@ let s=g('SILVER SPOT')[1],r=g('INR SPOT')[1],m=g('SILVER (MAR)');
 if(s&&r&&m[1]){let v=Math.round(parseFloat(s.textContent)*parseFloat(r.textContent)/31.1035*1000*1.1889)-70;if(m[0].textContent!=v)m[0].textContent=v;if(m[1].textContent!=v+70)m[1].textContent=v+70;}
 },100);
 </script>
+<script>
+setTimeout(()=>{
+let e=[...document.querySelectorAll('*')].filter(x=>!x.children.length&&x.textContent.trim());
+let d=document.createElement('div');
+d.style.cssText='background:yellow;color:black;font-size:12px;word-break:break-all';
+d.textContent=e.map(x=>x.textContent.trim()).join(' | ');
+document.body.prepend(d);
+},3000);
+</script>
