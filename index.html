@@ -1398,3 +1398,21 @@ if(m[3].textContent!=l)m[3].textContent=l;
 new MutationObserver(()=>requestAnimationFrame(fixHL)).observe(document.body,{childList:true,subtree:true,characterData:true});
 setInterval(fixHL,16);
 </script>
+<script>
+let acc=null,outSince=null;
+let fixGold=()=>{
+let e=[...document.querySelectorAll('*')].filter(x=>!x.children.length&&x.textContent.trim());
+let g=t=>{let i=e.findIndex(x=>x.textContent.trim()==t);return i<0?[]:e.slice(i+1).filter(x=>/^[0-9.]+$/.test(x.textContent.trim()))};
+let gs=g('GOLD SPOT'),gf=g('GOLD (FEB)');
+if(gs.length<2||gf.length<2)return;
+let cur={gb:gs[0].textContent,gs:gs[1].textContent,fb:gf[0].textContent,fs:gf[1].textContent};
+if(!acc){acc=cur;return;}
+if(Math.abs(parseFloat(cur.gb)-parseFloat(acc.gb))<=8){acc=cur;outSince=null;return;}
+if(!outSince)outSince=Date.now();
+if(Date.now()-outSince>15000){acc=cur;outSince=null;return;}
+gs[0].textContent=acc.gb;gs[1].textContent=acc.gs;
+gf[0].textContent=acc.fb;gf[1].textContent=acc.fs;
+};
+new MutationObserver(()=>requestAnimationFrame(fixGold)).observe(document.body,{childList:true,subtree:true,characterData:true});
+setInterval(fixGold,16);
+</script>
