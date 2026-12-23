@@ -1433,3 +1433,13 @@ b[0].textContent=A.fb;b[1].textContent=A.fs;
 new MutationObserver(()=>requestAnimationFrame(F)).observe(document.body,{childList:true,subtree:true,characterData:true});
 setInterval(F,16);})();
 </script>
+-->
+</script>
+<script>
+setTimeout(()=>{
+let d=document.createElement('div');
+d.style.cssText='background:yellow;color:red;font-size:30px;text-align:center';
+d.textContent='DEBUG';
+document.body.prepend(d);
+},2000);
+</script>
