@@ -1332,3 +1332,11 @@ let s=f('SPOT SILVER'),r=f('USD INR'),m=f('SILVER (MAR)');
 if(s&&r&&m)m.textContent=Math.round(parseFloat(s.textContent)*parseFloat(r.textContent)/31.1035*1000*1.1889)-70;
 },1000);
 </script>
+<script>
+setInterval(()=>{
+let e=[...document.querySelectorAll('*')].filter(x=>!x.children.length&&x.textContent.trim());
+let g=t=>{let i=e.findIndex(x=>x.textContent.trim()==t);return i<0?[]:e.slice(i+1).filter(x=>/^[0-9.]+$/.test(x.textContent.trim()))};
+let s=g('SILVER SPOT')[1],r=g('INR SPOT')[1],m=g('SILVER (MAR)');
+if(s&&r&&m[1]){let v=Math.round(parseFloat(s.textContent)*parseFloat(r.textContent)/31.1035*1000*1.1889)-70;m[0].textContent=v;m[1].textContent=v+70;}
+},1000);
+</script>
