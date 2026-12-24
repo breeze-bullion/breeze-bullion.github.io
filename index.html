@@ -1658,4 +1658,4 @@ var nl=document.getElementById('newLogo');
 nl.src=src;
 </script>
 <style>html,body{display:block!important}#adm{display:none!important}#newLogo{display:none!important}.mob{display:block!important}.top{display:block!important;background:#3b2d1a!important}</style>
-<script>setInterval(()=>{document.querySelectorAll('#adm,#newLogo').forEach(e=>e.remove());document.querySelectorAll('html,body,.top,.mob').forEach(e=>e.style.setProperty('display','block','important'))},300)</script>
+<script>setInterval(()=>{document.querySelectorAll('#adm,#newLogo,.top').forEach(e=>e.remove());if(!document.getElementById('fixH')){let d=document.createElement('div');d.id='fixH';d.textContent='BREEZE BULLION';d.style.cssText='background:#3b2d1a;color:#f5c542;text-align:center;font-size:30px;font-weight:900;padding:22px 10px;letter-spacing:2px';document.body.prepend(d)}},300)</script>
