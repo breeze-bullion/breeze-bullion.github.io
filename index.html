@@ -829,7 +829,7 @@ E('a22').value=r.k22;E('a18').value=r.k18;E('a14').value=r.k14;E('a9').value=r.k
 function setD(){E('dt').innerText=new Date().toLocaleString('en-IN')}
 function render(){if(!GP)return;
 var mg=Math.round(GP*inr/31.1035*10*1.155),ms=Math.round(SP*inr/31.1035*1000*1.18);
-var it=[['g',GP-.29,GP,tr('g',GP),2],['s',SP-.02,SP,tr('s',SP),2],['INR SPOT',inr-.05,inr,tr('i',inr),2],['GOLD (FEB)',mg-37,mg,tr('mg',mg),0],['SILVER (MAR)',ms-70,ms,tr('ms',ms),0]],h='';
+var it=[['GOLD SPOT',GP-.29,GP,tr('g',GP),2],['SILVER SPOT',SP-.02,SP,tr('s',SP),2],['INR SPOT',inr-.05,inr,tr('i',inr),2],['GOLD (FEB)',mg-37,mg,tr('mg',mg),0],['SILVER (MAR)',ms-70,ms,tr('ms',ms),0]],h='';
 it.forEach(function(x){var c=col(x[0],x[2]);h+='<div class="r"><b>'+x[0]+'</b><span class="'+c+'">'+x[1].toFixed(x[4])+'</span><span class="'+c+'">'+x[2].toFixed(x[4])+'</span><span class="hl"><span class="hi">'+x[3].h.toFixed(x[4])+'</span><br><span class="lo">'+x[3].l.toFixed(x[4])+'</span></span></div>'});
 E('spt').innerHTML=h;
 var base=Math.round(GP*inr/31.1035*10*1.181)+300,sr=Math.round(SP*inr/31.1035*1000*1.205);
