@@ -63,22 +63,6 @@ window._notifMoved=1;
 </style>
 <script>
 setInterval(function(){
-var els=document.querySelectorAll('div,button,p,h1,h2,h3');
-for(var i=0;i<els.length;i++){
-if(els[i].textContent.trim().indexOf('SAVE READY')>-1 && els[i].children.length<3){
-els[i].classList.add('scrollnews');
-els[i].innerHTML='<span id="newstxt2">Loading...</span>';
-fetch('https://breeze-bullion-default-rtdb.firebaseio.com/content.json')
-.then(r=>r.json()).then(c=>{
-var t=document.getElementById('newstxt2');
-if(t)t.textContent='📰 '+(c&&c.news?c.news:'');
-});
-break;
-}
-}
-},500);
-</script><script>
-setInterval(function(){
 var a=document.getElementById('adm');
 if(!a||document.getElementById('plabel'))return;
 a.childNodes.forEach(function(n){
@@ -111,52 +95,8 @@ fetch('https://breeze-bullion-default-rtdb.firebaseio.com/rates.json',{method:'P
 }
 });
 },100);
-</script><script>
-setInterval(function(){
-document.querySelectorAll('button').forEach(function(b){
-if(b.textContent.includes('SAVE CONTENT'))b.onclick=function(){
-if(document.getElementById('p1').value.trim()!='1234')return alert('Wrong Password');
-fetch('https://breeze-bullion-default-rtdb.firebaseio.com/content.json',{method:'PUT',body:JSON.stringify({tech:ctech.value,msg:cmsg.value,news:cnews.value})})
-.then(r=>alert(r.ok?'Content Saved ✅':'Error '+r.status)).catch(e=>alert('Error '+e));
-};
-if(b.textContent.includes('NOTIFICATION'))b.onclick=function(){
-if(document.getElementById('p1').value.trim()!='1234')return alert('Wrong Password');
-var g=function(i){return +document.getElementById(i).value};
-var r={k22:g('a22'),k18:g('a18'),k14:g('a14'),k9:g('a9'),sil:g('asil'),loc:g('aloc'),mum:g('amum'),slm:g('aslm')};
-fetch('https://breeze-bullion-default-rtdb.firebaseio.com/rates.json',{method:'PUT',body:JSON.stringify(r)})
-.then(x=>alert(x.ok?'Rate Saved ✅':'Error '+x.status)).catch(e=>alert('Error '+e));
-};
-});
-},100);
-</script><script>
-setInterval(function(){
-document.querySelectorAll('button').forEach(function(b){
-if(b.textContent.includes('SAVE CONTENT'))b.onclick=function(){
-if(document.getElementById('p1').value!='1234')return alert('Wrong Password');
-fetch('https://breeze-bullion-default-rtdb.firebaseio.com/content.json',{method:'PUT',body:JSON.stringify({tech:ctech.value,msg:cmsg.value,news:cnews.value})})
-.then(r=>alert(r.ok?'Content Saved ✅':'Error '+r.status)).catch(e=>alert('Error '+e));
-};
-if(b.textContent.includes('NOTIFICATION'))b.onclick=function(){
-if(document.getElementById('p1').value!='1234')return alert('Wrong Password');
-var g=function(i){return +document.getElementById(i).value};
-var r={k22:g('a22'),k18:g('a18'),k14:g('a14'),k9:g('a9'),sil:g('asil'),loc:g('aloc'),mum:g('amum'),slm:g('aslm')};
-fetch('https://breeze-bullion-default-rtdb.firebaseio.com/rates.json',{method:'PUT',body:JSON.stringify(r)})
-.then(x=>alert(x.ok?'Rate Saved ✅':'Error '+x.status)).catch(e=>alert('Error '+e));
-};
-});
-},1000);
-</script><script>
-setInterval(function(){
-document.querySelectorAll('button').forEach(function(b){
-if(b.textContent.includes('SAVE CONTENT'))b.onclick=function(){
-if(document.getElementById('p').value!='1234')return alert('Wrong Password');
-var d={tech:ctech.value,msg:cmsg.value,news:cnews.value};
-fetch('https://breeze-bullion-default-rtdb.firebaseio.com/content.json',{method:'PUT',body:JSON.stringify(d)})
-.then(r=>alert(r.ok?'Saved ✅':'Error '+r.status)).catch(e=>alert('Error '+e));
-};
-});
-},1000);
-</script><script>
+</script>                                                                                           </script>
+<script>
 window.addEventListener('load',function(){
 window.saveC=function(){
 if(document.getElementById('p').value!='1234')return alert('Wrong Password');
