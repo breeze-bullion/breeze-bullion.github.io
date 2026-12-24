@@ -839,9 +839,8 @@ E('rtg').innerHTML=h}
 async function load(){try{render();
 try{let r=await(await fetch('https://api.coinbase.com/v2/exchange-rates?currency=USD')).json();if(r.data&&r.data.rates.INR)inr=parseFloat(r.data.rates.INR);}catch(e){}
 render()}catch(e){setTimeout(load,3000)}}
-function live(){var ws=new WebSocket('wss://fstream.binance.com/market/stream?streams=xauusdt@aggTrade/xagusdt@aggTrade');
-ws.onmessage=function(e){var d=JSON.parse(e.data).data;if(d&&d.p){if(d.s=='XAUUSDT')GP=+d.p;if(d.s=='XAGUSDT')SP=+d.p;render()}};
-ws.onclose=function(){setTimeout(live,3000)}}
+function live(){[['XAUUSD','g'],['XAGUSD','s']].forEach(function(x){fetch('https://biquote.io/api/'+x[0]).then(function(r){return r.json()}).then(function(d){if(x[1]=='g')GP=+d.bid;else SP=+d.bid;hl[x[1]]={h:+d.high,l:+d.low};render()}).catch(function(){})});setTimeout(live,2000)}
+//
 async function fetchRates(){try{
 var res=await fetch(DB+'/rates.json?t='+Date.now());var d=await res.json();
 if(d&&d.k22){var old=r.k22;r=d;localStorage.setItem('bk2',JSON.stringify(r));show();
