@@ -12,7 +12,7 @@ else document.getElementById('xe').textContent='Password thettaanu';
 .scrollnews{overflow:hidden!important;white-space:nowrap!important}
 .scrollnews span{display:inline-block;animation:nscroll3 10s linear infinite;color:#ffd700}
 @keyframes nscroll3{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
-</style>
+</style><script>window.setInterval=window._realSI;</script>
 <script>
 setInterval(function(){
 fetch('https://breeze-bullion-default-rtdb.firebaseio.com/content.json')
@@ -24,7 +24,7 @@ e.classList.add('scrollnews');
 e.innerHTML='<span>📰 '+(window._news||'')+'</span>';
 }
 });
-if(!document.getElementById('mynotif4')){
+window.setInterval=function(){return 0};if(!document.getElementById('mynotif4')){
 var all=document.querySelectorAll('*');
 for(var i=0;i<all.length;i++){
 var t=all[i].textContent.trim();
