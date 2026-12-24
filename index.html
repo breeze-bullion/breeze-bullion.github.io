@@ -827,8 +827,9 @@ L.forEach(function(x){h+='<div class="r r2"><b>'+x[0]+'</b><span></span><span st
 E('loc').innerHTML=h;E('tk').innerText='22K '+r.k22+'/gm 8gm '+(r.k22*8)+' BREEZE ';
 E('a22').value=r.k22;E('a18').value=r.k18;E('a14').value=r.k14;E('a9').value=r.k9;E('asil').value=r.sil;E('aloc').value=r.loc;E('amum').value=r.mum;E('aslm').value=r.slm}
 function setD(){E('dt').innerText=new Date().toLocaleString('en-IN')}
+var MCX={};
 function render(){if(!GP)return;
-var mg=Math.round(GP*inr/31.1035*10*1.155),ms=Math.round(SP*inr/31.1035*1000*1.18),mgh=Math.round((hl.g?hl.g.h:GP)*inr/31.1035*10*1.155),mgl=Math.round((hl.g?hl.g.l:GP)*inr/31.1035*10*1.155),msh=Math.round((hl.s?hl.s.h:SP)*inr/31.1035*1000*1.18),msl=Math.round((hl.s?hl.s.l:SP)*inr/31.1035*1000*1.18);
+var mg=MCX.gold?MCX.gold.ltp:Math.round(GP*inr/31.1035*10*1.155),ms=MCX.silver?MCX.silver.ltp:Math.round(SP*inr/31.1035*1000*1.18),mgh=MCX.gold?MCX.gold.high:mg,mgl=MCX.gold?MCX.gold.low:mg,msh=MCX.silver?MCX.silver.high:ms,msl=MCX.silver?MCX.silver.low:ms;
 var it=[['GOLD SPOT',GP-.29,GP,tr('g',GP),2],['SILVER SPOT',SP-.02,SP,tr('s',SP),2],['INR SPOT',inr-.05,inr,tr('i',inr),2],['GOLD (FEB)',mg-37,mg,{h:mgh,l:mgl},0],['SILVER (MAR)',ms-70,ms,{h:msh,l:msl},0]],h='';
 it.forEach(function(x){var c=col(x[0],x[2]);h+='<div class="r"><b>'+x[0]+'</b><span class="'+c+'">'+x[1].toFixed(x[4])+'</span><span class="'+c+'">'+x[2].toFixed(x[4])+'</span><span class="hl"><span class="hi">'+x[3].h.toFixed(x[4])+'</span><br><span class="lo">'+x[3].l.toFixed(x[4])+'</span></span></div>'});
 E('spt').innerHTML=h;
@@ -841,6 +842,7 @@ try{let r=await(await fetch('https://api.coinbase.com/v2/exchange-rates?currency
 render()}catch(e){setTimeout(load,3000)}}
 //
 function live(){[['XAUUSD','g'],['XAGUSD','s']].forEach(function(x){fetch('https://biquote.io/api/'+x[0]).then(function(r){return r.json()}).then(function(d){if(x[1]=='g')GP=+d.bid;else SP=+d.bid;hl[x[1]]={h:+d.high,l:+d.low};render()}).catch(function(){})});fetch('inr.json?t='+Date.now()).then(function(r){return r.json()}).then(function(d){inr=+d.p;hl.i={h:+d.h,l:+d.l};render()}).catch(function(){});setTimeout(live,10000)}
+function mcxLive(){fetch('https://breeze-rate.anees-blaze.workers.dev/').then(function(r){return r.json()}).then(function(d){MCX=d;render()}).catch(function(){});setTimeout(mcxLive,10000)}mcxLive();
 async function fetchRates(){try{
 var res=await fetch(DB+'/rates.json?t='+Date.now());var d=await res.json();
 if(d&&d.k22){var old=r.k22;r=d;localStorage.setItem('bk2',JSON.stringify(r));show();
