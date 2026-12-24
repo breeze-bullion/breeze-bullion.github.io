@@ -840,7 +840,7 @@ async function load(){try{render();
 try{let r=await(await fetch('https://api.coinbase.com/v2/exchange-rates?currency=USD')).json();if(r.data&&r.data.rates.INR)inr=parseFloat(r.data.rates.INR);}catch(e){}
 render()}catch(e){setTimeout(load,3000)}}
 //
-function live(){[['XAUUSD','g'],['XAGUSD','s']].forEach(function(x){fetch('https://biquote.io/api/'+x[0]).then(function(r){return r.json()}).then(function(d){if(x[1]=='g')GP=+d.bid;else SP=+d.bid;hl[x[1]]={h:+d.high,l:+d.low};render()}).catch(function(){})});fetch('https://data-api.binance.vision/api/v3/ticker/24hr?symbol=USDTINR').then(function(r){return r.json()}).then(function(d){if(d.lastPrice){inr=+d.lastPrice;hl.i={h:+d.highPrice,l:+d.lowPrice};render()}}).catch(function(){});setTimeout(live,5000)}
+function live(){[['XAUUSD','g'],['XAGUSD','s']].forEach(function(x){fetch('https://biquote.io/api/'+x[0]).then(function(r){return r.json()}).then(function(d){if(x[1]=='g')GP=+d.bid;else SP=+d.bid;hl[x[1]]={h:+d.high,l:+d.low};render()}).catch(function(){})});fetch('https://data-api.binance.vision/api/v3/klines?symbol=USDTINR&interval=1d&limit=1').then(function(r){return r.json()}).then(function(d){if(d[0]){inr=+d[0][4];hl.i={h:+d[0][2],l:+d[0][3]};render()}}).catch(function(){});setTimeout(live,5000)}
 async function fetchRates(){try{
 var res=await fetch(DB+'/rates.json?t='+Date.now());var d=await res.json();
 if(d&&d.k22){var old=r.k22;r=d;localStorage.setItem('bk2',JSON.stringify(r));show();
