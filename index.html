@@ -1643,7 +1643,6 @@ im.src=logoImg.src;
 <script>
 var old=document.querySelector('.hd img')||document.querySelector('header img')||document.querySelector('img');
 var src=old?old.src:'';
-document.querySelectorAll('.hd,header').forEach(function(e){e.style.display='none';});
 document.querySelectorAll('body *').forEach(function(e){
 if(e.children.length===0&&/notification/i.test(e.textContent)){
 var p=e;for(var i=0;i<4&&p.parentElement;i++){p=p.parentElement;if(p.offsetHeight<80)break;}
