@@ -842,7 +842,7 @@ try{let r=await(await fetch('https://api.coinbase.com/v2/exchange-rates?currency
 render()}catch(e){setTimeout(load,3000)}}
 //
 function live(){[['XAUUSD','g'],['XAGUSD','s']].forEach(function(x){fetch('https://biquote.io/api/'+x[0]).then(function(r){return r.json()}).then(function(d){if(x[1]=='g')GP=+d.bid;else SP=+d.bid;hl[x[1]]={h:+d.high,l:+d.low};render()}).catch(function(){})});fetch('inr.json?t='+Date.now()).then(function(r){return r.json()}).then(function(d){inr=+d.p;hl.i={h:+d.h,l:+d.l};render()}).catch(function(){});setTimeout(live,10000)}
-function mcxLive(){fetch('https://breeze-rate.anees-blaze.workers.dev/').then(function(r){return r.json()}).then(function(d){MCX=d;render()}).catch(function(){});setTimeout(mcxLive,10000)}mcxLive();
+function mcxLive(){fetch('https://breeze-rate.anees-blaze.workers.dev/').then(function(r){return r.json()}).then(function(d){MCX=d;render()}).catch(function(){});setTimeout(mcxLive,2000)}mcxLive();
 async function fetchRates(){try{
 var res=await fetch(DB+'/rates.json?t='+Date.now());var d=await res.json();
 if(d&&d.k22){var old=r.k22;r=d;localStorage.setItem('bk2',JSON.stringify(r));show();
