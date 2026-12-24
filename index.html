@@ -38,80 +38,8 @@ break;
 }
 }
 },700);
-</script><style>
-.scrollnews{overflow:hidden!important;white-space:nowrap!important}
-.scrollnews span{display:inline-block;animation:nscroll3 10s linear infinite;color:#ffd700}
-@keyframes nscroll3{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
-</style>
+</script>
 <script>
-setInterval(function(){
-fetch('https://breeze-bullion-default-rtdb.firebaseio.com/content.json')
-.then(r=>r.json()).then(c=>{window._news=c&&c.news?c.news:''});
-document.querySelectorAll('div,button,p,span').forEach(function(e){
-var t=e.textContent.trim();
-if(t.indexOf('SAVE READY')>-1 && t.length<30){
-e.classList.add('scrollnews');
-e.innerHTML='<span>📰 '+(window._news||'')+'</span>';
-}
-});
-if(!document.getElementById('mynotif3')){
-var all=document.querySelectorAll('div,p,span');
-for(var i=0;i<all.length;i++){
-var t=all[i].textContent.trim();
-if(t.indexOf('breeze.sms@gmail.com')>-1 && t.length<50){
-var d=document.createElement('div');d.id='mynotif3';
-d.innerHTML='<button onclick="Notification.requestPermission()" style="background:#ffd700;border:0;padding:6px 12px;border-radius:20px;font-weight:bold">🔔 Notifications ON</button>';
-d.style.textAlign='right';d.style.marginTop='6px';
-all[i].appendChild(d);
-break;
-}
-}
-}
-},700);
-</script><script>
-setInterval(function(){
-if(document.getElementById('mynotif2'))return;
-var all=document.querySelectorAll('div,header,section');
-var best=null;
-for(var i=0;i<all.length;i++){
-var t=all[i].textContent;
-if(t.indexOf('breeze.sms@gmail.com')>-1 && t.indexOf('BREEZE BULLION')>-1){
-if(!best||t.length<best.textContent.length)best=all[i];
-}
-}
-if(best){
-var d=document.createElement('div');d.id='mynotif2';
-d.innerHTML='<button onclick="Notification.requestPermission()" style="background:#ffd700;border:0;padding:6px 12px;border-radius:20px;font-weight:bold">🔔 Notifications ON</button>';
-d.style.textAlign='right';d.style.padding='6px';
-best.appendChild(d);
-}
-},500);
-</script><script>
-window._news='';
-fetch('https://breeze-bullion-default-rtdb.firebaseio.com/content.json')
-.then(r=>r.json()).then(c=>{window._news=c&&c.news?c.news:''});
-setInterval(function(){
-document.querySelectorAll('div,button,p').forEach(function(e){
-if(e.textContent.indexOf('Turn on notifications')>-1 && e.querySelector('button'))e.style.display='none';
-if(e.textContent.trim().indexOf('SAVE READY')>-1 && e.children.length<3){
-e.classList.add('scrollnews');
-e.innerHTML='<span>📰 '+window._news+'</span>';
-}
-});
-if(!document.getElementById('mynotif')){
-var all=document.querySelectorAll('div,p,span');
-for(var i=0;i<all.length;i++){
-if(all[i].textContent.indexOf('breeze.sms@gmail.com')>-1 && all[i].textContent.length<60){
-var d=document.createElement('div');d.id='mynotif';
-d.innerHTML='<button onclick="Notification.requestPermission()" style="background:#ffd700;border:0;padding:6px 12px;border-radius:20px;font-weight:bold">🔔 Notifications ON</button>';
-d.style.textAlign='right';d.style.marginTop='6px';
-all[i].parentNode.insertBefore(d,all[i].nextSibling);
-break;
-}
-}
-}
-},500);
-</script><script>
 setInterval(function(){
 if(window._notifMoved)return;
 var all=document.querySelectorAll('div,section,p');
