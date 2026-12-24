@@ -1,0 +1,31 @@
+name: INR
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - << 'PY'
+          import json,urllib.request
+          u='https://query1.finance.yahoo.com/v8/finance/chart/USDINR=X?interval=5m&range=1d'
+          r=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+          d=json.load(urllib.request.urlopen(r))
+          x=d['chart']['result'][0]
+          q=x['indicators']['quote'][0]
+          hs=[v for v in q['high'] if v]
+          ls=[v for v in q['low'] if v]
+          o={'p':x['meta']['regularMarketPrice'],'h':max(hs),'l':min(ls)}
+          open('inr.json','w').write(json.dumps(o))
+          print(o)
+          PY
+          git config user.name bot
+          git config user.email bot@github.com
+          git add inr.json
+          git diff --cached --quiet || git commit -m INR
+          git push
