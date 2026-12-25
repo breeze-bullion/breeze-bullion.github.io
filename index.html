@@ -1492,3 +1492,27 @@ nl.src=src;
 <script>setInterval(function(){document.querySelectorAll('div,p,span').forEach(function(el){if(el.children.length||el.textContent.trim()!='Update illa')return;var p=el.parentElement,t=p?p.textContent.toLowerCase():'';var key=t.includes('technical')||t.includes('tech')?'tech':t.includes('message')?'msg':'news';fetch('https://breeze-bullion-default-rtdb.firebaseio.com/content.json?x='+Date.now()).then(function(r){return r.json()}).then(function(o){if(o&&o[key])el.textContent=o[key]})})},500)</script>
 <script>(function f(){var e=document.getElementById('ctext'),t=document.getElementById('ctitle');if(e&&t&&e.textContent.trim()=='Update illa'){var s=t.textContent.toLowerCase(),k=s.includes('tech')?'tech':s.includes('message')?'msg':'news';fetch('https://breeze-bullion-default-rtdb.firebaseio.com/content.json?x='+Date.now()).then(function(r){return r.json()}).then(function(o){if(o&&o[k])e.textContent=o[k]})}setTimeout(f,500)})()</script>
 <script>(function f(){var es=document.querySelectorAll('#ctext'),ts=document.querySelectorAll('#ctitle');es.forEach(function(e,i){var t=ts[i]||ts[0];if(t&&e.textContent.trim()=='Update illa'){var s=t.textContent.toLowerCase(),k=s.includes('tech')?'tech':s.includes('message')?'msg':'news';fetch('https://breeze-bullion-default-rtdb.firebaseio.com/content.json?x='+Date.now()).then(function(r){return r.json()}).then(function(o){if(o&&o[k])e.textContent=o[k]})}});setTimeout(f,500)})()</script>
+<script>
+(function(){
+var M={gold:'GOLD RATE',local:'LOCAL BULLION',rtgs:'BULLION RTGS'};
+function box(label){
+var all=document.querySelectorAll('*'),el=null,i;
+for(i=0;i<all.length;i++){if(all[i].children.length===0&&all[i].textContent.trim().toUpperCase()===label){el=all[i];break}}
+if(!el)return null;
+var others=Object.values(M).filter(function(x){return x!==label});
+while(el.parentElement&&el.parentElement!==document.body){
+var t=el.parentElement.textContent.toUpperCase();
+if(others.some(function(x){return t.indexOf(x)>-1}))break;
+el=el.parentElement;
+}
+return el;
+}
+function apply(){
+fetch('https://breeze-bullion-default-rtdb.firebaseio.com/toggles.json?x='+Date.now()).then(function(r){return r.json()}).then(function(o){
+if(!o)return;
+Object.keys(M).forEach(function(k){var b=box(M[k]);if(b)b.style.display=(o[k]===false?'none':'')});
+}).catch(function(){});
+}
+apply();setInterval(apply,3000);
+})();
+</script>
