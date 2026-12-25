@@ -48,12 +48,3 @@ function saveC(){if(!ok())return;
 fetch(DB+'content.json',{method:'PUT',body:JSON.stringify({tech:ctech.value,msg:cmsg.value,news:cnews.value})})
 .then(r=>alert(r.ok?'Content Saved ✅':'Error '+r.status));}
 </script>
-<div style="background:#111;color:#fff;padding:15px;margin:15px;border-radius:10px;font-family:sans-serif"><h3>Rate Sections ON/OFF</h3><div id="bbtgl"></div></div>
-<script>
-(function(){
-var bbT={gold:true,local:true,rtgs:true},bbU='https://breeze-bullion-default-rtdb.firebaseio.com/toggles.json';
-function bbDraw(){document.getElementById('bbtgl').innerHTML=['gold','local','rtgs'].map(function(k){return '<button onclick="bbFlip(\''+k+'\')" style="display:block;width:100%;margin:8px 0;padding:12px;font-size:16px">'+k.toUpperCase()+' : '+(bbT[k]?'ON':'OFF')+'</button>'}).join('')}
-window.bbFlip=function(k){bbT[k]=!bbT[k];fetch(bbU,{method:'PUT',body:JSON.stringify(bbT)}).then(bbDraw)};
-fetch(bbU+'?x='+Date.now()).then(function(r){return r.json()}).then(function(o){if(o&&typeof o.gold!=='undefined')bbT=o;bbDraw()});
-})();
-</script>
