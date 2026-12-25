@@ -1,0 +1,1478 @@
+<style>#mynotif4{opacity:0;animation:nf 0s 2s forwards}@keyframes nf{to{opacity:1}}#admDiv,#adm{display:none!important}</style><script>window._realSI=window.setInterval;window._q=[];window.setInterval=function(f,t){window._q.push([f,t]);return 0};setTimeout(function(){window.setInterval=window._realSI;window._q.forEach(function(x){try{window._realSI(x[0],x[1])}catch(e){}})},3000);</script><script>window._realSI(function(){document.querySelectorAll('button,a').forEach(function(e){if(e.textContent.trim().endsWith('Admin'))e.style.display='none'})},300);</script><script>
+if(location.hash=='#admin'){
+var x=document.createElement('div');
+x.style.cssText='position:fixed;inset:0;z-index:100001;background:#111;color:#d4af37;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px';
+x.innerHTML='<h2>Admin Password</h2><input id="xp" type="password" placeholder="Password" style="width:100%;max-width:320px;padding:14px;border-radius:10px;font-size:17px"><button id="xb" style="width:100%;max-width:320px;padding:14px;border-radius:10px;background:#d4af37;border:none;font-weight:bold">OPEN</button><div id="xe" style="color:#ff6666"></div>';
+document.body.appendChild(x);
+document.getElementById('xb').onclick=function(){
+if(document.getElementById('xp').value=='2306')x.remove();
+else document.getElementById('xe').textContent='Password thettaanu';
+};}
+</script><link rel="manifest" href="manifest.json"><link rel="icon" href="IMG-20261220-WA4430.jpg"><style>
+.scrollnews{overflow:hidden!important;white-space:nowrap!important}
+.scrollnews span{display:inline-block;animation:nscroll3 10s linear infinite;color:#ffd700}
+@keyframes nscroll3{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+</style><script>window.setInterval=window._realSI;</script>
+<script>
+setInterval(function(){
+fetch('https://breeze-bullion-default-rtdb.firebaseio.com/content.json')
+.then(r=>r.json()).then(c=>{window._news=c&&c.news?c.news:''});
+document.querySelectorAll('*').forEach(function(e){
+var t=e.textContent.trim();
+if((t.indexOf('SAVE READY')>-1||t.indexOf('NOTIFICATION ON')>-1) && t.length<40 && window._news && !e.classList.contains('scrollnews')){
+e.classList.add('scrollnews');
+e.innerHTML='<span>📰 '+(window._news||'')+'</span>';
+}
+});
+window.setInterval=function(){return 0};if(!document.getElementById('mynotif4')){
+var all=document.querySelectorAll('*');
+for(var i=0;i<all.length;i++){
+var t=all[i].textContent.trim();
+if(t.indexOf('breeze.sms@gmail.com')>-1 && t.length<40){
+var d=document.createElement('div');d.id='mynotif4';
+d.innerHTML='<button onclick="Notification.requestPermission()" style="background:#ffd700;border:0;padding:6px 12px;border-radius:20px;font-weight:bold">🔔 Notification ON ചെയ്യൂ</button>';
+d.style.textAlign='right';d.style.marginTop='6px';
+all[i].appendChild(d);
+break;
+}
+}
+}
+},100);
+</script>
+<script>
+setInterval(function(){
+if(window._notifMoved)return;
+var all=document.querySelectorAll('div,section,p');
+var notif=null,email=null;
+for(var i=0;i<all.length;i++){
+var t=all[i].textContent;
+if(!notif && t.indexOf('Turn on notifications')>-1 && all[i].querySelector('button'))notif=all[i];
+if(t.indexOf('breezebullion@gmail.com')>-1 && t.length<100)email=all[i];
+}
+if(notif&&email){
+email.parentNode.insertBefore(notif,email.nextSibling);
+notif.style.margin='10px 0';
+window._notifMoved=1;
+}
+},500);
+</script><style>
+#newsbar{display:none!important}
+.scrollnews{overflow:hidden!important;white-space:nowrap!important}
+.scrollnews span{display:inline-block;padding-left:100%;animation:nscroll2 15s linear infinite;color:#ffd700}
+@keyframes nscroll2{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+</style>
+<script>
+setInterval(function(){
+var a=document.getElementById('adm');
+if(!a||document.getElementById('plabel'))return;
+a.childNodes.forEach(function(n){
+if(n.nodeType==3&&['22K','18K','14K','9K','SILVER','LOCAL','MUMBAI','SLM'].includes(n.textContent.trim()))n.textContent='';
+});
+var L={p1:'Password',a22:'22K',a18:'18K',a14:'14K',a9:'9K',asil:'SILVER',aloc:'LOCAL',amum:'MUMBAI',aslm:'SLM'};
+Object.keys(L).forEach(function(id){
+var e=document.getElementById(id);if(!e)return;
+var s=document.createElement('div');
+s.id=id=='p1'?'plabel':'';
+s.textContent=L[id];
+s.style.cssText='font-weight:bold;margin-top:12px';
+e.parentNode.insertBefore(s,e);
+e.style.width='100%';
+});
+},500);
+</script><script>
+setInterval(function(){
+document.querySelectorAll('button').forEach(function(b){
+if(b.textContent.includes('NOTIFICATION')){
+b.textContent='SAVE READY ✅';
+b.onclick=function(){
+alert('Button work cheyyunnu');
+if(document.getElementById('p1').value.trim()!='1234')return alert('Wrong Password');
+var g=function(i){return +document.getElementById(i).value};
+var r={k22:g('a22'),k18:g('a18'),k14:g('a14'),k9:g('a9'),sil:g('asil'),loc:g('aloc'),mum:g('amum'),slm:g('aslm')};
+fetch('https://breeze-bullion-default-rtdb.firebaseio.com/rates.json',{method:'PUT',body:JSON.stringify(r)})
+.then(x=>alert(x.ok?'Rate Saved ✅':'Error '+x.status)).catch(e=>alert('Error '+e));
+};
+}
+});
+},100);
+</script>                                                                                           </script>
+<script>
+window.addEventListener('load',function(){
+window.saveC=function(){
+if(document.getElementById('p').value!='1234')return alert('Wrong Password');
+_c={tech:ctech.value,msg:cmsg.value,news:cnews.value};
+fetch(DB+'/content.json',{method:'PUT',body:JSON.stringify(_c)}).then(r=>alert(r.ok?'Saved ✅':'Save error '+r.status));
+};
+});
+</script><div id="cbox" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#111;color:#fff;z-index:2147483646;padding:70px 20px;box-sizing:border-box;overflow:auto">
+<button onclick="cbox.style.display='none'" style="float:right;font-size:22px">✕</button>
+<h2 id="ctitle" style="color:#f5c542"></h2>
+<p id="ctext" style="font-size:18px;white-space:pre-wrap;line-height:1.6"></p>
+</div>
+<script>
+var _c={tech:'',msg:'',news:''};
+window.addEventListener('load',function(){
+fetch(DB+'/content.json?x='+Date.now()).then(r=>r.json()).then(d=>{if(d)_c=d;}).catch(e=>{});
+var a=document.getElementById('adm');
+if(a){a.innerHTML+='<h3>Technical Analysis</h3><textarea id="ctech" style="width:95%;height:80px;font-size:16px"></textarea><h3>Messages</h3><textarea id="cmsg" style="width:95%;height:80px;font-size:16px"></textarea><h3>News</h3><textarea id="cnews" style="width:95%;height:80px;font-size:16px"></textarea><br><button onclick="saveC()" style="padding:14px;font-size:18px;width:95%">SAVE CONTENT</button>';
+setTimeout(function(){ctech.value=_c.tech||'';cmsg.value=_c.msg||'';cnews.value=_c.news||'';},1500);}
+});
+function saveC(){
+if(document.getElementById('p').value!='breeze123')return alert('Wrong Password');
+_c={tech:ctech.value,msg:cmsg.value,news:cnews.value};
+fetch(DB+'/content.json',{method:'PUT',body:JSON.stringify(_c)}).then(r=>alert(r.ok?'Saved ✅':'Save error '+r.status));
+}
+document.addEventListener('click',function(e){
+var t=e.target.textContent||'';
+var k=t.includes('Technical')?'tech':t.includes('Messages')?'msg':t.trim()=='📰 News'?'news':'';
+if(k&&!e.target.closest('#adm')){e.preventDefault();e.stopPropagation();
+ctitle.textContent=t.trim();ctext.textContent=_c[k]||'Update udane varum.';
+cbox.style.display='block';}
+},true);
+</script><style>
+html body #adm{display:none!important}
+html body #adm:target{display:block!important;position:fixed!important;top:0!important;left:0!important;width:100%!important;background:#fff!important;z-index:2147483647!important;padding:20px!important}
+</style><style>
+#adm{display:none!important;position:fixed!important;top:0!important;left:0!important;width:100%!important;background:#fff!important;z-index:2147483647!important;padding:20px!important}
+</style>
+<script>window.setInterval=window._realSI;</script><script>let _p3=window.prompt,_c3=null,_t3=0;window.prompt=(m,d)=>{if(String(m).toLowerCase().includes('password')&&_c3&&Date.now()-_t3<120000)return _c3;_c3=_p3(m,d);_t3=Date.now();return _c3}</script><!DOCTYPE html><html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>BREEZE BULLION</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#3b2d1a">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#f3f3f3;padding-bottom:20px}
+.top{background:#3b2d1a;text-align:center;padding:14px;position:relative}
+.mob{position:absolute;right:10px;top:10px;color:#fff;font-size:12px;font-weight:700}
+.logo{font-size:34px;color:#d4af37;font-weight:900;letter-spacing:3px;margin-top:24px}.sub{color:#d4af37;letter-spacing:3px}
+.tick{background:#f5d76e;font-weight:800;padding:10px;overflow:hidden;white-space:nowrap}
+.tick span{display:inline-block;animation:s 14s linear infinite}@keyframes s{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.bar{display:flex;justify-content:space-between;align-items:center;background:#fff;margin:10px;padding:10px;border-radius:12px;font-weight:700}
+.ic{width:50px;height:50px;border-radius:50%;background:#d4af37;display:flex;align-items:center;justify-content:center;font-size:22px;text-decoration:none}
+.h{background:#3b2d1a;color:#fff;margin:10px;border-radius:10px;padding:13px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:5px;font-weight:900;font-size:13px}
+.h2{grid-template-columns:1.3fr 1fr 1fr}.hg{background:#078a1e;grid-template-columns:1.3fr 1fr 1fr}
+.r{background:#fff;margin:7px 10px;border-radius:10px;padding:9px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:5px;align-items:center;font-weight:700;font-size:13px}
+.r2{grid-template-columns:1.3fr 1fr 1fr}.g{background:#078a1e;color:#fff;text-align:center;padding:10px 2px;border-radius:8px}
+.red{background:#e53935;color:#fff;text-align:center;padding:10px 2px;border-radius:8px}
+.b{background:#3b2d1a;color:#fff;text-align:center;padding:11px 2px;border-radius:8px}
+.hl{text-align:right}.hi{color:green}.lo{color:red}
+.btn{display:block;margin:12px;border-radius:30px;padding:15px;text-align:center;font-weight:800;text-decoration:none;border:0;width:calc(100% - 24px);font-size:16px}
+.wa{background:#25D366;color:#fff}.cl{background:#d4af37;color:#000}.nt{background:#3b2d1a;color:#f5d76e}
+.adm{opacity:0;background:#ddd;text-align:center;padding:10px;margin:12px;border-radius:10px}
+#adm{display:none;background:#fff;margin:
+#adm input{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px}
+#adm label{font-size:12px;font-weight:700}
+#adm button{width:100%;padding:12px;background:#3b2d1a;color:#f5d76e;border:0;border-radius:9px;font-weight:800}
+</style></head><body><div style="background:#3b2d1a;color:#f5c542;text-align:center;font-size:30px;font-weight:900;padding:22px;letter-spacing:2px">BREEZE BULLION<div style="font-size:15px;color:#fff">9539 272 306</div></div><style>body>div:nth-of-type(2){display:none!important}</style>
+  <div style="background:#2e1709;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:8px 10px"><div style="color:#d4af37;font-size:26px">☰</div><img src="IMG-20261218-WA3361.jpg" style="width:100px"><div style="text-align:right;font-size:11px;line-height:1.7">📱 9074232130<br>✉️ breeze.sms@gmail.com</div></div><div style="background:#c9a227;color:#2e1709;font-weight:bold;padding:5px"><marquee>Welcome to Breeze Live Market</marquee></div><style>.top{display:none}</style>
+  <div style="display:none;text-align:center;background:#fff;padding:8px"><img src="IMG-20261218-WA3361.jpg" style="width:230px;max-width:85%"></div>
+  <div style="display:none;text-align:center;padding:16px 10px 6px"><div style="font-size:30px">👑</div><div style="font-size:30px;font-weight:800;letter-spacing:3px;color:#f5c542">BREEZE</div><div style="font-size:19px;font-weight:700;letter-spacing:6px;color:#f5c542">BULLION</div></div>
+<div class="top">📱 9539 272 306</div>
+<div class="tick"><span id="tk"></span></div>
+<div class="bar"><a class="ic" href="tel:+919539272306">📞</a><span id="dt"></span><a class="ic" href="https://wa.me/919539272306">💬</a></div>
+<button class="btn nt" onclick="enableNoti()">🔔 NOTIFICATION ON ചെയ്യൂ</button>
+<div class="h"><span>SPOT</span><span>BUY</span><span>SELL</span><span style="text-align:right">H/L</span></div><div id="spt"></div>
+<div class="h h2"><span>GOLD RATE</span><span>1GM</span><span>8GM</span></div><div id="rws"></div>
+<div class="h h2"><span>LOCAL BULLION</span><span></span><span>SELL</span></div><div id="loc"></div>
+<div class="h hg"><span>BULLION RTGS</span><span style="text-align:center">SELL</span><span style="text-align:right">H/L</span></div><div id="rtg"></div>
+<a class="btn wa" href="https://wa.me/919539272306">💬 WHATSAPP</a>
+<a class="btn cl" href="tel:+919539272306">📞 CALL 95392 272306</a>
+<div class="adm" onclick="document.getElementById('adm').style.display='block'">Admin - Rate</div>
+<div id="adm"><input id="p1" type="password" placeholder="Password">
+<label>22K</label><input id="a22" type="number"><label>18K</label><input id="a18" type="number">
+<label>14K</label><input id="a14" type="number"><label>9K</label><input id="a9" type="number">
+<label>SILVER</label><input id="asil" type="number"><label>LOCAL</label><input id="aloc" type="number">
+<label>MUMBAI</label><input id="amum" type="number"><label>SALEM</label><input id="aslm" type="number">
+<button onclick="saveR()">SAVE + NOTIFICATION</button></div>
+<script>
+var E=function(i){return document.getElementById(i)};
+var DB='https://breeze-bullion-default-rtdb.firebaseio.com';
+var r=JSON.parse(localStorage.getItem('bk2')||'null')||{k22:11700,k18:9580,k14:7495,k9:4786,sil:158,loc:12810,mum:12920,slm:12950};
+var hl={},inr=92.3,prev={},GP=0,SP=42.5,PAX=0,OFF=0,first=true;
+function tr(k,v){if(!hl[k])hl[k]={h:v,l:v};if(v>hl[k].h)hl[k].h=v;if(v<hl[k].l)hl[k].l=v;return hl[k]}
+function col(k,v){var c='g';if(prev[k]!=undefined&&v<prev[k])c='red';prev[k]=v;return c}
+function show(){var d=[['KGSMA/916',r.k22],['AKGSMA/916',r.k22],['TRICHUR/916',r.k22],['KGSDA/916',r.k22],['KJF/916',r.k22],['GOLD 18K',r.k18],['GOLD 14K',r.k14],['GOLD 9K',r.k9],['SILVER',r.sil]],h='';
+d.forEach(function(x){h+='<div class="r r2"><b>'+x[0]+'</b><span class="b">'+x[1]+'</span><span class="g">'+(x[1]*8)+'</span></div>'});
+E('rws').innerHTML=h;
+var L=[['CLT',r.loc],['TCR',r.loc],['EKipt><script>
+setInterval(function(){
+document.querySelectorAll('button').forEach(function(b){
+if(b.textContent.includes('SAVE CONTENT'))b.onclick=function(){
+if(document.getElementById('p').value!='1234')return alert('Wrong Password');
+var d={tech:ctech.value,msg:cmsg.value,news:cnews.value};
+fetch('https://breeze-bullion-default-rtdb.firebaseio.com/content.json',{method:'PUT',body:JSON.stringify(d)})
+.then(r=>alert(r.ok?'Saved ✅':'Error '+r.status)).catch(e=>alert('Error '+e));
+};
+});
+},1000);
+</script><script>
+window.addEventListener('load',function(){
+window.saveC=function(){
+if(document.getElementById('p').value!='1234')return alert('Wrong Password');
+_c={tech:ctech.value,msg:cmsg.value,news:cnews.value};
+fetch(DB+'/content.json',{method:'PUT',body:JSON.stringify(_c)}).then(r=>alert(r.ok?'Saved ✅':'Save error '+r.status));
+};
+});
+</script><div id="cbox" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#111;color:#fff;z-index:2147483646;padding:70px 20px;box-sizing:border-box;overflow:auto">
+<button onclick="cbox.style.display='none'" style="float:right;font-size:22px">✕</button>
+<h2 id="ctitle" style="color:#f5c542"></h2>
+<p id="ctext" style="font-size:18px;white-space:pre-wrap;line-height:1.6"></p>
+</div>
+<script>
+var _c={tech:'',msg:'',news:''};
+window.addEventListener('load',function(){
+fetch(DB+'/content.json?x='+Date.now()).then(r=>r.json()).then(d=>{if(d)_c=d;}).catch(e=>{});
+var a=document.getElementById('adm');
+if(a){a.innerHTML+='<h3>Technical Analysis</h3><textarea id="ctech" style="width:95%;height:80px;font-size:16px"></textarea><h3>Messages</h3><textarea id="cmsg" style="width:95%;height:80px;font-size:16px"></textarea><h3>News</h3><textarea id="cnews" style="width:95%;height:80px;font-size:16px"></textarea><br><button onclick="saveC()" style="padding:14px;font-size:18px;width:95%">SAVE CONTENT</button>';
+setTimeout(function(){ctech.value=_c.tech||'';cmsg.value=_c.msg||'';cnews.value=_c.news||'';},1500);}
+});
+function saveC(){
+if(document.getElementById('p').value!='breeze123')return alert('Wrong Password');
+_c={tech:ctech.value,msg:cmsg.value,news:cnews.value};
+fetch(DB+'/content.json',{method:'PUT',body:JSON.stringify(_c)}).then(r=>alert(r.ok?'Saved ✅':'Save error '+r.status));
+}
+document.addEventListener('click',function(e){
+var t=e.target.textContent||'';
+var k=t.includes('Technical')?'tech':t.includes('Messages')?'msg':t.trim()=='📰 News'?'news':'';
+if(k&&!e.target.closest('#adm')){e.preventDefault();e.stopPropagation();
+ctitle.textContent=t.trim();ctext.textContent=_c[k]||'Update udane varum.';
+cbox.style.display='block';}
+},true);
+</script><style>
+.mob,#admDiv{display:none!important}html body #adm{display:none!important}
+html body #adm:target{display:block!important;position:fixed!important;top:0!important;left:0!important;width:100%!important;background:#fff!important;z-index:2147483647!important;padding:20px!important}
+</style><style>
+#adm{display:block!important;position:fixed!important;top:0!important;left:0!important;width:100%!important;background:#fff!important;z-index:2147483647!important;padding:20px!important}
+</style><script>
+setInterval(function(){
+if(!document.getElementById("admDiv")){
+var b=document.createElement("div");
+b.id="admDiv";b.innerHTML="🔐 Admin";
+b.style.cssText="position:fixed!important;left:10px!important;top:45%!important;width:130px!important;height:55px!important;line-height:55px!important;text-align:center!important;background:red!important;color:#fff!important;border-radius:10px!important;font-size:20px!important;font-weight:bold!important;z-index:2147483647!important;display:block!important";
+b.onclick=function(){location.hash="admin";location.reload()};
+//document.documentElement.appendChild(b);
+}},1000);
+</script><script>let _p3=window.prompt,_c3=null,_t3=0;window.prompt=(m,d)=>{if(String(m).toLowerCase().includes('password')&&_c3&&Date.now()-_t3<120000)return _c3;_c3=_p3(m,d);_t3=Date.now();return _c3}</script><!DOCTYPE html><html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>BREEZE BULLION</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#3b2d1a">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#f3f3f3;padding-bottom:20px}
+.top{background:#3b2d1a;text-align:center;padding:14px;position:relative}
+.mob{position:absolute;right:10px;top:10px;color:#fff;font-size:12px;font-weight:700}
+.logo{font-size:34px;color:#d4af37;font-weight:900;letter-spacing:3px;margin-top:24px}.sub{color:#d4af37;letter-spacing:3px}
+.tick{background:#f5d76e;font-weight:800;padding:10px;overflow:hidden;white-space:nowrap}
+.tick span{display:inline-block;animation:s 14s linear infinite}@keyframes s{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.bar{display:flex;justify-content:space-between;align-items:center;background:#fff;margin:10px;padding:10px;border-radius:12px;font-weight:700}
+.ic{width:50px;height:50px;border-radius:50%;background:#d4af37;display:flex;align-items:center;justify-content:center;font-size:22px;text-decoration:none}
+.h{background:#3b2d1a;color:#fff;margin:10px;border-radius:10px;padding:13px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:5px;font-weight:900;font-size:13px}
+.h2{grid-template-columns:1.3fr 1fr 1fr}.hg{background:#078a1e;grid-template-columns:1.3fr 1fr 1fr}
+.r{background:#fff;margin:7px 10px;border-radius:10px;padding:9px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:5px;align-items:center;font-weight:700;font-size:13px}
+.r2{grid-template-columns:1.3fr 1fr 1fr}.g{background:#078a1e;color:#fff;text-align:center;padding:10px 2px;border-radius:8px}
+.red{background:#e53935;color:#fff;text-align:center;padding:10px 2px;border-radius:8px}
+.b{background:#3b2d1a;color:#fff;text-align:center;padding:11px 2px;border-radius:8px}
+.hl{text-align:right}.hi{color:green}.lo{color:red}
+.btn{display:block;margin:12px;border-radius:30px;padding:15px;text-align:center;font-weight:800;text-decoration:none;border:0;width:calc(100% - 24px);font-size:16px}
+.wa{background:#25D366;color:#fff}.cl{background:#d4af37;color:#000}.nt{background:#3b2d1a;color:#f5d76e}
+.adm{opacity:0;background:#ddd;text-align:center;padding:10px;margin:12px;border-radius:10px}
+#adm{display:none;background:#fff;margin:
+#adm input{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px}
+#adm label{font-size:12px;font-weight:700}
+#adm button{width:100%;padding:12px;background:#3b2d1a;color:#f5d76e;border:0;border-radius:9px;font-weight:800}
+</style></head><body>
+  <div style="background:#2e1709;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:8px 10px"><div style="color:#d4af37;font-size:26px">☰</div><img src="IMG-20261218-WA3361.jpg" style="width:100px"><div style="text-align:right;font-size:11px;line-height:1.7">📱 9074232130<br>✉️ breeze.sms@gmail.com</div></div><div style="background:#c9a227;color:#2e1709;font-weight:bold;padding:5px"><marquee>Welcome to Breeze Live Market</marquee></div><style>.top{display:none}</style>
+  <div style="display:none;text-align:center;background:#fff;padding:8px"><img src="IMG-20261218-WA3361.jpg" style="width:230px;max-width:85%"></div>
+  <div style="display:none;text-align:center;padding:16px 10px 6px"><div style="font-size:30px">👑</div><div style="font-size:30px;font-weight:800;letter-spacing:3px;color:#f5c542">BREEZE</div><div style="font-size:19px;font-weight:700;letter-spacing:6px;color:#f5c542">BULLION</div></div>
+<div class="top">📱 9539 272 306</div>
+<div class="tick"><span id="tk"></span></div>
+<div class="bar"><a class="ic" href="tel:+919539272306">📞</a><span id="dt"></span><a class="ic" href="https://wa.me/919539272306">💬</a></div>
+<button class="btn nt" onclick="enableNoti()">🔔 NOTIFICATION ON ചെയ്യൂ</button>
+<div class="h"><span>SPOT</span><span>BUY</span><span>SELL</span><span style="text-align:right">H/L</span></div><div id="spt"></div>
+<div class="h h2"><span>GOLD RATE</span><span>1GM</span><span>8GM</span></div><div id="rws"></div>
+<div class="h h2"><span>LOCAL BULLION</span><span></span><span>SELL</span></div><div id="loc"></div>
+<div class="h hg"><span>BULLION RTGS</span><span style="text-align:center">SELL</span><span style="text-align:right">H/L</span></div><div id="rtg"></div>
+<a class="btn wa" href="https://wa.me/919539272306">💬 WHATSAPP</a>
+<a class="btn cl" href="tel:+919539272306">📞 CALL 95392 272306</a>
+<div class="adm" onclick="document.getElementById('adm').style.display='block'">Admin - Rate</div>
+<div id="adm"><input id="p1" type="password" placeholder="Password">
+<label>22K</label><input id="a22" type="number"><label>18K</label><input id="a18" type="number">
+<label>14K</label><input id="a14" type="number"><label>9K</label><input id="a9" type="number">
+<label>SILVER</label><input id="asil" type="number"><label>LOCAL</label><input id="aloc" type="number">
+<label>MUMBAI</label><input id="amum" type="number"><label>SALEM</label><input id="aslm" type="number">
+<button onclick="saveR()">SAVE + NOTIFICATION</button></div>
+<script>
+var E=function(i){return document.getElementById(i)};
+var DB='https://breeze-bullion-default-rtdb.firebaseio.com';
+var r=JSON.parse(localStorage.getItem('bk2')||'null')||{k22:11700,k18:9580,k14:7495,k9:4786,sil:158,loc:12810,mum:12920,slm:12950};
+var hl={},inr=92.3,prev={},GP=0,SP=42.5,PAX=0,OFF=0,first=true;
+function tr(k,v){if(!hl[k])hl[k]={h:v,l:v};if(v>hl[k].h)hl[k].h=v;if(v<hl[k].l)hl[k].l=v;return hl[k]}
+function col(k,v){var c='g';if(prev[k]!=undefined&&v<prev[k])c='red';prev[k]=v;return c}
+function show(){var d=[['KGSMA/916',r.k22],['AKGSMA/916',r.k22],['TRICHUR/916',r.k22],['KGSDA/916',r.k22],['KJF/916',r.k22],['GOLD 18K',r.k18],['GOLD 14K',r.k14],['GOLD 9K',r.k9],['SILVER',r.sil]],h='';
+d.forEach(function(x){h+='<div class="r r2"><b>'+x[0]+'</b><span class="b">'+x[1]+'</span><span class="g">'+(x[1]*8)+'</span></div>'});
+E('rws').innerHTML=h;
+vipt><script>
+setInterval(function(){
+document.querySelectorAll('button').forEach(function(b){
+if(b.textContent.includes('SAVE CONTENT'))b.onclick=function(){
+if(document.getElementById('p').value!='1234')return alert('Wrong Password');
+var d={tech:ctech.value,msg:cmsg.value,news:cnews.value};
+fetch('https://breeze-bullion-default-rtdb.firebaseio.com/content.json',{method:'PUT',body:JSON.stringify(d)})
+.then(r=>alert(r.ok?'Saved ✅':'Error '+r.status)).catch(e=>alert('Error '+e));
+};
+});
+},1000);
+</script><script>
+window.addEventListener('load',function(){
+window.saveC=function(){
+if(document.getElementById('p').value!='1234')return alert('Wrong Password');
+_c={tech:ctech.value,msg:cmsg.value,news:cnews.value};
+fetch(DB+'/content.json',{method:'PUT',body:JSON.stringify(_c)}).then(r=>alert(r.ok?'Saved ✅':'Save error '+r.status));
+};
+});
+</script><div id="cbox" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#111;color:#fff;z-index:2147483646;padding:70px 20px;box-sizing:border-box;overflow:auto">
+<button onclick="cbox.style.display='none'" style="float:right;font-size:22px">✕</button>
+<h2 id="ctitle" style="color:#f5c542"></h2>
+<p id="ctext" style="font-size:18px;white-space:pre-wrap;line-height:1.6"></p>
+</div>
+<script>
+var _c={tech:'',msg:'',news:''};
+window.addEventListener('load',function(){
+fetch(DB+'/content.json?x='+Date.now()).then(r=>r.json()).then(d=>{if(d)_c=d;}).catch(e=>{});
+var a=document.getElementById('adm');
+if(a){a.innerHTML+='<h3>Technical Analysis</h3><textarea id="ctech" style="width:95%;height:80px;font-size:16px"></textarea><h3>Messages</h3><textarea id="cmsg" style="width:95%;height:80px;font-size:16px"></textarea><h3>News</h3><textarea id="cnews" style="width:95%;height:80px;font-size:16px"></textarea><br><button onclick="saveC()" style="padding:14px;font-size:18px;width:95%">SAVE CONTENT</button>';
+setTimeout(function(){ctech.value=_c.tech||'';cmsg.value=_c.msg||'';cnews.value=_c.news||'';},1500);}
+});
+function saveC(){
+if(document.getElementById('p').value!='breeze123')return alert('Wrong Password');
+_c={tech:ctech.value,msg:cmsg.value,news:cnews.value};
+fetch(DB+'/content.json',{method:'PUT',body:JSON.stringify(_c)}).then(r=>alert(r.ok?'Saved ✅':'Save error '+r.status));
+}
+document.addEventListener('click',function(e){
+var t=e.target.textContent||'';
+var k=t.includes('Technical')?'tech':t.includes('Messages')?'msg':t.trim()=='📰 News'?'news':'';
+if(k&&!e.target.closest('#adm')){e.preventDefault();e.stopPropagation();
+ctitle.textContent=t.trim();ctext.textContent=_c[k]||'Update udane varum.';
+cbox.style.display='block';}
+},true);
+</script><style>
+.mob,#admDiv{display:none!important}html body #adm{display:none!important}
+html body #adm:target{display:block!important;position:fixed!important;top:0!important;left:0!important;width:100%!important;background:#fff!important;z-index:2147483647!important;padding:20px!important}
+</style><style>
+#adm{display:block!important;position:fixed!important;top:0!important;left:0!important;width:100%!important;background:#fff!important;z-index:2147483647!important;padding:20px!important}
+</style><script>
+setInterval(function(){
+if(!document.getElementById("admDiv")){
+var b=document.createElement("div");
+b.id="admDiv";b.innerHTML="🔐 Admin";
+b.style.cssText="position:fixed!important;left:10px!important;top:45%!important;width:130px!important;height:55px!important;line-height:55px!important;text-align:center!important;background:red!important;color:#fff!important;border-radius:10px!important;font-size:20px!important;font-weight:bold!important;z-index:2147483647!important;display:block!important";
+b.onclick=function(){location.hash="admin";location.reload()};
+//document.documentElement.appendChild(b);
+}},1000);
+</script><script>let _p3=window.prompt,_c3=null,_t3=0;window.prompt=(m,d)=>{if(String(m).toLowerCase().includes('password')&&_c3&&Date.now()-_t3<120000)return _c3;_c3=_p3(m,d);_t3=Date.now();return _c3}</script><!DOCTYPE html><html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>BREEZE BULLION</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#3b2d1a">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#f3f3f3;padding-bottom:20px}
+.top{background:#3b2d1a;text-align:center;padding:14px;position:relative}
+.mob{position:absolute;right:10px;top:10px;color:#fff;font-size:12px;font-weight:700}
+.logo{font-size:34px;color:#d4af37;font-weight:900;letter-spacing:3px;margin-top:24px}.sub{color:#d4af37;letter-spacing:3px}
+.tick{background:#f5d76e;font-weight:800;padding:10px;overflow:hidden;white-space:nowrap}
+.tick span{display:inline-block;animation:s 14s linear infinite}@keyframes s{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.bar{display:flex;justify-content:space-between;align-items:center;background:#fff;margin:10px;padding:10px;border-radius:12px;font-weight:700}
+.ic{width:50px;height:50px;border-radius:50%;background:#d4af37;display:flex;align-items:center;justify-content:center;font-size:22px;text-decoration:none}
+.h{background:#3b2d1a;color:#fff;margin:10px;border-radius:10px;padding:13px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:5px;font-weight:900;font-size:13px}
+.h2{grid-template-columns:1.3fr 1fr 1fr}.hg{background:#078a1e;grid-template-columns:1.3fr 1fr 1fr}
+.r{background:#fff;margin:7px 10px;border-radius:10px;padding:9px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:5px;align-items:center;font-weight:700;font-size:13px}
+.r2{grid-template-columns:1.3fr 1fr 1fr}.g{background:#078a1e;color:#fff;text-align:center;padding:10px 2px;border-radius:8px}
+.red{background:#e53935;color:#fff;text-align:center;padding:10px 2px;border-radius:8px}
+.b{background:#3b2d1a;color:#fff;text-align:center;padding:11px 2px;border-radius:8px}
+.hl{text-align:right}.hi{color:green}.lo{color:red}
+.btn{display:block;margin:12px;border-radius:30px;padding:15px;text-align:center;font-weight:800;text-decoration:none;border:0;width:calc(100% - 24px);font-size:16px}
+.wa{background:#25D366;color:#fff}.cl{background:#d4af37;color:#000}.nt{background:#3b2d1a;color:#f5d76e}
+.adm{opacity:0;background:#ddd;text-align:center;padding:10px;margin:12px;border-radius:10px}
+#adm{display:none;background:#fff;margin:
+#adm input{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px}
+#adm label{font-size:12px;font-weight:700}
+#adm button{width:100%;padding:12px;background:#3b2d1a;color:#f5d76e;border:0;border-radius:9px;font-weight:800}
+</style></head><body>
+  <div style="background:#2e1709;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:8px 10px"><div style="color:#d4af37;font-size:26px">☰</div><img src="IMG-20261218-WA3361.jpg" style="width:100px"><div style="text-align:right;font-size:11px;line-height:1.7">📱 9074232130<br>✉️ breeze.sms@gmail.com</div></div><div style="background:#c9a227;color:#2e1709;font-weight:bold;padding:5px"><marquee>Welcome to Breeze Live Market</marquee></div><style>.top{display:none}</style>
+  <div style="display:none;text-align:center;background:#fff;padding:8px"><img src="IMG-20261218-WA3361.jpg" style="width:230px;max-width:85%"></div>
+  <div style="display:none;text-align:center;padding:16px 10px 6px"><div style="font-size:30px">👑</div><div style="font-size:30px;font-weight:800;letter-spacing:3px;color:#f5c542">BREEZE</div><div style="font-size:19px;font-weight:700;letter-spacing:6px;color:#f5c542">BULLION</div></div>
+<div class="top">📱 9539 272 306</div>
+<div class="tick"><span id="tk"></span></div>
+<div class="bar"><a class="ic" href="tel:+919539272306">📞</a><span id="dt"></span><a class="ic" href="https://wa.me/919539272306">💬</a></div>
+<button class="btn nt" onclick="enableNoti()">🔔 NOTIFICATION ON ചെയ്യൂ</button>
+<div class="h"><span>SPOT</span><span>BUY</span><span>SELL</span><span style="text-align:right">H/L</span></div><div id="spt"></div>
+<div class="h h2"><span>GOLD RATE</span><span>1GM</span><span>8GM</span></div><div id="rws"></div>
+<div class="h h2"><span>LOCAL BULLION</span><span></span><span>SELL</span></div><div id="loc"></div>
+<div class="h hg"><span>BULLION RTGS</span><span style="text-align:center">SELL</span><span style="text-align:right">H/L</span></div><div id="rtg"></div>
+<a class="btn wa" href="https://wa.me/919539272306">💬 WHATSAPP</a>
+<a class="btn cl" href="tel:+919539272306">📞 CALL 95392 272306</a>
+<div class="adm" onclick="document.getElementById('adm').style.display='block'">Admin - Rate</div>
+<div id="adm"><input id="p1" type="password" placeholder="Password">
+<label>22K</label><input id="a22" type="number"><label>18K</label><input id="a18" type="number">
+<label>14K</label><input id="a14" type="number"><label>9K</label><input id="a9" type="number">
+<label>SILVER</label><input id="asil" type="number"><label>LOCAL</label><input id="aloc" type="number">
+<label>MUMBAI</label><input id="amum" type="number"><label>SALEM</label><input id="aslm" type="number">
+<button onclick="saveR()">SAVE + NOTIFICATION</button></div>
+<script>
+var E=function(i){return document.getElementById(i)};
+var DB='https://breeze-bullion-default-rtdb.firebaseio.com';
+var r=JSON.parse(localStorage.getItem('bk2')||'null')||{k22:11700,k18:9580,k14:7495,k9:4786,sil:158,loc:12810,mum:12920,slm:12950};
+var hl={},inr=92.3,prev={},GP=0,SP=42.5,PAX=0,OFF=0,first=true;
+function tr(k,v){if(!hl[k])hl[k]={h:v,l:v};if(v>hl[k].h)hl[k].h=v;if(v<hl[k].l)hl[k].l=v;return hl[k]}
+function col(k,v){var c='g';if(prev[k]!=undefined&&v<prev[k])c='red';prev[k]=v;return c}
+function show(){var d=[['KGSMA/916',r.k22],['AKGSMA/916',r.k22],['TRICHUR/916',r.k22],['KGSDA/916',r.k22],['KJF/916',r.k22],['GOLD 18K',r.k18],['GOLD 14K',r.k14],['GOLD 9K',r.k9],['SILVER',r.sil]],h='';
+d.forEach(function(x){h+='<div class="r r2"><b>'+x[0]+'</b><span class="b">'+x[1]+'</span><span class="g">'+(x[1]*8)+'</span></div>'});
+E('rws').innerHTML=h;
+vUT',body:JSON.stringify({tech:ctech.value,msg:cmsg.value,news:cnews.value})})
+.then(r=>alert(r.ok?'Content Saved ✅':'Error '+r.status)).catch(e=>alert('Error '+e));
+};
+if(b.textContent.includes('NOTIFICATION'))b.onclick=function(){
+if(document.getElementById('p1').value.trim()!='1234')return alert('Wrong Password');
+var g=function(i){return +document.getElementById(i).value};
+var r={k22:g('a22'),k18:g('a18'),k14:g('a14'),k9:g('a9'),sil:g('asil'),loc:g('aloc'),mum:g('amum'),slm:g('aslm')};
+fetch('https://breeze-bullion-default-rtdb.firebaseio.com/rates.json',{method:'PUT',body:JSON.stringify(r)})
+.then(x=>alert(x.ok?'Rate Saved ✅':'Error '+x.status)).catch(e=>alert('Error '+e));
+};
+});
+},100);
+</script><script>
+setInterval(function(){
+document.querySelectorAll('button').forEach(function(b){
+if(b.textContent.includes('SAVE CONTENT'))b.onclick=function(){
+if(document.getElementById('p1').value!='1234')return alert('Wrong Password');
+fetch('https://breeze-bullion-default-rtdb.firebaseio.com/content.json',{method:'PUT',body:JSON.stringify({tech:ctech.value,msg:cmsg.value,news:cnews.value})})
+.then(r=>alert(r.ok?'Content Saved ✅':'Error '+r.status)).catch(e=>alert('Error '+e));
+};
+if(b.textContent.includes('NOTIFICATION'))b.onclick=function(){
+if(document.getElementById('p1').value!='1234')return alert('Wrong Password');
+var g=function(i){return +document.getElementById(i).value};
+var r={k22:g('a22'),k18:g('a18'),k14:g('a14'),k9:g('a9'),sil:g('asil'),loc:g('aloc'),mum:g('amum'),slm:g('aslm')};
+fetch('https://breeze-bullion-default-rtdb.firebaseio.com/rates.json',{method:'PUT',body:JSON.stringify(r)})
+.then(x=>alert(x.ok?'Rate Saved ✅':'Error '+x.status)).catch(e=>alert('Error '+e));
+};
+});
+},1000);
+</script><script>
+setInterval(function(){
+document.querySelectorAll('button').forEach(function(b){
+if(b.textContent.includes('SAVE CONTENT'))b.onclick=function(){
+if(document.getElementById('p').value!='1234')return alert('Wrong Password');
+var d={tech:ctech.value,msg:cmsg.value,news:cnews.value};
+fetch('https://breeze-bullion-default-rtdb.firebaseio.com/content.json',{method:'PUT',body:JSON.stringify(d)})
+.then(r=>alert(r.ok?'Saved ✅':'Error '+r.status)).catch(e=>alert('Error '+e));
+};
+});
+},1000);
+</script><script>
+window.addEventListener('load',function(){
+window.saveC=function(){
+if(document.getElementById('p').value!='1234')return alert('Wrong Password');
+_c={tech:ctech.value,msg:cmsg.value,news:cnews.value};
+fetch(DB+'/content.json',{method:'PUT',body:JSON.stringify(_c)}).then(r=>alert(r.ok?'Saved ✅':'Save error '+r.status));
+};
+});
+</script><div id="cbox" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#111;color:#fff;z-index:2147483646;padding:70px 20px;box-sizing:border-box;overflow:auto">
+<button onclick="cbox.style.display='none'" style="float:right;font-size:22px">✕</button>
+<h2 id="ctitle" style="color:#f5c542"></h2>
+<p id="ctext" style="font-size:18px;white-space:pre-wrap;line-height:1.6"></p>
+</div>
+<script>
+var _c={tech:'',msg:'',news:''};
+window.addEventListener('load',function(){
+fetch(DB+'/content.json?x='+Date.now()).then(r=>r.json()).then(d=>{if(d)_c=d;}).catch(e=>{});
+var a=document.getElementById('adm');
+if(a){a.innerHTML+='<h3>Technical Analysis</h3><textarea id="ctech" style="width:95%;height:80px;font-size:16px"></textarea><h3>Messages</h3><textarea id="cmsg" style="width:95%;height:80px;font-size:16px"></textarea><h3>News</h3><textarea id="cnews" style="width:95%;height:80px;font-size:16px"></textarea><br><button onclick="saveC()" style="padding:14px;font-size:18px;width:95%">SAVE CONTENT</button>';
+setTimeout(function(){ctech.value=_c.tech||'';cmsg.value=_c.msg||'';cnews.value=_c.news||'';},1500);}
+});
+function saveC(){
+if(document.getElementById('p').value!='breeze123')return alert('Wrong Password');
+_c={tech:ctech.value,msg:cmsg.value,news:cnews.value};
+fetch(DB+'/content.json',{method:'PUT',body:JSON.stringify(_c)}).then(r=>alert(r.ok?'Saved ✅':'Save error '+r.status));
+}
+document.addEventListener('click',function(e){
+var t=e.target.textContent||'';
+var k=t.includes('Technical')?'tech':t.includes('Messages')?'msg':t.trim()=='📰 News'?'news':'';
+if(k&&!e.target.closest('#adm')){e.preventDefault();e.stopPropagation();
+ctitle.textContent=t.trim();ctext.textContent=_c[k]||'Update udane varum.';
+cbox.style.display='block';}
+},true);
+</script><style>
+.mob,#admDiv{display:none!important}html body #adm{display:none!important}
+html body #adm:target{display:block!important;position:fixed!important;top:0!important;left:0!important;width:100%!important;background:#fff!important;z-index:2147483647!important;padding:20px!important}
+</style><style>
+#adm{display:block!important;position:fixed!important;top:0!important;left:0!important;width:100%!important;background:#fff!important;z-index:2147483647!important;padding:20px!important}
+</style><script>
+setInterval(function(){
+if(!document.getElementById("admDiv")){
+var b=document.createElement("div");
+b.id="admDiv";b.innerHTML="🔐 Admin";
+b.style.cssText="position:fixed!important;left:10px!important;top:45%!important;width:130px!important;height:55px!important;line-height:55px!important;text-align:center!important;background:red!important;color:#fff!important;border-radius:10px!important;font-size:20px!important;font-weight:bold!important;z-index:2147483647!important;display:block!important";
+b.onclick=function(){location.hash="admin";location.reload()};
+//document.documentElement.appendChild(b);
+}},1000);
+</script><script>let _p3=window.prompt,_c3=null,_t3=0;window.prompt=(m,d)=>{if(String(m).toLowerCase().includes('password')&&_c3&&Date.now()-_t3<120000)return _c3;_c3=_p3(m,d);_t3=Date.now();return _c3}</script><!DOCTYPE html><html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>BREEZE BULLION</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#3b2d1a">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#f3f3f3;padding-bottom:20px}
+.top{background:#3b2d1a;text-align:center;padding:14px;position:relative}
+.mob{position:absolute;right:10px;top:10px;color:#fff;font-size:12px;font-weight:700}
+.logo{font-size:34px;color:#d4af37;font-weight:900;letter-spacing:3px;margin-top:24px}.sub{color:#d4af37;letter-spacing:3px}
+.tick{background:#f5d76e;font-weight:800;padding:10px;overflow:hidden;white-space:nowrap}
+.tick span{display:inline-block;animation:s 14s linear infinite}@keyframes s{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.bar{display:flex;justify-content:space-between;align-items:center;background:#fff;margin:10px;padding:10px;border-radius:12px;font-weight:700}
+.ic{width:50px;height:50px;border-radius:50%;background:#d4af37;display:flex;align-items:center;justify-content:center;font-size:22px;text-decoration:none}
+.h{background:#3b2d1a;color:#fff;margin:10px;border-radius:10px;padding:13px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:5px;font-weight:900;font-size:13px}
+.h2{grid-template-columns:1.3fr 1fr 1fr}.hg{background:#078a1e;grid-template-columns:1.3fr 1fr 1fr}
+.r{background:#fff;margin:7px 10px;border-radius:10px;padding:9px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:5px;align-items:center;font-weight:700;font-size:13px}
+.r2{grid-template-columns:1.3fr 1fr 1fr}.g{background:#078a1e;color:#fff;text-align:center;padding:10px 2px;border-radius:8px}
+.red{background:#e53935;color:#fff;text-align:center;padding:10px 2px;border-radius:8px}
+.b{background:#3b2d1a;color:#fff;text-align:center;padding:11px 2px;border-radius:8px}
+.hl{text-align:right}.hi{color:green}.lo{color:red}
+.btn{display:block;margin:12px;border-radius:30px;padding:15px;text-align:center;font-weight:800;text-decoration:none;border:0;width:calc(100% - 24px);font-size:16px}
+.wa{background:#25D366;color:#fff}.cl{background:#d4af37;color:#000}.nt{background:#3b2d1a;color:#f5d76e}
+.adm{opacity:0;background:#ddd;text-align:center;padding:10px;margin:12px;border-radius:10px}
+#adm{display:none;background:#fff;margin:
+#adm input{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px}
+#adm label{font-size:12px;font-weight:700}
+#adm button{width:100%;padding:12px;background:#3b2d1a;color:#f5d76e;border:0;border-radius:9px;font-weight:800}
+</style></head><body>
+  <div style="background:#2e1709;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:8px 10px"><div style="color:#d4af37;font-size:26px">☰</div><img src="IMG-20261218-WA3361.jpg" style="width:100px"><div style="text-align:right;font-size:11px;line-height:1.7">📱 9074232130<br>✉️ breeze.sms@gmail.com</div></div><div style="background:#c9a227;color:#2e1709;font-weight:bold;padding:5px"><marquee>Welcome to Breeze Live Market</marquee></div><style>.top{display:none}</style>
+  <div style="display:none;text-align:center;background:#fff;padding:8px"><img src="IMG-20261218-WA3361.jpg" style="width:230px;max-width:85%"></div>
+  <div style="display:none;text-align:center;padding:16px 10px 6px"><div style="font-size:30px">👑</div><div style="font-size:30px;font-weight:800;letter-spacing:3px;color:#f5c542">BREEZE</div><div style="font-size:19px;font-weight:700;letter-spacing:6px;color:#f5c542">BULLION</div></div>
+<div class="top">📱 9539 272 306</div>
+<div class="tick"><span id="tk"></span></div>
+<div class="bar"><a class="ic" href="tel:+919539272306">📞</a><span id="dt"></span><a class="ic" href="https://wa.me/919539272306">💬</a></div>
+<button class="btn nt" onclick="enableNoti()">🔔 NOTIFICATION ON ചെയ്യൂ</button>
+<div class="h"><span>SPOT</span><span>BUY</span><span>SELL</span><span style="text-align:right">H/L</span></div><div id="spt"></div>
+<div class="h h2"><span>GOLD RATE</span><span>1GM</span><span>8GM</span></div><div id="rws"></div>
+<div class="h h2"><span>LOCAL BULLION</span><span></span><span>SELL</span></div><div id="loc"></div>
+<div class="h hg"><span>BULLION RTGS</span><span style="text-align:center">SELL</span><span style="text-align:right">H/L</span></div><div id="rtg"></div>
+<a class="btn wa" href="https://wa.me/919539272306">💬 WHATSAPP</a>
+<a class="btn cl" href="tel:+919539272306">📞 CALL 95392 272306</a>
+<div class="adm" onclick="document.getElementById('adm').style.display='block'">Admin - Rate</div>
+<div id="adm"><input id="p1" type="password" placeholder="Password">
+<label>22K</label><input id="a22" type="number"><label>18K</label><input id="a18" type="number">
+<label>14K</label><input id="a14" type="number"><label>9K</label><input id="a9" type="number">
+<label>SILVER</label><input id="asil" type="number"><label>LOCAL</label><input id="aloc" type="number">
+<label>MUMBAI</label><input id="amum" type="number"><label>SALEM</label><input id="aslm" type="number">
+<button onclick="saveR()">SAVE + NOTIFICATION</button></div>
+<script>
+var E=function(i){return document.getElementById(i)};
+var DB='https://breeze-bullion-default-rtdb.firebaseio.com';
+var r=JSON.parse(localStorage.getItem('bk2')||'null')||{k22:11700,k18:9580,k14:7495,k9:4786,sil:158,loc:12810,mum:12920,slm:12950};
+var hl={},inr=92.3,prev={},GP=0,SP=42.5,PAX=0,OFF=0,first=true;
+function tr(k,v){if(!hl[k])hl[k]={h:v,l:v};if(v>hl[k].h)hl[k].h=v;if(v<hl[k].l)hl[k].l=v;return hl[k]}
+function col(k,v){var c='g';if(prev[k]!=undefined&&v<prev[k])c='red';prev[k]=v;return c}
+function show(){var d=[['KGSMA/916',r.k22],['AKGSMA/916',r.k22],['TRICHUR/916',r.k22],['KGSDA/916',r.k22],['KJF/916',r.k22],['GOLD 18K',r.k18],['GOLD 14K',r.k14],['GOLD 9K',r.k9],['SILVER',r.sil]],h='';
+d.forEach(function(x){h+='<div class="r r2"><b>'+x[0]+'</b><span class="b">'+x[1]+'</span><span class="g">'+(x[1]*8)+'</span></div>'});
+E('rws').innerHTML=h;
+vipt><script>
+setInterval(function(){
+document.querySelectorAll('button').forEach(function(b){
+if(b.textContent.includes('SAVE CONTENT'))b.onclick=function(){
+if(document.getElementById('p').value!='1234')return alert('Wrong Password');
+var d={tech:ctech.value,msg:cmsg.value,news:cnews.value};
+fetch('https://breeze-bullion-default-rtdb.firebaseio.com/content.json',{method:'PUT',body:JSON.stringify(d)})
+.then(r=>alert(r.ok?'Saved ✅':'Error '+r.status)).catch(e=>alert('Error '+e));
+};
+});
+},1000);
+</script><script>
+window.addEventListener('load',function(){
+window.saveC=function(){
+if(document.getElementById('p').value!='1234')return alert('Wrong Password');
+_c={tech:ctech.value,msg:cmsg.value,news:cnews.value};
+fetch(DB+'/content.json',{method:'PUT',body:JSON.stringify(_c)}).then(r=>alert(r.ok?'Saved ✅':'Save error '+r.status));
+};
+});
+</script><div id="cbox" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#111;color:#fff;z-index:2147483646;padding:70px 20px;box-sizing:border-box;overflow:auto">
+<button onclick="cbox.style.display='none'" style="float:right;font-size:22px">✕</button>
+<h2 id="ctitle" style="color:#f5c542"></h2>
+<p id="ctext" style="font-size:18px;white-space:pre-wrap;line-height:1.6"></p>
+</div>
+<script>
+var _c={tech:'',msg:'',news:''};
+window.addEventListener('load',function(){
+fetch(DB+'/content.json?x='+Date.now()).then(r=>r.json()).then(d=>{if(d)_c=d;}).catch(e=>{});
+var a=document.getElementById('adm');
+if(a){a.innerHTML+='<h3>Technical Analysis</h3><textarea id="ctech" style="width:95%;height:80px;font-size:16px"></textarea><h3>Messages</h3><textarea id="cmsg" style="width:95%;height:80px;font-size:16px"></textarea><h3>News</h3><textarea id="cnews" style="width:95%;height:80px;font-size:16px"></textarea><br><button onclick="saveC()" style="padding:14px;font-size:18px;width:95%">SAVE CONTENT</button>';
+setTimeout(function(){ctech.value=_c.tech||'';cmsg.value=_c.msg||'';cnews.value=_c.news||'';},1500);}
+});
+function saveC(){
+if(document.getElementById('p').value!='breeze123')return alert('Wrong Password');
+_c={tech:ctech.value,msg:cmsg.value,news:cnews.value};
+fetch(DB+'/content.json',{method:'PUT',body:JSON.stringify(_c)}).then(r=>alert(r.ok?'Saved ✅':'Save error '+r.status));
+}
+document.addEventListener('click',function(e){
+var t=e.target.textContent||'';
+var k=t.includes('Technical')?'tech':t.includes('Messages')?'msg':t.trim()=='📰 News'?'news':'';
+if(k&&!e.target.closest('#adm')){e.preventDefault();e.stopPropagation();
+ctitle.textContent=t.trim();ctext.textContent=_c[k]||'Update udane varum.';
+cbox.style.display='block';}
+},true);
+</script><style>
+.mob,#admDiv{display:none!important}html body #adm{display:none!important}
+html body #adm:target{display:block!important;position:fixed!important;top:0!important;left:0!important;width:100%!important;background:#fff!important;z-index:2147483647!important;padding:20px!important}
+</style><style>
+#adm{display:block!important;position:fixed!important;top:0!important;left:0!important;width:100%!important;background:#fff!important;z-index:2147483647!important;padding:20px!important}
+</style><script>
+setInterval(function(){
+if(!document.getElementById("admDiv")){
+var b=document.createElement("div");
+b.id="admDiv";b.innerHTML="🔐 Admin";
+b.style.cssText="position:fixed!important;left:10px!important;top:45%!important;width:130px!important;height:55px!important;line-height:55px!important;text-align:center!important;background:red!important;color:#fff!important;border-radius:10px!important;font-size:20px!important;font-weight:bold!important;z-index:2147483647!important;display:block!important";
+b.onclick=function(){location.hash="admin";location.reload()};
+//document.documentElement.appendChild(b);
+}},1000);
+</script><script>let _p3=window.prompt,_c3=null,_t3=0;window.prompt=(m,d)=>{if(String(m).toLowerCase().includes('password')&&_c3&&Date.now()-_t3<120000)return _c3;_c3=_p3(m,d);_t3=Date.now();return _c3}</script><!DOCTYPE html><html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>BREEZE BULLION</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#3b2d1a">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#f3f3f3;padding-bottom:20px}
+.top{background:#3b2d1a;text-align:center;padding:14px;position:relative}
+.mob{position:absolute;right:10px;top:10px;color:#fff;font-size:12px;font-weight:700}
+.logo{font-size:34px;color:#d4af37;font-weight:900;letter-spacing:3px;margin-top:24px}.sub{color:#d4af37;letter-spacing:3px}
+.tick{background:#f5d76e;font-weight:800;padding:10px;overflow:hidden;white-space:nowrap}
+.tick span{display:inline-block;animation:s 14s linear infinite}@keyframes s{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.bar{display:flex;justify-content:space-between;align-items:center;background:#fff;margin:10px;padding:10px;border-radius:12px;font-weight:700}
+.ic{width:50px;height:50px;border-radius:50%;background:#d4af37;display:flex;align-items:center;justify-content:center;font-size:22px;text-decoration:none}
+.h{background:#3b2d1a;color:#fff;margin:10px;border-radius:10px;padding:13px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:5px;font-weight:900;font-size:13px}
+.h2{grid-template-columns:1.3fr 1fr 1fr}.hg{background:#078a1e;grid-template-columns:1.3fr 1fr 1fr}
+.r{background:#fff;margin:7px 10px;border-radius:10px;padding:9px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:5px;align-items:center;font-weight:700;font-size:13px}
+.r2{grid-template-columns:1.3fr 1fr 1fr}.g{background:#078a1e;color:#fff;text-align:center;padding:10px 2px;border-radius:8px}
+.red{background:#e53935;color:#fff;text-align:center;padding:10px 2px;border-radius:8px}
+.b{background:#3b2d1a;color:#fff;text-align:center;padding:11px 2px;border-radius:8px}
+.hl{text-align:right}.hi{color:green}.lo{color:red}
+.btn{display:block;margin:12px;border-radius:30px;padding:15px;text-align:center;font-weight:800;text-decoration:none;border:0;width:calc(100% - 24px);font-size:16px}
+.wa{background:#25D366;color:#fff}.cl{background:#d4af37;color:#000}.nt{background:#3b2d1a;color:#f5d76e}
+.adm{opacity:0;background:#ddd;text-align:center;padding:10px;margin:12px;border-radius:10px}
+#adm{display:none;background:#fff;margin:
+#adm input{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px}
+#adm label{font-size:12px;font-weight:700}
+#adm button{width:100%;padding:12px;background:#3b2d1a;color:#f5d76e;border:0;border-radius:9px;font-weight:800}
+</style></head><body>
+  <div style="background:#2e1709;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:8px 10px"><div style="color:#d4af37;font-size:26px">☰</div><img src="IMG-20261218-WA3361.jpg" style="width:100px"><div style="text-align:right;font-size:11px;line-height:1.7">📱 9074232130<br>✉️ breeze.sms@gmail.com</div></div><div style="background:#c9a227;color:#2e1709;font-weight:bold;padding:5px"><marquee>Welcome to Breeze Live Market</marquee></div><style>.top{display:none}</style>
+  <div style="display:none;text-align:center;background:#fff;padding:8px"><img src="IMG-20261218-WA3361.jpg" style="width:230px;max-width:85%"></div>
+  <div style="display:none;text-align:center;padding:16px 10px 6px"><div style="font-size:30px">👑</div><div style="font-size:30px;font-weight:800;letter-spacing:3px;color:#f5c542">BREEZE</div><div style="font-size:19px;font-weight:700;letter-spacing:6px;color:#f5c542">BULLION</div></div>
+<div class="top">📱 9539 272 306</div>
+<div class="tick"><span id="tk"></span></div>
+<div class="bar"><a class="ic" href="tel:+919539272306">📞</a><span id="dt"></span><a class="ic" href="https://wa.me/919539272306">💬</a></div>
+<button class="btn nt" onclick="enableNoti()">🔔 NOTIFICATION ON ചെയ്യൂ</button>
+<div class="h"><span>SPOT</span><span>BUY</span><span>SELL</span><span style="text-align:right">H/L</span></div><div id="spt"></div>
+<div class="h h2"><span>GOLD RATE</span><span>1GM</span><span>8GM</span></div><div id="rws"></div>
+<div class="h h2"><span>LOCAL BULLION</span><span></span><span>SELL</span></div><div id="loc"></div>
+<div class="h hg"><span>BULLION RTGS</span><span style="text-align:center">SELL</span><span style="text-align:right">H/L</span></div><div id="rtg"></div>
+<a class="btn wa" href="https://wa.me/919539272306">💬 WHATSAPP</a>
+<a class="btn cl" href="tel:+919539272306">📞 CALL 95392 272306</a>
+<div class="adm" onclick="document.getElementById('adm').style.display='block'">Admin - Rate</div>
+<div id="adm"><input id="p1" type="password" placeholder="Password">
+<label>22K</label><input id="a22" type="number"><label>18K</label><input id="a18" type="number">
+<label>14K</label><input id="a14" type="number"><label>9K</label><input id="a9" type="number">
+<label>SILVER</label><input id="asil" type="number"><label>LOCAL</label><input id="aloc" type="number">
+<label>MUMBAI</label><input id="amum" type="number"><label>SALEM</label><input id="aslm" type="number">
+<button onclick="saveR()">SAVE + NOTIFICATION</button></div>
+<script>
+var E=function(i){return document.getElementById(i)};
+var DB='https://breeze-bullion-default-rtdb.firebaseio.com';
+var r=JSON.parse(localStorage.getItem('bk2')||'null')||{k22:11700,k18:9580,k14:7495,k9:4786,sil:158,loc:12810,mum:12920,slm:12950};
+var hl={},inr=92.3,prev={},GP=0,SP=42.5,PAX=0,OFF=0,first=true;
+function tr(k,v){if(!hl[k])hl[k]={h:v,l:v};if(v>hl[k].h)hl[k].h=v;if(v<hl[k].l)hl[k].l=v;return hl[k]}
+[['XAUUSD','g'],['XAGUSD','s']].forEach(function(x){fetch('https://biquote.io/api/'+x[0]).then(function(r){return r.json()}).then(function(d){hl[x[1]]={h:+d.high,l:+d.low};render()}).catch(function(){})});
+function col(k,v){var c='g';if(prev[k]!=undefined&&v<prev[k])c='red';prev[k]=v;return c}
+function show(){var d=[['KGSMA/916',r.k22],['AKGSMA/916',r.k22],['TRICHUR/916',r.k22],['KGSDA/916',r.k22],['KJF/916',r.k22],['GOLD 18K',r.k18],['GOLD 14K',r.k14],['GOLD 9K',r.k9],['SILVER',r.sil]],h='';
+d.forEach(function(x){h+='<div class="r r2"><b>'+x[0]+'</b><span class="b">'+x[1]+'</span><span class="g">'+(x[1]*8)+'</span></div>'});
+E('rws').innerHTML=h;
+var L=[['CLT',r.loc],['TCR',r.loc],['EKM',r.loc],['PGT',r.loc],['MUM',r.mum],['CBE',r.mum],['SLM',r.slm],];h='';
+L.forEach(function(x){h+='<div class="r r2"><b>'+x[0]+'</b><span></span><span style="text-align:center">0/'+x[1]+'</span></div>'});
+E('loc').innerHTML=h;E('tk').innerText='22K '+r.k22+'/gm 8gm '+(r.k22*8)+' BREEZE ';
+E('a22').value=r.k22;E('a18').value=r.k18;E('a14').value=r.k14;E('a9').value=r.k9;E('asil').value=r.sil;E('aloc').value=r.loc;E('amum').value=r.mum;E('aslm').value=r.slm}
+function setD(){E('dt').innerText=new Date().toLocaleString('en-IN')}
+var MCX={};
+function render(){if(!GP)return;
+var mg=MCX.gold?MCX.gold.ltp:Math.round(GP*inr/31.1035*10*1.155),ms=MCX.silver?MCX.silver.ltp:Math.round(SP*inr/31.1035*1000*1.18),mgh=MCX.gold?MCX.gold.high:mg,mgl=MCX.gold?MCX.gold.low:mg,msh=MCX.silver?MCX.silver.high:ms,msl=MCX.silver?MCX.silver.low:ms;
+var it=[['GOLD SPOT',GP-.29,GP,tr('g',GP),2],['SILVER SPOT',SP-.02,SP,tr('s',SP),2],['INR SPOT',inr-.05,inr,tr('i',inr),2],['GOLD (FEB)',mg-37,mg,{h:mgh,l:mgl},0],['SILVER (MAR)',ms-70,ms,{h:msh,l:msl},0]],h='';
+it.forEach(function(x){var c=col(x[0],x[2]);h+='<div class="r"><b>'+x[0]+'</b><span class="'+c+'">'+x[1].toFixed(x[4])+'</span><span class="'+c+'">'+x[2].toFixed(x[4])+'</span><span class="hl"><span class="hi">'+x[3].h.toFixed(x[4])+'</span><br><span class="lo">'+x[3].l.toFixed(x[4])+'</span></span></div>'});
+E('spt').innerHTML=h;
+var base=Math.round(GP*inr/31.1035*10*1.181)+300,sr=Math.round(SP*inr/31.1035*1000*1.205);
+var R=[['THRISSUR/995',base],['CALICUT/995',base],['KOCHI/995',base],['TRIVANDRUM/995',base],['MUMBAI/995',base-110],['BANGALORE/999',base+570],['CHENNAI/999',base+680],];h='';
+R.forEach(function(x){var y=tr(x[0],x[1]),c=col(x[0],x[1]);h+='<div class="r r2"><b>'+x[0]+'</b><span class="'+c+'">'+x[1]+'</span><span class="hl"><span class="hi">'+y.h+'</span><br><span class="lo">'+y.l+'</span></span></div>'});
+E('rtg').innerHTML=h}
+async function load(){try{render();
+try{let r=await(await fetch('https://api.coinbase.com/v2/exchange-rates?currency=USD')).json();if(r.data&&r.data.rates.INR)inr=parseFloat(r.data.rates.INR);}catch(e){}
+render()}catch(e){setTimeout(load,3000)}}
+//
+function live(){[['XAUUSD','g'],['XAGUSD','s']].forEach(function(x){fetch('https://biquote.io/api/'+x[0]).then(function(r){return r.json()}).then(function(d){if(x[1]=='g')GP=+d.bid;else SP=+d.bid;hl[x[1]]={h:+d.high,l:+d.low};render()}).catch(function(){})});fetch('inr.json?t='+Date.now()).then(function(r){return r.json()}).then(function(d){inr=+d.p;hl.i={h:+d.h,l:+d.l};render()}).catch(function(){});setTimeout(live,10000)}
+function mcxLive(){fetch('https://breeze-rate.anees-blaze.workers.dev/').then(function(r){return r.json()}).then(function(d){MCX=d;render()}).catch(function(){});setTimeout(mcxLive,2000)}mcxLive();
+async function fetchRates(){try{
+var res=await fetch(DB+'/rates.json?t='+Date.now());var d=await res.json();
+if(d&&d.k22){var old=r.k22;r=d;localStorage.setItem('bk2',JSON.stringify(r));show();
+if(!first&&old!=r.k22)notify(r)}first=false}catch(e){first=false}}
+function notify(d){if(Notification.permission!='granted')return;
+var t='BREEZE BULLION Rate മാറി',b='22K: '+d.k22+'/gm | 8gm: '+(d.k22*8);
+if(navigator.serviceWorker){navigator.serviceWorker.ready.then(function(reg){reg.showNotification(t,{body:b})})}
+else new Notification(t,{body:b})}
+// <div style="background:#fff;padding:10px"><input id="bbk" placeholder="Key paste cheyyu" style="width:65%;padding:12px;font-size:16px"><button onclick="localStorage.setItem('bbk',document.getElementById('bbk').value.trim());this.textContent='SAVED'" style="padding:12px">SAVE</button></div>
+async function enableNoti(){var p=await Notification.requestPermission();
+if(p=='granted'){alert('Notification ON ആയി ✅');notify(r)}else alert('Allow അമർത്തണം')}
+async function saveR(){if(E('p1').value!='breeze123')return alert('Wrong Password');
+r={k22:+E('a22').value,k18:+E('a18').value,k14:+E('a14').value,k9:+E('a9').value,sil:+E('asil').value,loc:+E('aloc').value,mum:+E('amum').value,slm:+E('aslm').value,time:Date.now()};
+localStorage.setItem('bk2',JSON.stringify(r));show();
+try{var res=await fetch(DB+'/rates.json',{method:'PUT',body:JSON.stringify(r)});
+if(res.ok)alert('Saved ✅ എല്ലാവർക്കും Rate മാറും');else alert('Save ആയില്ല: '+res.status)}catch(e){alert('Internet പ്രശ്നം')}}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+show();setD();fetchRates();load();live();
+setInterval(fetchRates,15000);setInterval(load,60000);setInterval(setD,1000);
+</script><div style="position:fixed;190px;top:top:190px;top:190px;75px;left:0;right:0;z-index:9999;background:#fff;padding:10px"><input id="bbk" placeholder="Key paste cheyyu" style="width:65%;padding:12px;font-size:16px"><button onclick="localStorage.setItem('bbk',document.getElementById('bbk').value.trim());this.textContent='SAVED'" style="padding:12px">SAVE</button></div><div id="menuBtn" onclick="openMenu()">☰</div>
+<div id="sideMenu">
+<div class="mHead">BREEZE<br><span>LIVE MARKET</span><b onclick="closeMenu()">✕</b></div>
+<div class="mItem" onclick="closeMenu()">🏠 Home</div>
+<div class="mItem" onclick="closeMenu()">📈 Live Rate</div>
+
+<div class="mItem" onclick="closeMenu()">📊 Technical Analysis</div>
+
+<div class="mItem" onclick="showNews()">💬 Messages</div>
+<div class="mItem" onclick="showNews()">📰 News</div>
+<div class="mItem" onclick="closeMenu()">📞 Contact</div>
+<div id="newsBox"><h3>📰 News</h3><p>ഇവിടെ ന്യൂസ് എഴുതാം</p></div>
+</div>
+<div id="menuBg" onclick="closeMenu()"></div>
+<style>
+#menuBtn{position:fixed;top:8px;left:12px;z-index:9999;color:#fff;font-size:30px;cursor:pointer}
+#sideMenu{position:fixed;top:0;left:-290px;width:280px;height:100%;background:#fff;z-index:10000;transition:.3s;overflow:auto;box-shadow:2px 0 15px #0008;font-family:sans-serif}
+.mHead{background:linear-gradient(#6b3a12,#3d2008);color:#f5c542;font-size:26px;font-weight:bold;padding:22px;position:relative}
+.mHead span{font-size:14px;letter-spacing:3px;color:#fff}
+.mHead b{position:absolute;right:16px;top:14px;color:#fff;font-size:22px;cursor:pointer}
+.mItem{padding:17px 22px;font-size:18px;border-bottom:1px solid #eee;cursor:pointer;color:#222}
+#newsBox{display:none;margin:16px;padding:16px;background:#fff8e6;border:1px solid #f5c542;border-radius:12px;color:#222}
+#menuBg{display:none;position:fixed;inset:0;background:#0008;z-index:9998}
+</style>
+<script>
+function openMenu(){sideMenu.style.left='0';menuBg.style.display='block'}
+function closeMenu(){sideMenu.style.left='-290px';menuBg.style.display='none'}
+function showNews(){newsBox.style.display='block';newsBox.scrollIntoView()}
+</script><div id="liveSec" style="background:#111;padding:18px;font-family:sans-serif">
+<h2 style="color:#f5c542;text-align:center">📈 Live Rate</h2>
+<div style="display:flex;gap:10px">
+<div class="liveCard"><div>Gold</div><b id="goldP">...</b><span id="goldC"></span></div>
+<div class="liveCard"><div>Silver</div><b id="silverP">...</b><span id="silverC"></span></div>
+<div class="liveCard"><div>USDINR</div><b id="inrP">...</b><span id="inrC"></span></div>
+</div>
+<p id="liveTime" style="color:#aaa;text-align:center;font-size:13px"></p>
+</div>
+<style>.liveCard{flex:1;background:#1c1c1c;border:1px solid #444;border-radius:12px;color:#fff;text-align:center;padding:14px 4px}.liveCard b{display:block;font-size:21px;margin:8px 0}.liveCard span{font-size:13px}</style>
+<script>
+let oldP={};
+async function getP(id,url,key,dec){
+try{
+let r=await fetch(url),d=await r.json(),p=key?d.rates.INR:d.price;
+let el=document.getElementById(id),ch=document.getElementById(id.replace('P','C'));
+if(oldP[id]!=null){let dif=p-oldP[id];ch.textContent=(dif>=0?'+':'')+dif.toFixed(dec);ch.style.color=dif>=0?'#2ecc71':'#e74c3c';el.style.background=dif>0?'#1e9e4a':dif<0?'#c0392b':'transparent';el.style.borderRadius='6px'}
+el.textContent=p.toFixed(dec);oldP[id]=p;
+}catch(e){}
+}
+function loadLive(){
+getP('goldP','https://api.gold-api.com/price/XAU',0,2);
+getP('silverP','https://api.gold-api.com/price/XAG',0,3);
+getP('inrP','https://open.er-api.com/v6/latest/USD',1,3);
+liveTime.textContent='Updated: '+new Date().toLocaleTimeString();
+}
+loadLive();setInterval(loadLive,10000);
+document.querySelectorAll('.mItem').forEach(m=>{if(m.textContent.includes('Live Rate'))m.onclick=()=>{closeMenu();liveSec.scrollIntoView({behavior:'smooth'})}});
+</script><script>
+let mcxCard=document.createElement('div');
+mcxCard.className='liveCard';
+mcxCard.innerHTML='<div>MCX Gold</div><b id="mcxP">...</b><span id="mcxC"></span>';
+liveSec.querySelector('div').appendChild(mcxCard);
+let oldMcx=null;
+setInterval(()=>{
+let g=parseFloat(goldP.textContent),u=parseFloat(inrP.textContent);
+if(!g||!u)return;
+let m=g*u/3.11035*1.158;
+if(oldMcx!=null){let d=m-oldMcx;mcxC.textContent=(d>=0?'+':'')+Math.round(d);mcxC.style.color=d>=0?'#2ecc71':'#e74c3c'}
+mcxP.textContent=Math.round(m).toLocaleString('en-IN');
+oldMcx=m;
+},1000);
+</script><script>
+document.querySelectorAll('button,div,span,a').forEach(e=>{
+if(e.children.length==0 && e.textContent.trim()=='☰') e.style.display='none';
+});
+</script><script>
+let menuBtns=[...document.querySelectorAll('button,a')].filter(e=>{
+let r=e.getBoundingClientRect();
+return r.left<80 && r.top<120 && r.width>0;
+});
+menuBtns.sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top);
+if(menuBtns.length>1) menuBtns[0].style.display='none';
+</script><script>
+let goldMenu=document.createElement('button');
+goldMenu.textContent='☰';
+goldMenu.style.cssText='position:fixed;top:14px;left:14px;z-index:9999;background:none;border:none;color:#d4af37;font-size:30px;cursor:pointer';
+goldMenu.onclick=()=>{if(menuBtns[0])menuBtns[0].click()};
+document.body.appendChild(goldMenu);
+</script><script>
+let logoImg=document.querySelector('header img')||document.querySelector('img');
+if(logoImg) logoImg.style.marginLeft='55px';
+</script><script>
+if(logoImg){
+logoImg.style.marginLeft='0';
+logoImg.style.position='fixed';
+logoImg.style.top='6px';
+logoImg.style.right='55px';
+logoImg.style.zIndex='9998';
+}
+</script><script>
+if(logoImg) logoImg.style.right='-25px';
+</script><script>
+if(logoImg){
+logoImg.style.right='auto';
+logoImg.style.left='50%';
+logoImg.style.transform='translateX(-50%)';
+logoImg.style.top='38px';
+}
+</script><script>
+if(logoImg){
+logoImg.style.width='150px';
+logoImg.style.height='auto';
+logoImg.style.left='36%';
+logoImg.style.top='5px';
+}
+</script><script>
+var hd=document.querySelector('header');
+if(hd){hd.style.height='115px';hd.style.position='relative';}
+var tp=document.querySelector('.top');
+if(tp){tp.style.position='absolute';tp.style.right='8px';tp.style.top='15px';tp.style.left='auto';tp.style.textAlign='right';tp.style.background='transparent';tp.style.zIndex='5';}
+if(logoImg){logoImg.style.width='105px';logoImg.style.left='37%';logoImg.style.top='2px';}
+</script><script>
+var nh=document.createElement('div');
+nh.style.cssText='position:fixed;top:0;left:0;right:0;height:115px;background:#241708;z-index:9999;';
+document.body.appendChild(nh);
+document.body.style.paddingTop='115px';
+var tp2=document.querySelector('.top');
+if(tp2){nh.appendChild(tp2);tp2.style.cssText='position:absolute;right:8px;top:15px;width:40%;text-align:right;color:#fff;font-size:12px;background:transparent;';}
+var mb=document.querySelector('.mob');
+if(mb){nh.appendChild(mb);mb.style.cssText='position:absolute;left:12px;top:45px;color:#ffd700;font-size:26px;';}
+if(logoImg){nh.appendChild(logoImg);logoImg.style.cssText='position:absolute;width:105px;height:auto;left:37%;top:2px;transform:translateX(-50%);';}
+</script><script>
+var nh2=document.createElement('div');
+nh2.style.cssText='position:fixed;top:0;left:0;right:0;height:170px;background:#241708;z-index:10000;';
+nh2.innerHTML='<div style="position:absolute;left:12px;top:65px;color:#ffd700;font-size:28px;">&#9776;</div><div style="position:absolute;right:8px;top:45px;width:42%;text-align:right;color:#fff;font-size:12px;line-height:1.7;">Mobile: 9539272306<br>Email: breeze.sms@gmail.com</div>';
+document.body.appendChild(nh2);
+document.body.style.paddingTop='170px';
+if(logoImg){nh2.appendChild(logoImg);logoImg.style.cssText='position:absolute;width:105px;height:auto;left:37%;top:8px;transform:translateX(-50%);';}
+</script><script>
+if(typeof nh2!=='undefined'){
+nh2.style.height='125px';
+document.body.style.paddingTop='125px';
+var ct=nh2.children[1];ct.style.fontSize='15px';
+ct.style.width='45%';ct.style.right='4px';ct.style.top='35px';ct.style.fontSize='10px';ct.style.wordBreak='break-all';
+if(logoImg)logoImg.style.left='32%';
+}
+document.querySelectorAll('div,p,span,a').forEach(function(e){
+if(e.textContent.indexOf('breeze.sms@gmail.com')>-1 && !nh2.contains(e) && e.children.length<3)e.style.display='none';
+});
+</script><script>
+document.documentElement.style.overflowX='hidden';
+document.body.style.overflowX='hidden';
+if(typeof nh2!=='undefined'){
+nh2.style.width='100vw';nh2.style.maxWidth='100vw';
+var ct2=nh2.children[1];
+ct2.style.right='12px';ct2.style.width='42%';
+}
+</script><script>
+if(logoImg){
+logoImg.style.mixBlendMode='screen';
+logoImg.style.filter='brightness(1.15) contrast(1.1)';
+}
+</script><script>
+if(logoImg){
+logoImg.style.mixBlendMode='normal';
+logoImg.style.filter='none';
+var im=new Image();
+im.onload=function(){
+var c=document.createElement('canvas');c.width=im.width;c.height=im.height;
+var x=c.getContext('2d');x.drawImage(im,0,0);
+var d=x.getImageData(0,0,c.width,c.height),p=d.data;
+for(var i=0;i<p.length;i+=4){
+if(p[i+1]<85)p[i+3]=0;
+}
+x.putImageData(d,0,0);
+logoImg.src=c.toDataURL();
+};
+im.src=logoImg.src;
+}
+</script><script>
+document.querySelectorAll('marquee').forEach(function(m){m.style.display='none';if(m.parentElement)m.parentElement.style.display='none';});
+var st=document.createElement('style');
+st.innerHTML='@keyframes bbmove{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}';
+document.head.appendChild(st);
+var yb=document.createElement('div');
+yb.style.cssText='position:fixed;top:125px;left:0;width:100vw;z-index:9998;overflow:hidden;';
+yb.innerHTML='<div style="background:#f5c400;color:#5a3a00;font-weight:bold;padding:5px 0;overflow:hidden;white-space:nowrap;"><span style="display:inline-block;animation:bbmove 12s linear infinite;">Live Market</span></div><div style="background:#ffe27a;color:#5a3a00;font-weight:bold;padding:5px 0;overflow:hidden;white-space:nowrap;"><span style="display:inline-block;animation:bbmove 14s linear infinite;">Welcome to BREEZE BULLION</span></div>';
+document.body.appendChild(yb);
+document.body.style.paddingTop='185px';
+</script><script>
+var menu=document.createElement('div');
+menu.style.cssText='position:fixed;top:0;left:0;width:82vw;max-width:340px;height:100vh;background:linear-gradient(#6b4a1f,#3a2a12);z-index:10000;transform:translateX(-105%);transition:transform .3s;padding:25px 18px;box-sizing:border-box;color:#fff;box-shadow:4px 0 20px rgba(0,0,0,.5);';
+menu.innerHTML='<div style="text-align:center;color:#f5c400;font-size:22px;font-weight:bold;letter-spacing:2px;margin-bottom:30px;">BREEZE BULLION</div>'
++'<div onclick="bbClose()" style="background:linear-gradient(90deg,#f5c400,#ffe27a);color:#5a3a00;font-weight:bold;padding:14px;border-radius:10px;margin-bottom:18px;">🏠&nbsp; Home</div>'
++'<div onclick="bbClose()" style="font-weight:bold;padding:14px;">📊&nbsp; Live Rate</div>'
++'<div onclick="bbClose()" style="font-weight:bold;padding:14px;">📈&nbsp; Technical Analysis</div>'
++'<div onclick="bbClose()" style="font-weight:bold;padding:14px;">💬&nbsp; Messages</div>'
++'<div onclick="bbClose()" style="font-weight:bold;padding:14px;">📰&nbsp; News</div>';
+document.body.appendChild(menu);
+function bbClose(){menu.style.transform='translateX(-105%)';window.scrollTo(0,0);}
+if(typeof yb!=='undefined'){yb.style.cursor='pointer';yb.onclick=function(){menu.style.transform='translateX(0)';};}
+document.addEventListener('click',function(e){if(menu.style.transform=='translateX(0px)'&&!menu.contains(e.target)&&!yb.contains(e.target))bbClose();});
+</script><script>
+if(typeof yb!=='undefined')yb.style.display='none';
+document.body.style.paddingTop='130px';
+var hb=document.createElement('div');
+hb.innerHTML='☰';
+hb.style.cssText='position:fixed;top:38px;right:18px;z-index:10001;color:#f5c400;font-size:34px;font-weight:bold;cursor:pointer;';
+hb.onclick=function(){menu.style.transform='translateX(0)';};
+document.body.appendChild(hb);
+</script><script>
+if(typeof hb!=='undefined')hb.style.display='none';
+</script><script>
+document.querySelectorAll('.tick').forEach(function(e){e.style.display='none';});
+document.querySelectorAll('body > div').forEach(function(e){if(e.textContent.trim()=='☰')e.remove();});
+</script><script>
+document.querySelectorAll('*').forEach(function(e){
+if(e.children.length==0 && e.textContent.trim()=='☰'){
+e.style.cursor='pointer';
+e.onclick=function(ev){ev.stopPropagation();menu.style.transform='translateX(0)';};
+}
+});
+</script><script>
+var cands=[];
+document.querySelectorAll('div,section').forEach(function(e){
+if(e.textContent.includes('Live Rate')&&e.textContent.includes('USDINR')&&e.textContent.includes('MCX'))cands.push(e);
+});
+cands.sort(function(a,b){return a.offsetHeight-b.offsetHeight;});
+if(cands[0])cands[0].style.display='none';
+</script><script>
+var adm=null;
+document.querySelectorAll('a,button,div,span').forEach(function(e){
+if(e.textContent.trim().toLowerCase().includes('admin')&&e.children.length<3)adm=e;
+});
+if(adm){
+document.body.appendChild(adm);
+adm.style.cssText='position:fixed;bottom:15px;right:15px;z-index:10002;background:#f5c400;color:#5a3a00;font-weight:bold;padding:10px 18px;border-radius:20px;display:block;cursor:pointer;';
+}
+</script><script>
+var ab=document.createElement('div');
+ab.innerHTML='⚙️ Admin';
+ab.style.cssText='position:fixed;bottom:15px;right:15px;z-index:10002;background:#f5c400;color:#5a3a00;font-weight:bold;padding:10px 18px;border-radius:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3);';
+ab.onclick=function(){
+var found=false;
+document.querySelectorAll('[id*="admin" i],[class*="admin" i]').forEach(function(e){
+if(e!==ab){e.style.display='block';e.style.visibility='visible';e.style.zIndex='10003';found=true;}
+});
+if(typeof openAdmin=='function')openAdmin();
+else if(typeof showAdmin=='function')showAdmin();
+else if(typeof adminLogin=='function')adminLogin();
+else if(!found)alert('Admin Panel കിട്ടിയില്ല');
+};document.body.appendChild(ab);</script><script>load();setInterval(load,60000);function fix(){document.querySelectorAll('.btn.wa,.btn.cl').forEach(function(e,i){if(i<2)e.style.removeProperty('display')});if(location.hash=='#admin')return;document.querySelectorAll('.adm,#admDiv,#bbk').forEach(function(e){e.style.setProperty('display','none','important');if(e.id=='bbk'&&e.parentElement)e.parentElement.style.setProperty('display','none','important')});var a=document.querySelector('.adm');if(a)document.querySelectorAll('body *').forEach(function(e){if((a.compareDocumentPosition(e)&4)&&e.tagName!='SCRIPT'&&e.textContent.trim()!='Admin'&&!e.closest('#adm,#admDiv,#bbk')&&!e.querySelector('#adm,#admDiv,#bbk'))e.style.setProperty('display','none','important')})}fix();setInterval(fix,500);  
+  var saved=JSON.parse(localStorage.getItem('bb_admin')||'{}');
+var panel=document.createElement('div');
+panel.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10005;display:none;align-items:center;justify-content:center;';
+panel.innerHTML='<div style="background:#fff;width:86vw;max-width:340px;border-radius:14px;padding:20px;box-sizing:border-box;">'
++'<div style="font-weight:bold;font-size:18px;margin-bottom:14px;">⚙️ Admin Panel</div>'
++'<label>GOLD Rate</label><input id="bb_gold" style="width:100%;padding:10px;margin:5px 0 12px;box-sizing:border-box;" value="'+(saved.gold||'')+'">'
++'<label>SILVER Rate</label><input id="bb_silver" style="width:100%;padding:10px;margin:5px 0 12px;box-sizing:border-box;" value="'+(saved.silver||'')+'">'
++'<label>INR Rate</label><input id="bb_inr" style="width:100%;padding:10px;margin:5px 0 12px;box-sizing:border-box;" value="'+(saved.inr||'')+'">'
++'<label>Message</label><textarea id="bb_msg" rows="3" style="width:100%;padding:10px;margin:5px 0 14px;box-sizing:border-box;">'+(saved.msg||'')+'</textarea>'
++'<button id="bb_save" style="width:100%;background:#f5c400;border:0;padding:13px;font-weight:bold;border-radius:9px;">Save</button>'
++'<button id="bb_close" style="width:100%;background:#eee;border:0;padding:11px;margin-top:9px;border-radius:9px;">Close</button></div>';
+document.body.appendChild(panel);
+var msgBar=document.createElement('div');
+msgBar.style.cssText='position:fixed;top:125px;left:0;width:100vw;z-index:9997;background:#fff3cd;color:#5a3a00;font-weight:bold;text-align:center;padding:8px;box-sizing:border-box;display:none;';
+document.body.appendChild(msgBar);
+function bbApply(){
+saved=JSON.parse(localStorage.getItem('bb_admin')||'{}');
+if(saved.msg){msgBar.textContent=saved.msg;msgBar.style.display='block';}else msgBar.style.display='none';
+var dec=[];
+document.querySelectorAll('*').forEach(function(e){
+if(e.children.length)return;
+var t=e.textContent.trim();
+if(saved.gold&&/^\d{4}(\.\d+)?$/.test(t))e.textContent=saved.gold;
+if(/^\d+\.\d{2}$/.test(t))dec.push(e);
+});
+if(saved.silver&&dec[0])dec[0].textContent=saved.silver;
+if(saved.inr&&dec[1])dec[1].textContent=saved.inr;
+}
+setInterval(bbApply,1000);bbApply();
+if(typeof ab!=='undefined')ab.onclick=function(){panel.style.display='flex';};
+document.getElementById('bb_close').onclick=function(){panel.style.display='none';};
+document.getElementById('bb_save').onclick=function(){
+localStorage.setItem('bb_admin',JSON.stringify({gold:document.getElementById('bb_gold').value,silver:document.getElementById('bb_silver').value,inr:document.getElementById('bb_inr').value,msg:document.getElementById('bb_msg').value}));
+panel.style.display='none';bbApply();alert('Saved ✅');
+};
+</script><script>
+var bbLabels=['KGSMA/916','AKGSMA/916','TRICHUR/916','KGSDA/916','KJF/916','GOLD 18K','GOLD 14K','GOLD 9K','SILVER'];
+var bbRates=JSON.parse(localStorage.getItem('bb_rates')||'{}');
+var bbPanel=document.createElement('div');
+bbPanel.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10006;display:none;align-items:center;justify-content:center;';
+var bbHtml='<div style="background:#fff;width:88vw;max-width:350px;max-height:88vh;overflow:auto;border-radius:14px;padding:20px;box-sizing:border-box;"><div style="font-weight:bold;font-size:18px;margin-bottom:12px;">⚙️ Rate മാറ്റുക</div>';
+bbLabels.forEach(function(l,i){bbHtml+='<label>'+l+' (1 gram)</label><input id="bb_r'+i+'" type="number" style="width:100%;padding:10px;margin:4px 0 10px;box-sizing:border-box;" value="'+(bbRates[l]||'')+'">';});
+bbHtml+='<label>Message</label><textarea id="bb_rmsg" rows="2" style="width:100%;padding:10px;margin:4px 0 12px;box-sizing:border-box;">'+(bbRates.msg||'')+'</textarea>'
++'<button id="bb_rsave" style="width:100%;background:#f5c400;border:0;padding:13px;font-weight:bold;border-radius:9px;">Save</button>'
++'<button id="bb_rclose" style="width:100%;background:#eee;border:0;padding:11px;margin-top:9px;border-radius:9px;">Close</button></div>';
+bbPanel.innerHTML=bbHtml;document.body.appendChild(bbPanel);
+function bbApplyRates(){
+bbRates=JSON.parse(localStorage.getItem('bb_rates')||'{}');
+bbLabels.forEach(function(l){
+if(!bbRates[l])return;
+document.querySelectorAll('*').forEach(function(e){
+if(e.children.length||e.textContent.trim()!==l)return;
+var row=e;
+for(var k=0;k<5&&row;k++){
+var nums=[];
+row.querySelectorAll('*').forEach(function(x){if(!x.children.length&&/^\d+$/.test(x.textContent.trim()))nums.push(x);});
+if(nums.length>=2){nums[0].textContent=bbRates[l];nums[1].textContent=bbRates[l]*8;break;}
+row=row.parentElement;
+}
+});
+});
+if(typeof msgBar!=='undefined'){if(bbRates.msg){msgBar.textContent=bbRates.msg;msgBar.style.display='block';}else msgBar.style.display='none';}
+}
+setInterval(bbApplyRates,1000);
+if(typeof ab!=='undefined')ab.onclick=function(){bbPanel.style.display='flex';};
+document.getElementById('bb_rclose').onclick=function(){bbPanel.style.display='none';};
+document.getElementById('bb_rsave').onclick=function(){
+var o={msg:document.getElementById('bb_rmsg').value};
+bbLabels.forEach(function(l,i){o[l]=document.getElementById('bb_r'+i).value;});
+localStorage.setItem('bb_rates',JSON.stringify(o));
+bbPanel.style.display='none';bbApplyRates();alert('Saved ✅');
+};
+</script><script>
+var bbLocal=['CLT','TCR','EKM','PGT','MUM','CBE','SLM',];
+var bbAll=bbLabels.concat(bbLocal);
+var bbPanel2=document.createElement('div');
+bbPanel2.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10007;display:none;align-items:center;justify-content:center;';
+var bbH='<div style="background:#fff;width:88vw;max-width:350px;max-height:88vh;overflow:auto;border-radius:14px;padding:20px;box-sizing:border-box;"><div style="font-weight:bold;font-size:18px;margin-bottom:12px;">⚙️ Rate മാറ്റുക</div>';
+bbAll.forEach(function(l,i){bbH+='<label>'+l+'</label><input id="bb_a'+i+'" type="number" style="width:100%;padding:10px;margin:4px 0 10px;box-sizing:border-box;" value="'+(bbRates[l]||'')+'">';});
+bbH+='<label>Message</label><textarea id="bb_amsg" rows="2" style="width:100%;padding:10px;margin:4px 0 12px;box-sizing:border-box;">'+(bbRates.msg||'')+'</textarea>'
++'<button id="bb_asave" style="width:100%;background:#f5c400;border:0;padding:13px;font-weight:bold;border-radius:9px;">Save</button>'
++'<button id="bb_aclose" style="width:100%;background:#eee;border:0;padding:11px;margin-top:9px;border-radius:9px;">Close</button></div>';
+bbPanel2.innerHTML=bbH;document.body.appendChild(bbPanel2);
+function bbApplyLocal(){
+bbRates=JSON.parse(localStorage.getItem('bb_rates')||'{}');
+bbLocal.forEach(function(l){
+if(!bbRates[l])return;
+document.querySelectorAll('*').forEach(function(e){
+if(e.children.length||e.textContent.trim()!==l)return;
+var row=e;
+for(var k=0;k<5&&row;k++){
+var done=false;
+row.querySelectorAll('*').forEach(function(x){if(!x.children.length&&/^\d+\/\d+$/.test(x.textContent.trim())){x.textContent='0/'+bbRates[l];done=true;}});
+if(done)break;
+row=row.parentElement;
+}
+});
+});
+}
+setInterval(bbApplyLocal,1000);
+if(typeof ab!=='undefined')ab.onclick=function(){bbPanel2.style.display='flex';};
+document.getElementById('bb_aclose').onclick=function(){bbPanel2.style.display='none';};
+document.getElementById('bb_asave').onclick=function(){
+var o={msg:document.getElementById('bb_amsg').value};
+bbAll.forEach(function(l,i){o[l]=document.getElementById('bb_a'+i).value;});
+localStorage.setItem('bb_rates',JSON.stringify(o));
+bbPanel2.style.display='none';bbApplyRates();bbApplyLocal();alert('Saved ✅');
+};
+
+ }; </script></body></html>
+<script>load();setInterval(load,60000);if(location.hash!='#admin'){var s=document.createElement('style');s.textContent='.adm,#admDiv,#bbk,div:has(>#bbk){display:none!important}';document.head.appendChild(s)}</script><template>
+<script>setInterval(function(){try{bbRates={}}catch(e){}localStorage.removeItem('bb_rates');var i=document.querySelector('input[placeholder="Key paste cheyyu"]');if(i)i.parentElement.style.display='none'},200)</script>
+  <script>async function live8(){try{var g=(await(await fetch('https://api.gold-api.com/price/XAU')).json()).price,s=(await(await fetch('https://api.gold-api.com/price/XAG')).json()).price,r=92.32,mg=Math.round((g+.57)_r/31.1035_10_1.1581/10)_10,ms=Math.round((s+.025)_r/31.1035_1000_1.1879/10)_10,a=[...document.querySelectorAll('_')].filter(e=>!e.children.length&&/^[0-9][0-9,]_(\.[0-9]+)?$/.test(e.textContent.trim())),v={0:(g-.57).toFixed(2),1:(g+.57).toFixed(2),2:(s-.025).toFixed(2),3:(s+.025).toFixed(2),4:'92.30',5:'92.34',6:mg-40,7:mg,8:ms-40,9:ms};for(var i in v)if(a[i])a[i].textContent=v[i]}catch(e){}}live8();setInterval(live8,200)</script>
+<script>var a9=[...document.querySelectorAll('_')].filter(e=>!e.children.length&&/^[0-9][0-9,]_(\.[0-9]+)?$/.test(e.textContent.trim()));setInterval(()=>{if(a9[4])a9[4].textContent='TEST'},200)</script>
+<script>document.body.style.background='';async function live11(){try{var g=(await(await fetch('https://api.gold-api.com/price/XAU')).json()).price,s=(await(await fetch('https://api.gold-api.com/price/XAG')).json()).price,r=92.32,mg=Math.round((g+.57)_r/31.1035_10_1.1581/10)_10,ms=Math.round((s+.025)_r/31.1035_1000_1.1879/10)_10,a=[...document.querySelectorAll('_')].filter(e=>!e.children.length&&/^[0-9][0-9,]_(\.[0-9]+)?$/.test(e.textContent.trim())),v={0:(g-.57).toFixed(2),1:(g+.57).toFixed(2),4:(s-.025).toFixed(2),5:(s+.025).toFixed(2),8:'92.30',9:'92.34',12:mg-40,13:mg,16:ms-40,17:ms};for(var i in v)if(a[i])a[i].textContent=v[i]}catch(e){}}live11();setInterval(live11,200)</script>
+<script>setInterval(()=>{var a=[...document.querySelectorAll('_')].filter(e=>!e.children.length&&/^[0-9][0-9,]_(\.[0-9]+)?$/.test(e.textContent.trim())),g=parseFloat(a[1].textContent),s=parseFloat(a[5].textContent),r=parseFloat(a[9].textContent),mg=Math.round(g_r/31.1035_10_1.157/10)_10,ms=Math.round(s_r/31.1035_1000_1.20/10)_10;if(a[12])a[12].textContent=mg-40;if(a[13])a[13].textContent=mg;if(a[16])a[16].textContent=ms-40;if(a[17])a[17].textContent=ms},200)</script>
+<script>var st=document.createElement('style');st.textContent='@keyframes scrollmsg{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}';document.head.appendChild(st);setInterval(()=>{document.querySelectorAll('*').forEach(e=>{if(!e.children.length&&e.textContent.includes('Bullion Rate')&&!e.dataset.scroll){e.dataset.scroll=1;e.style.display='inline-block';e.style.whiteSpace='nowrap';e.style.animation='scrollmsg 10s linear infinite';if(e.parentElement)e.parentElement.style.overflow='hidden'}})},500)</script>
+<script>setInterval(()=>{document.body.style.background='#E5E4E2'},200)</script>
+<script>setInterval(()=>{document.querySelectorAll('div,span,p').forEach(e=>{let t=e.textContent.trim();if(t.includes('Mobile:')&&t.includes('Email:')&&t.length<60){e.style.setProperty('transform','scale(1.25)','important');e.style.setProperty('transform-origin','right center','important')}})},500)</script>
+<script>let b=document.createElement('div');b.innerHTML='<div style="width:28px;height:3px;background:#d4af37;margin:5px 0"></div><div style="width:28px;height:3px;background:#d4af37;margin:5px 0"></div><div style="width:28px;height:3px;background:#d4af37;margin:5px 0"></div>';b.style.cssText='position:fixed;top:78px;right:16px;z-index:9999;cursor:pointer;padding:6px';document.body.appendChild(b);let m=document.createElement('div');m.innerHTML='Live Rates<br><br>Contact: 9497722916';m.style.cssText='display:none;position:fixed;top:120px;right:16px;z-index:9999;background:#111;color:#d4af37;padding:16px;border:1px solid #d4af37;border-radius:8px;font-size:18px';document.body.appendChild(m);b.onclick=()=>m.style.display=m.style.display=='none'?'block':'none'</script>
+<script>(()=>{let bb=document.createElement('div');bb.id='manjavara';bb.innerHTML='<div style="width:32px;height:4px;background:#FFD700;margin:6px 0;border-radius:2px"></div><div style="width:32px;height:4px;background:#FFD700;margin:6px 0;border-radius:2px"></div><div style="width:32px;height:4px;background:#FFD700;margin:6px 0;border-radius:2px"></div>';bb.style.cssText='position:fixed;top:85px;right:18px;z-index:99999;cursor:pointer;background:#3b2416;padding:4px 6px;border-radius:6px';document.body.appendChild(bb)})()</script>
+<script>setInterval(()=>{let e=document.getElementById('manjavara');if(e)e.style.top='100px'},500)</script>
+<script>(()=>{let mm=document.createElement('div');mm.id='menubox';mm.innerHTML='<div onclick="window.scrollTo({top:0,behavior:\'smooth\'})">Home</div><br><div>Live Rates</div><br><div>Contact</div>';mm.style.cssText='display:none;position:fixed;top:140px;left:18px;z-index:99999;background:#111;color:#FFD700;padding:16px 22px;border:1px solid #FFD700;border-radius:8px;font-size:18px';document.body.appendChild(mm);setInterval(()=>{let e=document.getElementById('manjavara');if(e&&!e.onclick)e.onclick=()=>mm.style.display=mm.style.display=='none'?'block':'none'},500)})()</script>
+<script>setInterval(()=>{let m=document.getElementById('menubox');if(!m)return;[...m.children].forEach(c=>{if(c.dataset.ok)return;c.dataset.ok=1;c.style.cursor='pointer';c.onclick=()=>{m.style.display='none';let t=c.textContent;if(t.includes('Home')||t.includes('Live'))window.scrollTo({top:0,behavior:'smooth'});else alert(t.trim()+' - udane varum')}})},500)</script>
+<script>(()=>{if(location.hash!='#admin')return;if(prompt('Admin Password')!='ansans'){alert('Password thettaanu');return}let a=document.createElement('div');a.innerHTML='<h2 style="color:#FFD700">Admin - Rate Mattam</h2>GOLD 999<br><input id="r999" type="number" style="width:100%;padding:12px;font-size:20px"><br><br>GOLD 995<br><input id="r995" type="number" style="width:100%;padding:12px;font-size:20px"><br><br>SILVER<br><input id="rsil" type="number" style="width:100%;padding:12px;font-size:20px"><br><br><button id="rsave" style="width:100%;padding:14px;background:#FFD700;font-size:20px;font-weight:bold">Save</button>';a.style.cssText='position:fixed;inset:0;z-index:999999;background:#111;color:#fff;padding:24px;font-size:18px';document.body.appendChild(a);document.getElementById('rsave').onclick=()=>{localStorage.r999=document.getElementById('r999').value;localStorage.r995=document.getElementById('r995').value;localStorage.rsil=document.getElementById('rsil').value;alert('Rate save aayi');location.hash='';location.reload()}})()</script>
+<script>(()=>{let F=['KGSMA','AKGSMA','TRICHUR','KGSDA','KJF','18K','14K','9K','SILVER','CLT','TCR','EKM','PGT','MUM','CBE','SLM',];if(location.hash!='#admin')return;if(prompt('Admin Password')!='ansans'){alert('Password thettaanu');return}let old=JSON.parse(localStorage.rates||'{}');let a=document.createElement('div');a.innerHTML='<h2 style="color:#FFD700">Admin - Rate Mattam</h2>'+F.map(x=>x+'<br><input id="r_'+x.replace(/[^A-Z0-9]/g,'_')+'" type="number" value="'+(old[x]||'')+'" style="width:100%;padding:11px;font-size:19px;margin:4px 0 14px">').join('')+'<button id="rsave" style="width:100%;padding:15px;background:#FFD700;font-size:20px;font-weight:bold">Save</button><br><br>';a.style.cssText='position:fixed;inset:0;z-index:999999;background:#111;color:#fff;padding:22px;font-size:17px;overflow:auto';document.body.appendChild(a);document.getElementById('rsave').onclick=()=>{let o={};F.forEach(x=>o[x]=document.getElementById('r_'+x.replace(/[^A-Z0-9]/g,'_')).value);localStorage.rates=JSON.stringify(o);alert('Rate save aayi');location.hash='';location.reload()}})()</script>
+
+
+<script>setInterval(()=>{let R=JSON.parse(localStorage.rates||'{}');let M={KGSMA:'KGSMA/916',AKGSMA:'AKGSMA/916',TRICHUR:'TRICHUR/916',KGSDA:'KGSDA/916',KJF:'KJF/916','18K':'GOLD 18K','14K':'GOLD 14K','9K':'GOLD 9K',SILVER:'SILVER',CLT:'CLT',TCR:'TCR',EKM:'EKM',PGT:'PGT',MUM:'MUM',CBE:'CBE',SLM:'SLM','SILVER/SALEM':'SILVER/SALEM'};Object.keys(M).forEach(k=>{let v=R[k];if(!v)return;let e=[...document.querySelectorAll('_')].find(x=>x.children.length==0&&x.textContent.trim()==M[k]);if(!e)return;let p=e;for(let i=0;i<6&&p;i++){p=p.parentElement;if(!p)break;let n=[...p.querySelectorAll('_')].filter(x=>x.children.length==0&&/^[₹\s]_[\d,]+(\.\d+)?$/.test(x.textContent.trim())&&x.textContent.replace(/\D/g,'').length>=3);if(n.length==2){n[0].textContent=v;n[1].textContent=v_8;break}if(n.length==1){n[0].textContent=v;break}if(n.length>2)break}})},700)</script>
+<script>setInterval(()=>{if(location.hash=='#admin')return;let R=JSON.parse(localStorage.rates||'{}');let L=['CLT','TCR','EKM','PGT','MUM','CBE','SLM','SILVER/SALEM'];document.querySelectorAll('b').forEach(b=>{let k=b.textContent.trim();if(!L.includes(k)||!R[k])return;let s=b.parentElement.querySelectorAll('span');if(s.length)s[s.length-1].textContent='0/'+R[k]})},400)</script>
+<script>window.PR={};fetch('rates.json?t='+Date.now()).then(r=>r.json()).then(j=>window.PR=j);setInterval(()=>{if(location.hash=='#admin')return;let R={...window.PR,...JSON.parse(localStorage.rates||'{}')};document.querySelectorAll('.r').forEach(e=>{let k=e.querySelector('b')?.textContent.trim();let s=e.querySelectorAll('span');if(R[k]&&s.length>1)s[1].textContent=R[k]});let L=['CLT','TCR','EKM','PGT','MUM','CBE','SLM','SILVER/SALEM'];document.querySelectorAll('b').forEach(b=>{let k=b.textContent.trim();if(!L.includes(k)||!R[k])return;let s=b.parentElement.querySelectorAll('span');if(s.length)s[s.length-1].textContent='0/'+R[k]})},400)</script>
+<script>document.addEventListener('click',async e=>{if(location.hash!='#admin'||!e.target.textContent.toLowerCase().includes('save')||window._go)return;e.preventDefault();e.stopPropagation();try{alert('Thudangi');let t=(localStorage.ghtoken||'').trim();let H={Authorization:'Bearer '+t,Accept:'application/vnd.github+json'};let u='https://api.github.com/repos/breeze-bullion/breeze-bullion.github.io/contents/rates.json';let g=await(await fetch(u,{headers:H})).json();alert('File kandu');window._go=1;e.target.click();let r=await fetch(u,{method:'PUT',headers:H,keepalive:true,body:JSON.stringify({message:'rates',content:btoa(localStorage.rates||'{}'),sha:g.sha})});alert(r.ok?'Ellavarude phone-ilum update aakum':'Error '+r.status)}catch(x){alert('Error: '+x.message)}},true)</script>
+<script>let _a=window.alert;window.alert=m=>{if(['Thudangi','File kandu','Rate save aayi'].includes(m)||String(m).startsWith('Token length')||String(m).startsWith('Status:'))return;_a(m)}</script>
+<script>let _p2=window.prompt,_c2=null,_t2=0;window.prompt=(m,d)=>{if(String(m).toLowerCase().includes('password')&&_c2&&Date.now()-_t2<120000)return _c2;_c2=_p2(m,d);_t2=Date.now();return _c2}</script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script>
+firebase.initializeApp({apiKey:"AIzaSyDjynJkaXZNI-k7EgKHfQFaFHuTcLg7K5w",authDomain:"breeze-bullion.firebaseapp.com",databaseURL:"https://breeze-bullion-default-rtdb.firebaseio.com",projectId:"breeze-bullion",messagingSenderId:"223784038415",appId:"1:223784038415:web:e6101520d5a17205f7f37a"});
+var db=firebase.database(),C={messages:"",news:"",technical:""};
+db.ref("content").on("value",s=>{if(s.val())C=s.val()});
+var ov=document.createElement("div");
+ov.style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:99999;padding:20px";
+ov.innerHTML='<div style="background:#111;color:#fff;border:1px solid gold;border-radius:12px;padding:20px;max-width:500px;margin:60px auto"><h3 id="ovt" style="color:gold"></h3><p id="ovb" style="white-space:pre-wrap"></p><button onclick="this.closest(\'div\').parentNode.style.display=\'none\'" style="background:gold;border:0;padding:10px 20px;border-radius:8px;font-weight:bold">Close</button></div>';
+document.body.appendChild(ov);
+var _al=window.alert;
+window.alert=function(m){m=String(m);var k=m.includes("Messages")?"messages":m.includes("News")?"news":m.includes("Technical")?"technical":null;
+if(k){document.getElementById("ovt").textContent=k=="messages"?"💬 Messages":k=="news"?"📰 News":"📊 Technical Analysis";
+document.getElementById("ovb").textContent=C[k]||"Udane varum...";ov.style.display="block";return}_al(m)};
+if(location.hash.includes("admin")){
+var p=document.createElement("div");
+p.style="position:fixed;left:10px;right:10px;bottom:10px;background:#111;color:#fff;border:1px solid gold;border-radius:12px;padding:15px;z-index:99998";
+p.innerHTML='<b style="color:gold">Messages / News / Technical</b><textarea id="am" placeholder="Messages" style="width:100%;height:50px;margin:5px 0"></textarea><textarea id="an" placeholder="News" style="width:100%;height:50px;margin:5px 0"></textarea><textarea id="at" placeholder="Technical Analysis" style="width:100%;height:50px;margin:5px 0"></textarea><button id="as" style="background:gold;border:0;padding:10px 20px;border-radius:8px;font-weight:bold;width:100%">Save &amp; Publish</button>';
+document.body.appendChild(p);
+db.ref("content").once("value",s=>{var v=s.val()||{};am.value=v.messages||"";an.value=v.news||"";at.value=v.technical||""});
+document.getElementById("as").onclick=function(){db.ref("content").set({messages:am.value,news:an.value,technical:at.value}).then(()=>_al("Saved! Ellarkkum kanam.")).catch(e=>_al("Error: "+e.message))};
+}
+</script>
+<script>
+var CU="https://breeze-bullion-default-rtdb.firebaseio.com/content.json",CC={};
+fetch(CU).then(r=>r.json()).then(v=>{if(v)CC=v});
+var ov2=document.createElement("div");
+ov2.style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:99999;padding:20px";
+ov2.innerHTML='<div style="background:#111;color:#fff;border:1px solid gold;border-radius:12px;padding:20px;max-width:500px;margin:60px auto"><h3 id="ovt2" style="color:gold"></h3><p id="ovb2" style="white-space:pre-wrap"></p><button id="ovc2" style="background:gold;border:0;padding:10px 20px;border-radius:8px;font-weight:bold">Close</button></div>';
+document.body.appendChild(ov2);
+document.getElementById("ovc2").onclick=()=>ov2.style.display="none";
+var _al2=window.alert;
+window.alert=function(m){m=String(m);var k=m.includes("Messages")?"messages":m.includes("News")?"news":m.includes("Technical")?"technical":null;
+if(k){fetch(CU).then(r=>r.json()).then(v=>{CC=v||{};document.getElementById("ovt2").textContent=k=="messages"?"💬 Messages":k=="news"?"📰 News":"📊 Technical Analysis";document.getElementById("ovb2").textContent=CC[k]||"Udane varum...";ov2.style.display="block"});return}_al2(m)};
+if(location.hash.includes("admin")){
+var p2=document.createElement("div");
+p2.style="position:fixed;left:10px;right:10px;bottom:10px;background:#111;color:#fff;border:1px solid gold;border-radius:12px;padding:15px;z-index:99998";
+p2.innerHTML='<b style="color:gold">Messages / News / Technical</b><textarea id="am2" placeholder="Messages" style="width:100%;height:45px;margin:5px 0"></textarea><textarea id="an2" placeholder="News" style="width:100%;height:45px;margin:5px 0"></textarea><textarea id="at2" placeholder="Technical Analysis" style="width:100%;height:45px;margin:5px 0"></textarea><button id="as2" style="background:gold;border:0;padding:10px;border-radius:8px;font-weight:bold;width:100%">Save &amp; Publish</button>';
+document.body.appendChild(p2);
+fetch(CU).then(r=>r.json()).then(v=>{v=v||{};am2.value=v.messages||"";an2.value=v.news||"";at2.value=v.technical||""});
+document.getElementById("as2").onclick=function(){fetch(CU,{method:"PUT",body:JSON.stringify({messages:am2.value,news:an2.value,technical:at2.value})}).then(r=>_al2(r.ok?"Saved! Ellarkkum kanam.":"Error "+r.status)).catch(e=>_al2("Error: "+e.message))};
+}
+</script>
+<script>
+setInterval(function(){
+if(location.hash.includes("admin")&&!document.getElementById("p3")){
+var p3=document.createElement("div");p3.id="p3";
+p3.style="position:fixed;left:10px;right:10px;bottom:10px;background:#111;color:#fff;border:2px solid gold;border-radius:12px;padding:15px;z-index:999999";
+p3.innerHTML='<b style="color:gold">Messages / News / Technical</b><textarea id="am3" placeholder="Messages" style="width:100%;height:45px;margin:5px 0"></textarea><textarea id="an3" placeholder="News" style="width:100%;height:45px;margin:5px 0"></textarea><textarea id="at3" placeholder="Technical Analysis" style="width:100%;height:45px;margin:5px 0"></textarea><button id="as3" style="background:gold;border:0;padding:10px;border-radius:8px;font-weight:bold;width:100%">Save &amp; Publish</button>';
+document.documentElement.appendChild(p3);
+fetch("https://breeze-bullion-default-rtdb.firebaseio.com/content.json").then(r=>r.json()).then(v=>{v=v||{};am3.value=v.messages||"";an3.value=v.news||"";at3.value=v.technical||""});
+document.getElementById("as3").onclick=function(){fetch("https://breeze-bullion-default-rtdb.firebaseio.com/content.json",{method:"PUT",body:JSON.stringify({messages:am3.value,news:an3.value,technical:at3.value})}).then(r=>alert(r.ok?"Saved! Ellarkkum kanam.":"Error "+r.status))};
+}},1000);
+</script>
+<script>
+setInterval(function(){
+var p=document.getElementById("p3");
+if(p&&!document.getElementById("p3x")){
+var x=document.createElement("button");x.id="p3x";x.textContent="✕ Close";
+x.style="float:right;background:#333;color:#fff;border:0;padding:6px 12px;border-radius:8px";
+x.onclick=function(){p.style.display="none";
+var o=document.createElement("button");o.textContent="💬 Messages";
+o.style="position:fixed;right:10px;bottom:10px;background:gold;border:0;padding:10px;border-radius:8px;font-weight:bold;z-index:999999";
+o.onclick=function(){p.style.display="block";o.remove()};
+document.documentElement.appendChild(o)};
+p.prepend(x);
+}},1000);
+</script>
+<script>
+var _oa=window.alert,_lt=0;
+window.alert=function(m){
+var n=Date.now();
+if(n-_lt>10000){_lt=n;_oa(m)}
+};
+</script>
+<script>
+if(!document.getElementById("admBtn")){
+var b=document.createElement("button");
+b.id="admBtn";b.textContent="🔐 Admin";
+b.style="position:fixed;left:10px;bottom:10px;background:#111;color:gold;border:1px solid gold;padding:10px 14px;border-radius:8px;font-weight:bold;z-index:999999";
+b.onclick=function(){location.hash="admin";location.reload()};
+document.documentElement.appendChild(b);
+}
+</script>
+<script>
+setInterval(function(){
+if(!document.getElementById("admBtn2")){
+var b=document.createElement("button");
+b.id="admBtn2";b.textContent="🔐 Admin";
+b.style.cssText="position:fixed!important;left:10px!important;bottom:80px!important;background:red!important;color:#fff!important;padding:14px!important;border-radius:10px!important;font-size:18px!important;font-weight:bold!important;z-index:2147483647!important;display:block!important;visibility:visible!important;opacity:1!important";
+b.onclick=function(){location.hash="admin";location.reload()};
+document.body.appendChild(b);
+}},1000);
+</script>
+<script>
+setInterval(function(){
+if(!document.getElementById("admBtn3")){
+var b=document.createElement("button");
+b.id="admBtn3";b.textContent="🔐 Admin";
+b.style.cssText="position:fixed!important;left:10px!important;top:45%!important;width:130px!important;height:55px!important;background:red!important;color:#fff!important;border-radius:10px!important;font-size:20px!important;font-weight:bold!important;z-index:2147483647!important;display:block!important";
+b.onclick=function(){location.hash="admin";location.reload()};
+document.body.appendChild(b);
+}},1000);
+</script>
+<script>
+setInterval(function(){
+if(!document.getElementById("admDiv")){
+var b=document.createElement("div");
+b.id="admDiv";b.innerHTML="🔐 Admin";
+b.style.cssText="position:fixed!important;left:10px!important;top:45%!important;width:130px!important;height:55px!important;line-height:55px!important;text-align:center!important;background:red!important;color:#fff!important;border-radius:10px!important;font-size:20px!important;font-weight:bold!important;z-index:2147483647!important;display:block!important";
+b.onclick=function(){location.hash="admin";location.reload()};
+document.documentElement.appendChild(b);
+}},1000);
+</script>
+<style>
+.scrollnews{overflow:hidden!important;white-space:nowrap!important}
+.scrollnews span{display:inline-block;animation:nscroll3 10s linear infinite;color:#ffd700}
+@keyframes nscroll3{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+</style>
+<script>
+setInterval(function(){
+fetch('https://breeze-bullion-default-rtdb.firebaseio.com/content.json')
+.then(r=>r.json()).then(c=>{window._news=c&&c.news?c.news:''});
+document.querySelectorAll('*').forEach(function(e){
+var t=e.textContent.trim();
+if((t.indexOf('SAVE READY')>-1||t.indexOf('NOTIFICATION ON')>-1) && t.length<40 && !e.classList.contains('scrollnews')){
+e.classList.add('scrollnews');
+e.innerHTML='<span>📰 '+(window._news||'')+'</span>';
+}
+});
+if(!document.getElementById('mynotif5')){
+var all=document.querySelectorAll('*');
+for(var i=0;i<all.length;i++){
+var t=all[i].textContent.trim();
+if(t.indexOf('breeze.sms@gmail.com')>-1 && t.length<40){
+var d=document.createElement('div');d.id='mynotif5';
+d.innerHTML='<button onclick="Notification.requestPermission()" style="background:#ffd700;border:0;padding:6px 12px;border-radius:20px;font-weight:bold">🔔 Notification ON ചെയ്യൂ</button>';
+d.style.textAlign='right';d.style.marginTop='6px';
+all[i].appendChild(d);
+break;
+}
+}
+}
+},700);
+</script>
+<script>
+setInterval(function(){
+if(document.getElementById('mynotif6'))return;
+var d=document.createElement('button');d.id='mynotif6';
+d.textContent='🔔 Notification ON ചെയ്യൂ';
+d.onclick=function(){Notification.requestPermission()};
+d.style.cssText='position:absolute;top:108px;right:12px;background:#ffd700;border:0;padding:6px 12px;border-radius:20px;font-weight:bold;z-index:99999';
+document.body.appendChild(d);
+},700);
+</script>
+<script>
+setInterval(function(){
+var d=document.getElementById('mynotif7');
+if(d){d.style.fontSize='18px';d.style.padding='12px 20px';}
+},500);
+</script>
+<script>
+setInterval(function(){
+fetch('https://breeze-bullion-default-rtdb.firebaseio.com/content.json')
+.then(r=>r.json()).then(c=>{
+var news='📰 '+(c&&c.news?c.news:'');
+document.querySelectorAll('.scrollnews span').forEach(function(s){
+if(s.textContent!=news)s.textContent=news;
+});
+});
+},1000);
+</script>
+<script>
+var m=document.createElement('link');m.rel='manifest';m.href='manifest.json';document.head.appendChild(m);
+var f=document.createElement('link');f.rel='icon';f.href='IMG-20261220-WA4430.jpg';document.head.appendChild(f);
+</script>
+<script>
+if(!localStorage.getItem('bb_login')){
+var d=document.createElement('div');
+d.style.cssText='position:fixed;inset:0;z-index:99999;background:#0a0a0a;color:#d4af37;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center';
+d.innerHTML='<img src="IMG-20261220-WA4430.jpg" style="width:110px;border-radius:20px"><h2>BREEZE BULLION</h2><input id="lm" type="tel" placeholder="Mobile Number" style="width:100%;max-width:320px;padding:14px;border-radius:10px;font-size:17px"><input id="lp" type="password" placeholder="Password" style="width:100%;max-width:320px;padding:14px;border-radius:10px;font-size:17px"><button id="lb" style="width:100%;max-width:320px;padding:14px;border-radius:10px;background:#d4af37;border:none;font-weight:bold;font-size:17px">LOGIN</button><div id="le" style="color:#ff6666"></div>';
+document.body.appendChild(d);
+document.getElementById('lb').onclick=function(){
+var m=document.getElementById('lm').value.trim(),p=document.getElementById('lp').value;
+fetch('https://breeze-bullion-default-rtdb.firebaseio.com/users/'+m+'.json')
+.then(r=>r.json()).then(function(v){
+if(v&&String(v)===p){localStorage.setItem('bb_login',m);d.remove();}
+else document.getElementById('le').textContent='Number / Password thettaanu';
+});};
+}
+</script>
+<script>
+if(location.hash=='#adduser'){
+var a=document.createElement('div');
+a.style.cssText='position:fixed;inset:0;z-index:100000;background:#111;color:#d4af37;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px';
+a.innerHTML='<h2>Add User</h2><input id="am" type="tel" placeholder="Friend Mobile Number" style="width:100%;max-width:320px;padding:14px;border-radius:10px;font-size:17px"><input id="ap" placeholder="Password kodukkuka" style="width:100%;max-width:320px;padding:14px;border-radius:10px;font-size:17px"><button id="ab" style="width:100%;max-width:320px;padding:14px;border-radius:10px;background:#d4af37;border:none;font-weight:bold">SAVE USER</button><div id="ae"></div>';
+document.body.appendChild(a);
+document.getElementById('ab').onclick=function(){
+var m=document.getElementById('am').value.trim(),p=document.getElementById('ap').value;
+fetch('https://breeze-bullion-default-rtdb.firebaseio.com/users/'+m+'.json',{method:'PUT',body:JSON.stringify(p)})
+.then(function(){document.getElementById('ae').textContent='✅ Saved: '+m;});
+};}
+</script>
+<script>
+var lg=localStorage.getItem('bb_login');
+if(lg&&location.hash!='#adduser'){
+fetch('https://breeze-bullion-default-rtdb.firebaseio.com/users/'+lg+'.json')
+.then(r=>r.json()).then(function(v){
+if(!v){localStorage.removeItem('bb_login');location.reload();}
+});}
+if(location.hash=='#blockuser'){
+var b=document.createElement('div');
+b.style.cssText='position:fixed;inset:0;z-index:100000;background:#111;color:#ff6666;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px';
+b.innerHTML='<h2>Block User</h2><input id="bm" type="tel" placeholder="Mobile Number" style="width:100%;max-width:320px;padding:14px;border-radius:10px;font-size:17px"><button id="bb2" style="width:100%;max-width:320px;padding:14px;border-radius:10px;background:#ff4444;color:#fff;border:none;font-weight:bold">BLOCK / DELETE</button><div id="be"></div>';
+document.body.appendChild(b);
+document.getElementById('bb2').onclick=function(){
+var m=document.getElementById('bm').value.trim();
+fetch('https://breeze-bullion-default-rtdb.firebaseio.com/users/'+m+'.json',{method:'DELETE'})
+.then(function(){document.getElementById('be').textContent='🚫 Blocked: '+m;});
+};}
+</script>
+<script>
+if(location.hash=='#admin'){
+var x=document.createElement('div');
+x.style.cssText='position:fixed;inset:0;z-index:999999999;background:#111;color:#d4af37;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px';
+x.innerHTML='<h2>Admin Password</h2><input id="xp" type="password" placeholder="Password" style="width:100%;max-width:320px;padding:14px;border-radius:10px;font-size:17px"><button id="xb" style="width:100%;max-width:320px;padding:14px;border-radius:10px;background:#d4af37;border:none;font-weight:bold">OPEN</button><div id="xe" style="color:#ff6666"></div>';
+document.body.appendChild(x);
+document.getElementById('xb').onclick=function(){
+if(document.getElementById('xp').value=='2306')x.remove();
+else document.getElementById('xe').textContent='Password thettaanu';
+};}
+</script>
+<script>OFF=19;</script>
+<script>
+let HL={};try{let d=new Date().toDateString(),s=JSON.parse(localStorage.getItem('bbHL')||'{}');if(s.d==d)HL=s.v||{};}catch(e){}
+setInterval(()=>{
+let a=[...document.querySelectorAll('*')].filter(e=>e.children.length==0&&e.textContent.trim());
+[['GOLD SPOT',2],['SILVER SPOT',2],['INR SPOT',2],['GOLD (FEB)',0],['SILVER (MAR)',0]].forEach(([n,d])=>{
+let i=a.findIndex(e=>e.textContent.trim()==n);if(i<0)return;
+  try{localStorage.setItem('bbHL',JSON.stringify({d:new Date().toDateString(),v:HL}));}catch(e){}
+let v=parseFloat(a[i+2].textContent.replace(/,/g,''));if(!v)return;
+if(!HL[n])HL[n]=[v,v];
+HL[n][0]=Math.max(HL[n][0],v);HL[n][1]=Math.min(HL[n][1],v);
+a[i+3].textContent=HL[n][0].toFixed(d);
+a[i+4].textContent=HL[n][1].toFixed(d);
+});
+},300);
+</script>
+<script>
+HL['GOLD SPOT']=[3690.21,3619.81];
+HL['SILVER SPOT']=[43.62,42.25];
+HL['INR SPOT']=[92.44,92.25];
+HL['GOLD (FEB)']=[125929,124720];
+HL['SILVER (MAR)']=[153700,149351];
+</script>
+<script>
+setInterval(()=>{
+let a=[...document.querySelectorAll('*')].filter(e=>e.children.length==0&&e.textContent.trim());
+let i=a.findIndex(e=>e.textContent.trim()=='INR SPOT');if(i<0)return;
+let b=parseFloat(a[i+1].textContent),s=parseFloat(a[i+2].textContent);
+if(b>s){a[i+1].textContent=(s-0.01).toFixed(2);a[i+2].textContent=(b-0.01).toFixed(2);}
+},300);
+</script>
+<script>
+let INR=92.385;
+async function getINR(){try{let r=await fetch('https://breeze-rate.anees-blaze.workers.dev/');let d=await r.json();let v=d.usdinr?.ltp||d.usdinr||d.inr?.ltp||d.inr;if(v>80&&v<110)INR=+v}catch(e){}}
+getINR();setInterval(getINR,60000);
+setInterval(()=>{
+let a=[...document.querySelectorAll('*')].filter(e=>e.children.length==0&&e.textContent.trim());
+let i=a.findIndex(e=>e.textContent.trim()=='INR SPOT');if(i<0)return;
+a[i+1].textContent=(INR-0.015).toFixed(2);
+a[i+2].textContent=(INR+0.015).toFixed(2);
+HL['INR SPOT']=[92.44,92.25];
+},300);
+</script>
+<script>
+async function liveINR(){try{
+let r=await fetch('https://www.currencyexchangetool.com/api/v1/convert?amount=1&from=USD&to=INR');
+let d=await r.json();let x=d.data||d;
+let v=x.rate||x.result||x.converted||x.converted_amount||x.amount;
+if(v>80&&v<110)INR=parseFloat(v);
+}catch(e){}}
+//liveINR();setInterval(liveINR,10000);
+</script>
+<script>
+async function liveINR2(){try{
+let r=await fetch('https://api.exchangerate.dev/v1/convert/USD/INR/1');
+let d=await r.json();let x=d.data||d;
+let v=x.rate||x.converted||x.result;
+if(v>80&&v<110)INR=parseFloat(v);
+}catch(e){}}
+//liveINR2();setInterval(liveINR2,10000);
+</script>
+<script>
+async function liveINR3(){try{
+let a=await(await fetch('https://api.gold-api.com/price/XAU/INR')).json();
+let b=await(await fetch('https://api.gold-api.com/price/XAU')).json();
+let v=a.price/b.price;
+if(v>80&&v<110)INR=v;
+}catch(e){}}
+//liveINR3();setInterval(liveINR3,10000);
+</script>
+<script>
+OFF=25;
+//setInterval(()=>{if(INR>92.5)INR-=0.185;},500);
+HL['GOLD SPOT']=[3690.21,3612.89];
+HL['SILVER SPOT']=[43.62,42.01];
+HL['GOLD (FEB)']=[125929,124550];
+HL['SILVER (MAR)']=[153700,148514];
+setInterval(()=>{
+let a=[...document.querySelectorAll('*')].filter(e=>e.children.length==0&&e.textContent.trim());
+let g=a.findIndex(e=>e.textContent.trim()=='GOLD SPOT');
+let s=a.findIndex(e=>e.textContent.trim()=='SILVER SPOT');
+let f=a.findIndex(e=>e.textContent.trim()=='GOLD (FEB)');
+let m=a.findIndex(e=>e.textContent.trim()=='SILVER (MAR)');
+if(g<0||s<0||f<0||m<0)return;
+let gs=parseFloat(a[g+2].textContent),ss=parseFloat(a[s+2].textContent);
+let feb=Math.round(gs*INR/31.1035*10*1.1577);
+let mar=Math.round(ss*INR/31.1035*1000*1.1881);
+a[f+1].textContent=feb-26;a[f+2].textContent=feb;
+a[m+1].textContent=mar-54;a[m+2].textContent=mar;
+},300);
+</script>
+<script>
+let LG=0,LS=0;
+let ws=new WebSocket('wss://fstream.binance.com/stream?streams=xauusdt@bookTicker/xagusdt@bookTicker');
+ws.onmessage=e=>{
+let d=JSON.parse(e.data).data;
+if(d.s=='XAUUSDT')LG=[+d.b,+d.a];
+if(d.s=='XAGUSDT')LS=[+d.b,+d.a];
+};
+</script><script>
+var logoImg=document.querySelector('.hd img')||document.querySelector('header img');
+if(logoImg){
+logoImg.style.mixBlendMode='normal';
+logoImg.style.filter='none';
+var im=new Image();
+im.crossOrigin='anonymous';
+im.onload=function(){
+var c=document.createElement('canvas');c.width=im.width;c.height=im.height;
+var x=c.getContext('2d');x.drawImage(im,0,0);
+var d=x.getImageData(0,0,c.width,c.height),p=d.data;
+for(var i=0;i<p.length;i+=4){
+if(p[i]<60&&p[i+1]<60&&p[i+2]<60)p[i+3]=0;
+}
+x.putImageData(d,0,0);
+logoImg.src=c.toDataURL();
+};
+im.src=logoImg.src;
+}
+</script>
+<script>
+var old=document.querySelector('.hd img')||document.querySelector('header img')||document.querySelector('img');
+var src=old?old.src:'';
+document.querySelectorAll('body *').forEach(function(e){
+if(e.children.length===0&&/notification/i.test(e.textContent)){
+var p=e;for(var i=0;i<4&&p.parentElement;i++){p=p.parentElement;if(p.offsetHeight<80)break;}
+p.style.display='none';
+}
+});
+var h=document.createElement('div');
+h.style.cssText='background:#000;text-align:center;padding:10px;position:sticky;top:0;z-index:9999;border-bottom:2px solid #d4af37';
+h.innerHTML='<img id="newLogo" style="height:90px;max-width:90%;object-fit:contain">';
+document.body.insertBefore(h,document.body.firstChild);
+var nl=document.getElementById('newLogo');
+nl.src=src;
+</script>
+<style>html,body{display:block!important}#adm{display:none!important}#newLogo{display:none!important}.mob{display:block!important}.top{display:block!important;background:#3b2d1a!important}</style>
+<style>body::before{content:"BREEZE BULLION";position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#3b2d1a;color:#f5c542;text-align:center;font-size:30px;font-weight:900;padding:22px 10px;letter-spacing:2px}body{padding-top:85px!important}</style><script>setInterval(()=>{document.querySelectorAll('input,textarea,select').forEach(e=>e.remove());document.querySelectorAll('div,section,form,button').forEach(e=>{let t=e.textContent||'';if(t.length<600&&/SAVE READY|Key paste/.test(t))e.remove()})},100)</script>
