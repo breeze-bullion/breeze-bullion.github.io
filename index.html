@@ -1,4 +1,12 @@
 <script>
+new MutationObserver(function(){
+document.querySelectorAll('div').forEach(function(d){
+if(d.innerText&&d.innerText.indexOf('Update illa')>-1&&d.innerText.indexOf('Close')>-1&&d.children.length<5){
+d.style.display='none';
+}
+});
+}).observe(document.documentElement,{childList:true,subtree:true});
+</script><script>
 document.addEventListener('click',function(e){
 var t=(e.target.innerText||'').trim();
 var k=t.indexOf('Technical')>-1?'tech':t=='Messages'?'messages':t=='News'?'news':'';
