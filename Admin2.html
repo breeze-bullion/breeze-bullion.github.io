@@ -1,5 +1,18 @@
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin</title><style>body{font-family:sans-serif;background:#111;color:#fff;padding:15px}input,textarea{width:100%;padding:10px;margin:5px 0 12px;box-sizing:border-box}button{width:100%;padding:14px;background:gold;border:0;font-weight:bold;margin:10px 0}</style></head><body>
-<a href="/" style="float:right;background:#222;color:gold;padding:10px 14px;text-decoration:none;font-weight:bold;border:1px solid gold">OPEN SITE</a><h2>Breeze Admin</h2>
+<div style="border:2px solid #d4af37;padding:15px;margin:10px 0;font-family:sans-serif">
+<h3>Add / Block User</h3>
+<input id="un" placeholder="Name" style="display:block;margin:8px 0;padding:10px;width:90%">
+<input id="um" placeholder="Mobile Number" inputmode="numeric" style="display:block;margin:8px 0;padding:10px;width:90%">
+<button onclick="addU()">ADD USER</button>
+<button onclick="blockU()">BLOCK USER</button>
+<p id="ue"></p>
+</div>
+<script>
+var db='https://breeze-bullion-default-rtdb.firebaseio.com/';
+function chk(){if(document.getElementById('p1').value!='2306'){document.getElementById('ue').textContent='Mukalile Password box-il admin password adikkuka';return false}return true}
+function addU(){if(!chk())return;var m=document.getElementById('um').value.trim(),n=document.getElementById('un').value.trim();if(m.length<10){document.getElementById('ue').textContent='Mobile number shariyaayi adikkuka';return}fetch(db+'users/'+m+'.json',{method:'PUT',body:JSON.stringify({name:n,pass:m.slice(-4),active:true})}).then(function(r){document.getElementById('ue').textContent=r.ok?('Success! Username: '+m+' Password: '+m.slice(-4)):'Save aayilla'})}
+function blockU(){if(!chk())return;var m=document.getElementById('um').value.trim();fetch(db+'users/'+m+'.json',{method:'PATCH',body:JSON.stringify({active:false})}).then(function(r){document.getElementById('ue').textContent=r.ok?'Blocked!':'Block aayilla'})}
+</script><a href="/" style="float:right;background:#222;color:gold;padding:10px 14px;text-decoration:none;font-weight:bold;border:1px solid gold">OPEN SITE</a><h2>Breeze Admin</h2>
 <label>Password</label><input id="p1" type="password">
 <label>22K</label><input id="a22" type="number">
 <label>18K</label><input id="a18" type="number">
