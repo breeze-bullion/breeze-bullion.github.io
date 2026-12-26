@@ -1,19 +1,4 @@
 <script>
-function hideEmptyRows(){
-[].slice.call(document.querySelectorAll('body *')).forEach(function(e){
-if(e.children.length<2||e.children.length>4)return;
-var leaves=[].slice.call(e.querySelectorAll('*')).filter(function(x){return !x.children.length});
-var texts=leaves.map(function(x){return (x.textContent||'').trim()});
-var nums=texts.filter(function(t){return /^[0-9][0-9\/.,]*$/.test(t)});
-var missing=texts.filter(function(t){return t==''||t=='NaN'});
-var hasLabel=texts.some(function(t){return /[A-Za-z]{3,}/.test(t)});
-if(!hasLabel)return;
-if(!nums.length&&missing.length>=2){e.dataset.emptyHidden='1';e.style.display='none';}
-else if(e.dataset.emptyHidden&&nums.length){delete e.dataset.emptyHidden;e.style.display='';}
-});
-}
-window.addEventListener('load',function(){hideEmptyRows();setInterval(hideEmptyRows,1000);});
-</script><script>
 function hideZeroRows(){
 [].slice.call(document.querySelectorAll('body *')).forEach(function(e){
 if(e.children.length<2||e.children.length>4)return;
