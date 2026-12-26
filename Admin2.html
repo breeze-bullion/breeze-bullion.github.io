@@ -1,4 +1,16 @@
-<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin</title><style>body{font-family:sans-serif;background:#111;color:#fff;padding:15px}input,textarea{width:100%;padding:10px;margin:5px 0 12px;box-sizing:border-box}button{width:100%;padding:14px;background:gold;border:0;font-weight:bold;margin:10px 0}</style></head><body>
+<script>
+function breezeLoadNew(){
+fetch('https://breeze-bullion-default-rtdb.firebaseio.com/menu.json?t='+Date.now())
+.then(function(r){return r.json()})
+.then(function(d){
+if(!d)return;
+if(d.tech)document.getElementById('ctech').value=d.tech.text||d.tech;
+if(d.messages)document.getElementById('cmsg').value=d.messages.text||d.messages;
+if(d.news)document.getElementById('cnews').value=d.news.text||d.news;
+});
+}
+window.addEventListener('load',function(){setTimeout(breezeLoadNew,1500);setTimeout(breezeLoadNew,3000)});
+</script><!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin</title><style>body{font-family:sans-serif;background:#111;color:#fff;padding:15px}input,textarea{width:100%;padding:10px;margin:5px 0 12px;box-sizing:border-box}button{width:100%;padding:14px;background:gold;border:0;font-weight:bold;margin:10px 0}</style></head><body>
 <div style="border:2px solid #d4af37;padding:15px;margin:10px 0;font-family:sans-serif">
 <h3>Add / Block User</h3>
 <input id="un" placeholder="Name" style="display:block;margin:8px 0;padding:10px;width:90%">
