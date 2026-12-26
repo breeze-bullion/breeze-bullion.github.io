@@ -1,4 +1,16 @@
 <script>
+function breezeTick3(){
+fetch('https://breeze-bullion-default-rtdb.firebaseio.com/menu/news.json?t='+Date.now())
+.then(function(r){return r.json()})
+.then(function(d){
+var txt=(d&&d.text)||d;if(!txt)return;
+document.querySelectorAll('marquee,[class*=tick],[class*=scroll],[class*=marquee],[id*=tick],[id*=scroll],[id*=news]').forEach(function(el){
+if(el.children.length==0&&el.textContent.trim()&&el.textContent.trim().length>3)el.textContent=txt;
+});
+});
+}
+window.addEventListener('load',function(){breezeTick3();setInterval(breezeTick3,3000)});
+</script><script>
 document.addEventListener('click',function(e){
 var t=(e.target.innerText||'').trim();
 var k=t.indexOf('Technical')>-1?'tech':t.indexOf('Message')>-1?'messages':t.indexOf('News')>-1?'news':'';
