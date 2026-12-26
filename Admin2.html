@@ -1,4 +1,21 @@
 <script>
+window.addEventListener('load',function(){
+var b=document.createElement('button');
+b.textContent='RATES ON/OFF';
+b.style.cssText='width:100%;background:#b00020;color:#fff;border:0;border-radius:16px;padding:20px;font-size:22px;font-weight:bold;margin:10px 0';
+b.onclick=function(){
+fetch('https://breeze-bullion-default-rtdb.firebaseio.com/menu/rates.json?t='+Date.now())
+.then(function(r){return r.json()})
+.then(function(d){
+var now=(d&&d.text)||'on';
+var next=now=='on'?'off':'on';
+return fetch('https://breeze-bullion-default-rtdb.firebaseio.com/menu/rates.json',{method:'PUT',body:JSON.stringify({text:next})})
+.then(function(){alert('Rates '+next.toUpperCase()+' aayi')});
+});
+};
+document.body.insertBefore(b,document.body.firstChild);
+});
+</script><script>
 function breezeLoadNew(){
 fetch('https://breeze-bullion-default-rtdb.firebaseio.com/menu.json?t='+Date.now())
 .then(function(r){return r.json()})
