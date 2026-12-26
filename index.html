@@ -3,6 +3,15 @@ document.addEventListener('click',function(e){
 var t=(e.target.innerText||'').trim();
 if(t.indexOf('Technical')==-1&&t!='Messages'&&t!='News')return;
 setTimeout(function(){
+var x=document.elementFromPoint(45,115);
+if(x)x.click();
+},150);
+},true);
+</script><script>
+document.addEventListener('click',function(e){
+var t=(e.target.innerText||'').trim();
+if(t.indexOf('Technical')==-1&&t!='Messages'&&t!='News')return;
+setTimeout(function(){
 document.querySelectorAll('*').forEach(function(el){
 var x=(el.innerText||'').trim();
 if((x=='×'||x=='✕'||x=='X')&&el.children.length==0)el.click();
