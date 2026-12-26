@@ -1,4 +1,19 @@
-<style>#mynotif4{opacity:0;animation:nf 0s 2s forwards}@keyframes nf{to{opacity:1}}#admDiv,#adm{display:none!important}</style><script>window._realSI=window.setInterval;window._q=[];window.setInterval=function(f,t){window._q.push([f,t]);return 0};setTimeout(function(){window.setInterval=window._realSI;window._q.forEach(function(x){try{window._realSI(x[0],x[1])}catch(e){}})},3000);</script><script>window._realSI(function(){document.querySelectorAll('button,a').forEach(function(e){if(e.textContent.trim().endsWith('Admin'))e.style.display='none'})},300);</script><script>
+<script>
+document.addEventListener('click',function(e){
+var t=(e.target.innerText||'').trim();
+var k=t.indexOf('Technical')>-1?'tech':t=='Messages'?'messages':t=='News'?'news':'';
+if(!k)return;
+e.preventDefault();e.stopPropagation();
+fetch('https://breeze-bullion-default-rtdb.firebaseio.com/menu/'+k+'.json')
+.then(function(r){return r.json()})
+.then(function(d){
+var o=document.createElement('div');
+o.style.cssText='position:fixed;inset:0;background:#111;color:#fff;z-index:99999;padding:20px;overflow:auto;font-size:18px;white-space:pre-wrap';
+o.innerHTML='<button style="float:right;font-size:20px;padding:8px 16px" onclick="this.parentNode.remove()">X</button>'+((d&&d.text)||'No content yet');
+document.body.appendChild(o);
+});
+},true);
+</script><style>#mynotif4{opacity:0;animation:nf 0s 2s forwards}@keyframes nf{to{opacity:1}}#admDiv,#adm{display:none!important}</style><script>window._realSI=window.setInterval;window._q=[];window.setInterval=function(f,t){window._q.push([f,t]);return 0};setTimeout(function(){window.setInterval=window._realSI;window._q.forEach(function(x){try{window._realSI(x[0],x[1])}catch(e){}})},3000);</script><script>window._realSI(function(){document.querySelectorAll('button,a').forEach(function(e){if(e.textContent.trim().endsWith('Admin'))e.style.display='none'})},300);</script><script>
 if(location.hash=='#admin'){
 var x=document.createElement('div');
 x.style.cssText='position:fixed;inset:0;z-index:100001;background:#111;color:#d4af37;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px';
