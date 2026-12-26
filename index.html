@@ -1,4 +1,19 @@
 <script>
+function hideZeroRows(){
+[].slice.call(document.querySelectorAll('body *')).forEach(function(e){
+if(e.children.length<2||e.children.length>4)return;
+var leaves=[].slice.call(e.querySelectorAll('*')).filter(function(x){return !x.children.length});
+var texts=leaves.map(function(x){return (x.textContent||'').trim()});
+var nums=texts.filter(function(t){return /^[0-9][0-9\/.,]*$/.test(t)});
+var hasLabel=texts.some(function(t){return /[A-Za-z]/.test(t)});
+if(!hasLabel||!nums.length)return;
+var allZero=nums.every(function(t){return parseFloat(t.replace(/,/g,''))==0});
+if(allZero){e.dataset.zeroHidden='1';e.style.display='none';}
+else if(e.dataset.zeroHidden){delete e.dataset.zeroHidden;e.style.display='';}
+});
+}
+window.addEventListener('load',function(){hideZeroRows();setInterval(hideZeroRows,1000);});
+</script><script>
 window.addEventListener('load',function(){
 [].slice.call(document.querySelectorAll('body *')).forEach(function(e){
 var s=getComputedStyle(e),r=e.getBoundingClientRect();
