@@ -1794,3 +1794,12 @@ if(matchMedia('(display-mode: standalone)').matches&&'Notification'in window&&No
 <script>
 setTimeout(()=>{if(!matchMedia('(display-mode: standalone)').matches){showBox('BREEZE App Install Cheyyuka','INSTALL',async()=>{if(ip){ip.prompt();await ip.userChoice;hideBox();}else{alert('Mukalile 3 dot menu adichu Install app adikkuka');}});}},2000);
 </script>
+<script>
+setTimeout(function(){
+var d=document.createElement('div');
+d.style.cssText='position:fixed;left:12px;right:12px;bottom:85px;background:#111;color:#fff;border:1px solid gold;border-radius:14px;padding:14px;z-index:99999;font-family:sans-serif';
+d.innerHTML='<b>BREEZE App Install Cheyyuka</b><br><br><button id="instBtn" style="background:gold;border:0;padding:10px 22px;border-radius:8px;font-weight:bold">INSTALL</button> <button onclick="this.parentNode.remove()" style="padding:10px">Close</button>';
+document.body.appendChild(d);
+document.getElementById('instBtn').onclick=function(){alert('iPhone: Share button > Add to Home Screen\nAndroid: 3 dot menu > Install app');};
+},1500);
+</script>
