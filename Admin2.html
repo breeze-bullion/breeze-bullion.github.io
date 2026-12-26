@@ -1,9 +1,18 @@
 <script>
 window.addEventListener('load',function(){
-function makeBtn(label,key,color){
+function makeBtn(label,key){
 var b=document.createElement('button');
-b.textContent=label+' ON/OFF';
-b.style.cssText='width:100%;background:'+color+';color:#fff;border:0;border-radius:16px;padding:20px;font-size:22px;font-weight:bold;margin:10px 0';
+b.textContent=label+' ...';
+b.style.cssText='width:100%;background:#555;color:#fff;border:0;border-radius:16px;padding:20px;font-size:22px;font-weight:bold;margin:10px 0';
+function show(state){
+b.textContent=label+' : '+state.toUpperCase();
+b.style.background=state=='on'?'#1a9e3f':'#c00020';
+}
+function load(){
+fetch('https://breeze-bullion-default-rtdb.firebaseio.com/menu/'+key+'.json?t='+Date.now())
+.then(function(r){return r.json()})
+.then(function(d){show((d&&d.text)||'on')});
+}
 b.onclick=function(){
 fetch('https://breeze-bullion-default-rtdb.firebaseio.com/menu/'+key+'.json?t='+Date.now())
 .then(function(r){return r.json()})
@@ -11,13 +20,14 @@ fetch('https://breeze-bullion-default-rtdb.firebaseio.com/menu/'+key+'.json?t='+
 var now=(d&&d.text)||'on';
 var next=now=='on'?'off':'on';
 return fetch('https://breeze-bullion-default-rtdb.firebaseio.com/menu/'+key+'.json',{method:'PUT',body:JSON.stringify({text:next})})
-.then(function(){alert(label+' '+next.toUpperCase()+' aayi')});
+.then(function(){show(next)});
 });
 };
 document.body.insertBefore(b,document.body.firstChild);
+load();
 }
-makeBtn('LOCAL BULLION','localRates','#1565c0');
-makeBtn('GOLD RATE','goldRates','#b00020');
+makeBtn('LOCAL BULLION','localRates');
+makeBtn('GOLD RATE','goldRates');
 });
 </script>
 <script>
