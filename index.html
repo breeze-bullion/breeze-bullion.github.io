@@ -1,4 +1,20 @@
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}</script><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b0b0f"><script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',function(e){
+e.preventDefault();
+installPrompt=e;
+let b=document.createElement('button');
+b.textContent='📲 INSTALL APP';
+b.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:100001;padding:14px 28px;background:#c9a227;color:#000;border:0;border-radius:30px;font-weight:bold;font-size:16px;box-shadow:0 4px 12px rgba(0,0,0,.4)';
+b.onclick=async function(){
+b.remove();
+installPrompt.prompt();
+await installPrompt.userChoice;
+installPrompt=null;
+};
+document.body.appendChild(b);
+});
+</script><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}</script><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b0b0f"><script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
 window.OneSignalDeferred=window.OneSignalDeferred||[];
 OneSignalDeferred.push(async function(OneSignal){
