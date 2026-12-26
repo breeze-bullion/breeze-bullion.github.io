@@ -1803,3 +1803,12 @@ document.body.appendChild(d);
 document.getElementById('instBtn').onclick=function(){alert('iPhone: Share button > Add to Home Screen\nAndroid: 3 dot menu > Install app');};
 },1500);
 </script>
+<script>
+setInterval(function(){
+if(document.getElementById('instBox'))return;
+var d=document.createElement('div');d.id='instBox';
+d.style.cssText='position:fixed;left:12px;right:12px;bottom:85px;background:#111;color:#fff;border:2px solid gold;border-radius:14px;padding:14px;z-index:2147483647;font-family:sans-serif';
+d.innerHTML='<b>BREEZE App Install Cheyyuka</b><br><br><button style="background:gold;border:0;padding:10px 22px;border-radius:8px;font-weight:bold" onclick="alert(\'iPhone: Share > Add to Home Screen\\nAndroid: 3 dot > Install app\')">INSTALL</button>';
+document.body.appendChild(d);
+},1000);
+</script>
