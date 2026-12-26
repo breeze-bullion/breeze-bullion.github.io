@@ -495,7 +495,7 @@ function col(k,v){var c='g';if(prev[k]!=undefined&&v<prev[k])c='red';prev[k]=v;r
 function show(){var d=[['KGSMA/916',r.k22],['AKGSMA/916',r.k22],['TRICHUR/916',r.k22],['KGSDA/916',r.k22],['KJF/916',r.k22],['GOLD 18K',r.k18],['GOLD 14K',r.k14],['GOLD 9K',r.k9],['SILVER',r.sil]],h='';
 d.forEach(function(x){h+='<div class="r r2"><b>'+x[0]+'</b><span class="b">'+x[1]+'</span><span class="g">'+(x[1]*8)+'</span></div>'});
 E('rws').innerHTML=h;
-var L=[['CLT',r.loc],['TCR',r.loc],['EKipt><script>
+var L=[['CLT',r.loc],['TCR',r.loc],['EKM',r.loc],['PGT',r.loc],['MUM',r.mum],['CBE',r.cbe],['SLM',r.slm]];h='';L.forEach(function(x){h+='<div class="row"><span>'+x[0]+'</span><span>'+x[1]+'</span></div>'});E('loc').innerHTML=h;E('tk').innerText=r.loc;E('a22').value=r.k22;E('a18').value=r.k18}
 setInterval(function(){
 document.querySelectorAll('button').forEach(function(b){
 if(b.textContent.includes('SAVE CONTENT'))b.onclick=function(){
