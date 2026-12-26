@@ -1,6 +1,30 @@
 <script>
 document.addEventListener('click',function(e){
 var t=(e.target.innerText||'').trim();
+var k=t.indexOf('Technical')>-1?'tech':t=='Messages'?'messages':t=='News'?'news':'';
+if(!k)return;
+e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+fetch('https://breeze-bullion-default-rtdb.firebaseio.com/menu/'+k+'.json')
+.then(function(r){return r.json()})
+.then(function(d){
+var old=document.getElementById('breezeCard');if(old)old.remove();
+var o=document.createElement('div');o.id='breezeCard';
+o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:20px';
+var c=document.createElement('div');
+c.style.cssText='background:#fff6e0;color:#3b1d00;border-radius:24px;padding:28px;width:100%;max-width:520px;max-height:80vh;overflow:auto';
+var h=document.createElement('div');h.style.cssText='font-size:28px;font-weight:bold;margin-bottom:18px';
+h.textContent=k=='tech'?'Technical Analysis':k=='messages'?'Messages':'News';
+var b=document.createElement('div');b.style.cssText='font-size:19px;white-space:pre-wrap;margin-bottom:24px';
+b.textContent=(d&&d.text)||'Update illa';
+var btn=document.createElement('button');btn.textContent='Close';
+btn.style.cssText='width:100%;background:#4a2400;color:#fff;border:0;border-radius:16px;padding:18px;font-size:20px';
+btn.onclick=function(){o.remove()};
+c.appendChild(h);c.appendChild(b);c.appendChild(btn);o.appendChild(c);document.body.appendChild(o);
+});
+},true);
+</script><script>
+document.addEventListener('click',function(e){
+var t=(e.target.innerText||'').trim();
 if(t.indexOf('Technical')==-1&&t!='Messages'&&t!='News')return;
 setTimeout(function(){
 var x=document.elementFromPoint(45,115);
