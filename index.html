@@ -1,4 +1,14 @@
 <script>
+function breezeTicker(){
+fetch('https://breeze-bullion-default-rtdb.firebaseio.com/menu/news.json')
+.then(function(r){return r.json()})
+.then(function(d){
+if(!d||!d.text)return;
+document.querySelectorAll('marquee').forEach(function(m){m.textContent=d.text});
+});
+}
+window.addEventListener('load',function(){breezeTicker();setInterval(breezeTicker,30000)});
+</script><script>
 document.addEventListener('click',function(e){
 var t=(e.target.innerText||'').trim();
 var k=t.indexOf('Technical')>-1?'tech':t.indexOf('Message')>-1?'messages':t.indexOf('News')>-1?'news':'';
