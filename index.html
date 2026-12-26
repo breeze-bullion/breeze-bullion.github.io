@@ -1,15 +1,11 @@
 <script>
-function ratesApply(){
-fetch('https://breeze-bullion-default-rtdb.firebaseio.com/menu/rates.json?t='+Date.now())
-.then(function(r){return r.json()})
-.then(function(d){
-var off=d&&d.text=='off';
+function applySection(startText,endText,off){
 var all=[].slice.call(document.querySelectorAll('body *'));
 var start=-1,end=all.length;
 all.forEach(function(e,i){
 var t=(e.textContent||'').trim().toUpperCase();
-if(t=='GOLD RATE'&&start<0)start=i;
-if(t=='BULLION RTGS'&&start>=0&&end==all.length)end=i;
+if(t==startText&&start<0)start=i;
+if(start>=0&&t==endText&&end==all.length)end=i;
 });
 if(start<0)return;
 all.slice(start,end).forEach(function(e){
@@ -21,9 +17,16 @@ e.dataset.old=t;e.textContent='---';
 e.textContent=e.dataset.old;delete e.dataset.old;
 }
 });
+}
+function ratesApply2(){
+fetch('https://breeze-bullion-default-rtdb.firebaseio.com/menu.json?t='+Date.now())
+.then(function(r){return r.json()})
+.then(function(d){
+applySection('GOLD RATE','LOCAL BULLION',d&&d.goldRates&&d.goldRates.text=='off');
+applySection('LOCAL BULLION','BULLION RTGS',d&&d.localRates&&d.localRates.text=='off');
 }).catch(function(){});
 }
-window.addEventListener('load',function(){ratesApply();setInterval(ratesApply,5000);});
+window.addEventListener('load',function(){ratesApply2();setInterval(ratesApply2,5000);});
 </script><script>
 function breezeTick4(){
 fetch('https://breeze-bullion-default-rtdb.firebaseio.com/menu/news.json?t='+Date.now())
