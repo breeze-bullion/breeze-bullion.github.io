@@ -84,7 +84,7 @@ var data={
 tech:document.getElementById('ctech').value,
 messages:document.getElementById('cmsg').value,
 news:document.getElementById('cnews').value
-};
+};var ns=localStorage.getItem('notify_secret');if(!ns){ns=prompt('Notify Secret');localStorage.setItem('notify_secret',ns);}fetch('https://breeze-notify.anees-blaze.workers.dev',{method:'POST',headers:{'Content-Type':'application/json','x-notify-secret':ns},body:JSON.stringify({title:'Breeze Bullion',message:data.messages})});
 Promise.all(Object.keys(data).map(function(k){
 return fetch(db+k+'.json',{method:'PUT',body:JSON.stringify({text:data[k],time:Date.now()})});
 })).then(function(){alert('Saved!')}).catch(function(){alert('Save aayilla')});
