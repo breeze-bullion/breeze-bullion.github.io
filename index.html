@@ -1791,3 +1791,6 @@ function showBox(t,b,fn){if(document.getElementById('ibx'))return;let d=document
 function hideBox(){let d=document.getElementById('ibx');if(d)d.remove();}
 if(matchMedia('(display-mode: standalone)').matches&&'Notification'in window&&Notification.permission==='default'){setTimeout(()=>showBox('Notification ON Aakkuka','ALLOW',async()=>{await Notification.requestPermission();hideBox();}),1500);}
 </script>
+<script>
+setTimeout(()=>{if(!matchMedia('(display-mode: standalone)').matches){showBox('BREEZE App Install Cheyyuka','INSTALL',async()=>{if(ip){ip.prompt();await ip.userChoice;hideBox();}else{alert('Mukalile 3 dot menu adichu Install app adikkuka');}});}},2000);
+</script>
