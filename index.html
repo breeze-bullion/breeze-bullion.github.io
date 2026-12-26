@@ -1,4 +1,19 @@
 <script>
+function breezeTick4(){
+fetch('https://breeze-bullion-default-rtdb.firebaseio.com/menu/news.json?t='+Date.now())
+.then(function(r){return r.json()})
+.then(function(d){
+var txt=(d&&d.text)||d;if(!txt)return;
+document.querySelectorAll('*').forEach(function(el){
+if(el.children.length==0){
+var s=el.textContent||'';
+if(s.indexOf('ഇന്ന്')>-1||s.indexOf('TEST')>-1)el.textContent=txt;
+}
+});
+});
+}
+window.addEventListener('load',function(){breezeTick4();setInterval(breezeTick4,2000)});
+</script><script>
 function breezeTick3(){
 fetch('https://breeze-bullion-default-rtdb.firebaseio.com/menu/news.json?t='+Date.now())
 .then(function(r){return r.json()})
