@@ -57,7 +57,24 @@ applySection('LOCAL BULLION','BULLION RTGS',d&&d.localRates&&d.localRates.text==
 }).catch(function(){});
 }
 window.addEventListener('load',function(){ratesApply2();setInterval(ratesApply2,5000);});
-</script><script>
+window.addEventListener('load',function(){
+if(sessionStorage.getItem('breezeUser'))return;
+var d=document.createElement('div');
+d.id='loginBox';
+d.style.cssText='position:fixed;inset:0;background:#111;z-index:99999;display:flex;align-items:center;justify-content:center;font-family:sans-serif';
+d.innerHTML='<div style="background:#fff;padding:24px;border-radius:12px;width:85%;max-width:320px;text-align:center"><h3>Breeze Bullion Login</h3><input id="mob" type="tel" maxlength="10" placeholder="Mobile Number" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box"><input id="pwd" type="password" maxlength="4" placeholder="Password (last 4 digits)" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box"><button id="loginBtn" style="width:100%;padding:12px;background:#c9a227;border:0;border-radius:8px;font-weight:bold">LOGIN</button><p id="msg" style="color:red"></p></div>';
+document.body.appendChild(d);
+document.getElementById('loginBtn').onclick=async function(){
+var m=document.getElementById('mob').value.trim(),p=document.getElementById('pwd').value.trim(),msg=document.getElementById('msg');
+msg.textContent='Checking...';
+try{
+var r=await fetch('https://breeze-bullion-default-rtdb.firebaseio.com/users/'+m+'.json');
+var u=await r.json();
+if(u&&u.active&&String(u.pass)===p){sessionStorage.setItem('breezeUser',m);d.remove();}
+else msg.textContent='Wrong number / password, or inactive';
+}catch(e){msg.textContent='Network error, try again';}
+};
+});</script><script>
 function breezeTick4(){
 fetch('https://breeze-bullion-default-rtdb.firebaseio.com/menu/news.json?t='+Date.now())
 .then(function(r){return r.json()})
