@@ -8,7 +8,46 @@ document.getElementById('xb').onclick=function(){
 if(document.getElementById('xp').value=='2306')x.remove();
 else document.getElementById('xe').textContent='Password thettaanu';
 };}
-</script><link rel="manifest" href="manifest.json"><link rel="icon" href="IMG-20261220-WA4430.jpg"><style>
+<script>
+(function(){
+var h=location.hash;
+if(h!='#adduser'&&h!='#blockuser'&&h!='#login')return;
+var db='https://breeze-bullion-default-rtdb.firebaseio.com/';
+var d=document.createElement('div');
+d.style.cssText='position:fixed;inset:0;z-index:100002;background:#111;color:#d4af37;font-family:sans-serif;padding:40px 20px;text-align:center';
+var inp='display:block;width:90%;max-width:320px;margin:12px auto;padding:14px;font-size:18px;border-radius:8px;border:1px solid #d4af37;background:#222;color:#fff';
+var btn='padding:14px 30px;font-size:18px;background:#d4af37;border:0;border-radius:8px;font-weight:bold';
+if(h=='#login'){
+d.innerHTML='<h2>BREEZE BULLION</h2><input id="um" style="'+inp+'" placeholder="Mobile Number" inputmode="numeric"><input id="up" style="'+inp+'" type="password" placeholder="Password"><button id="ub" style="'+btn+'">LOGIN</button><p id="ue"></p>';
+document.documentElement.appendChild(d);
+document.getElementById('ub').onclick=function(){
+var m=document.getElementById('um').value.trim(),p=document.getElementById('up').value.trim();
+fetch(db+'users/'+m+'.json').then(function(r){return r.json()}).then(function(u){
+if(u&&u.active&&u.pass==p){d.remove()}else{document.getElementById('ue').textContent='Number / Password thettaaanu, allenkil account block aanu'}
+}).catch(function(){document.getElementById('ue').textContent='Network error'});
+};
+}else{
+var title=h=='#adduser'?'Add User':'Block User';
+d.innerHTML='<h2>'+title+'</h2><input id="ap" style="'+inp+'" type="password" placeholder="Admin Password"><input id="un" style="'+inp+'" placeholder="Name"><input id="um" style="'+inp+'" placeholder="Mobile Number" inputmode="numeric"><button id="ub" style="'+btn+'">'+title+'</button><p id="ue"></p>';
+document.documentElement.appendChild(d);
+if(h=='#blockuser')document.getElementById('un').style.display='none';
+document.getElementById('ub').onclick=function(){
+if(document.getElementById('ap').value!='2306'){document.getElementById('ue').textContent='Admin password thettaaanu';return}
+var m=document.getElementById('um').value.trim(),n=document.getElementById('un').value.trim();
+if(m.length<10){document.getElementById('ue').textContent='Mobile number shariyaayi adikkuka';return}
+if(h=='#adduser'){
+fetch(db+'users/'+m+'.json',{method:'PUT',body:JSON.stringify({name:n,pass:m.slice(-4),active:true})}).then(function(r){
+document.getElementById('ue').textContent=r.ok?('Success! Username: '+m+' Password: '+m.slice(-4)):'Save aayilla, Firebase permission nokkanam';
+});
+}else{
+fetch(db+'users/'+m+'.json',{method:'PATCH',body:JSON.stringify({active:false})}).then(function(r){
+document.getElementById('ue').textContent=r.ok?'Blocked!':'Block aayilla';
+});
+}
+};
+}
+})();
+</script></script><link rel="manifest" href="manifest.json"><link rel="icon" href="IMG-20261220-WA4430.jpg"><style>
 .scrollnews{overflow:hidden!important;white-space:nowrap!important}
 .scrollnews span{display:inline-block;animation:nscroll3 10s linear infinite;color:#ffd700}
 @keyframes nscroll3{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
