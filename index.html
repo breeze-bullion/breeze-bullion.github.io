@@ -74,7 +74,7 @@ applySection('LOCAL BULLION','BULLION RTGS',d&&d.localRates&&d.localRates.text==
 }
 window.addEventListener('load',function(){ratesApply2();setInterval(ratesApply2,5000);});
 window.addEventListener('load',function(){
-if(sessionStorage.getItem('breezeUser'))return;
+if(localStorage.getItem('breezeUser'))return;
 var d=document.createElement('div');
 d.id='loginBox';
 d.style.cssText='position:fixed;inset:0;background:#111;z-index:99999;display:flex;align-items:center;justify-content:center;font-family:sans-serif';
@@ -86,7 +86,7 @@ msg.textContent='Checking...';
 try{
 var r=await fetch('https://breeze-bullion-default-rtdb.firebaseio.com/users/'+m+'.json');
 var u=await r.json();
-if(u&&u.active&&String(u.pass)===p){sessionStorage.setItem('breezeUser',m);d.remove();}
+if(u&&u.active&&String(u.pass)===p){localStorage.setItem('breezeUser',m);d.remove();}
 else msg.textContent='Wrong number / password, or inactive';
 }catch(e){msg.textContent='Network error, try again';}
 };
