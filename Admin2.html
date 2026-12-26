@@ -53,7 +53,7 @@ window.addEventListener('load',function(){setTimeout(breezeLoadNew,1500);setTime
 </div>
 <script>
 var db='https://breeze-bullion-default-rtdb.firebaseio.com/';
-function chk(){if(document.getElementById('p1').value!='2306'){document.getElementById('ue').textContent='Mukalile Password box-il admin password adikkuka';return false}return true}
+function chk(){if(document.getElementById('p1').value!='3344'){document.getElementById('ue').textContent='Mukalile Password box-il admin password adikkuka';return false}return true}
 function addU(){if(!chk())return;var m=document.getElementById('um').value.trim(),n=document.getElementById('un').value.trim();if(m.length<10){document.getElementById('ue').textContent='Mobile number shariyaayi adikkuka';return}fetch(db+'users/'+m+'.json',{method:'PUT',body:JSON.stringify({name:n,pass:m.slice(-4),active:true})}).then(function(r){document.getElementById('ue').textContent=r.ok?('Success! Username: '+m+' Password: '+m.slice(-4)):'Save aayilla'})}
 function blockU(){if(!chk())return;var m=document.getElementById('um').value.trim();fetch(db+'users/'+m+'.json',{method:'PATCH',body:JSON.stringify({active:false})}).then(function(r){document.getElementById('ue').textContent=r.ok?'Blocked!':'Block aayilla'})}
 </script><a href="/" style="float:right;background:#222;color:gold;padding:10px 14px;text-decoration:none;font-weight:bold;border:1px solid gold">OPEN SITE</a><h2>Breeze Admin</h2>
@@ -94,7 +94,7 @@ var DB='https://breeze-bullion-default-rtdb.firebaseio.com/';
 function g(i){return document.getElementById(i)}
 fetch(DB+'rates.json').then(r=>r.json()).then(d=>{if(!d)return;a22.value=d.k22||'';a18.value=d.k18||'';a14.value=d.k14||'';a9.value=d.k9||'';asil.value=d.sil||'';aclt.value=d.clt||'';aloc.value=d.loc||'';amum.value=d.mum||'';acbe.value=d.cbe||'';aslm.value=d.slm||'';ache.value=d.che||'';amys.value=d.mys||'';ahyd.value=d.hyd||''}).catch(e=>alert(e));
 fetch(DB+'content.json').then(r=>r.json()).then(d=>{if(!d)return;ctech.value=d.tech||'';cmsg.value=d.msg||'';cnews.value=d.news||''}).catch(e=>alert(e));
-function ok(){if(p1.value.trim()!=='1234'){alert('Wrong Password');return false}return true}
+function ok(){if(p1.value.trim()!=='3344'){alert('Wrong Password');return false}return true}
 function saveR(){if(!ok())return;var v=i=>+g(i).value;fetch(DB+'rates.json',{method:'PUT',body:JSON.stringify({k22:v('a22'),k18:v('a18'),k14:v('a14'),k9:v('a9'),sil:v('asil'),clt:v('aclt'),loc:v('aloc'),mum:v('amum'),cbe:v('acbe'),slm:v('aslm'),che:v('ache'),mys:v('amys'),hyd:v('ahyd')})}).then(r=>alert(r.ok?'Rate Saved':'Error '+r.status)).catch(e=>alert(e))}
 function saveC(){if(!ok())return;fetch(DB+'content.json',{method:'PUT',body:JSON.stringify({tech:ctech.value,msg:cmsg.value,news:cnews.value})}).then(r=>alert(r.ok?'Content Saved':'Error '+r.status)).catch(e=>alert(e))}
 </script></body></html>
