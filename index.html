@@ -1,4 +1,13 @@
 <script>
+window.addEventListener('load',function(){
+[].slice.call(document.querySelectorAll('body *')).forEach(function(e){
+var s=getComputedStyle(e),r=e.getBoundingClientRect();
+if(s.position=='fixed'&&r.width<70&&r.height<70&&r.left<30&&r.top<150){
+e.style.position='absolute';
+}
+});
+});
+</script><script>
 function applySection(startText,endText,off){
 var all=[].slice.call(document.querySelectorAll('body *'));
 var start=-1,end=all.length;
