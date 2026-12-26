@@ -1,4 +1,15 @@
 <script>
+document.addEventListener('click',function(e){
+var t=(e.target.innerText||'').trim();
+if(t.indexOf('Technical')==-1&&t!='Messages'&&t!='News')return;
+setTimeout(function(){
+document.querySelectorAll('*').forEach(function(el){
+var x=(el.innerText||'').trim();
+if((x=='×'||x=='✕'||x=='X')&&el.children.length==0)el.click();
+});
+},100);
+},true);
+</script><script>
 new MutationObserver(function(){
 document.querySelectorAll('div').forEach(function(d){
 if(d.style.position=='fixed'&&d.innerText&&d.innerText.indexOf('Close')>-1)d.style.zIndex='2147483647';
