@@ -1,6 +1,12 @@
 <script>
 new MutationObserver(function(){
 document.querySelectorAll('div').forEach(function(d){
+if(d.style.position=='fixed'&&d.innerText&&d.innerText.indexOf('Close')>-1)d.style.zIndex='2147483647';
+});
+}).observe(document.documentElement,{childList:true,subtree:true});
+</script><script>
+new MutationObserver(function(){
+document.querySelectorAll('div').forEach(function(d){
 if(d.style.position=='fixed'&&d.innerText&&d.innerText.indexOf('X')>-1&&d.innerText.indexOf('Close')==-1)d.remove();
 });
 }).observe(document.documentElement,{childList:true,subtree:true});
