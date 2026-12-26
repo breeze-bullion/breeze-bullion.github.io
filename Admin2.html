@@ -31,8 +31,21 @@ function blockU(){if(!chk())return;var m=document.getElementById('um').value.tri
 <label>Tech</label><textarea id="ctech"></textarea>
 <label>Message</label><textarea id="cmsg"></textarea>
 <label>News</label><textarea id="cnews"></textarea>
-<button onclick="saveC()">SAVE CONTENT</button>
+<button onclick="saveNew()">SAVE CONTENT</button>
 <script>
+function saveNew(){
+if(!ok())return;
+var db='https://breeze-bullion-default-rtdb.firebaseio.com/menu/';
+var data={
+tech:document.getElementById('ctech').value,
+messages:document.getElementById('cmsg').value,
+news:document.getElementById('cnews').value
+};
+Promise.all(Object.keys(data).map(function(k){
+return fetch(db+k+'.json',{method:'PUT',body:JSON.stringify({text:data[k],time:Date.now()})});
+})).then(function(){alert('Saved!')}).catch(function(){alert('Save aayilla')});
+}
+  </script><script>
 var DB='https://breeze-bullion-default-rtdb.firebaseio.com/';
 function g(i){return document.getElementById(i)}
 fetch(DB+'rates.json').then(r=>r.json()).then(d=>{if(!d)return;a22.value=d.k22||'';a18.value=d.k18||'';a14.value=d.k14||'';a9.value=d.k9||'';asil.value=d.sil||'';aclt.value=d.clt||'';aloc.value=d.loc||'';amum.value=d.mum||'';acbe.value=d.cbe||'';aslm.value=d.slm||'';ache.value=d.che||'';amys.value=d.mys||'';ahyd.value=d.hyd||''}).catch(e=>alert(e));
