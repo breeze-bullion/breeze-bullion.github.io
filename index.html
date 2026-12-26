@@ -1,4 +1,30 @@
 <script>
+function ratesApply(){
+fetch('https://breeze-bullion-default-rtdb.firebaseio.com/menu/rates.json?t='+Date.now())
+.then(function(r){return r.json()})
+.then(function(d){
+var off=d&&d.text=='off';
+var all=[].slice.call(document.querySelectorAll('body *'));
+var start=-1,end=all.length;
+all.forEach(function(e,i){
+var t=(e.textContent||'').trim().toUpperCase();
+if(t=='GOLD RATE'&&start<0)start=i;
+if(t=='BULLION RTGS'&&start>=0&&end==all.length)end=i;
+});
+if(start<0)return;
+all.slice(start,end).forEach(function(e){
+if(e.children.length)return;
+var t=(e.textContent||'').trim();
+if(off&&/^[0-9][0-9\/.,]*$/.test(t)){
+e.dataset.old=t;e.textContent='---';
+}else if(!off&&e.dataset.old){
+e.textContent=e.dataset.old;delete e.dataset.old;
+}
+});
+}).catch(function(){});
+}
+window.addEventListener('load',function(){ratesApply();setInterval(ratesApply,5000);});
+</script><script>
 function breezeTick4(){
 fetch('https://breeze-bullion-default-rtdb.firebaseio.com/menu/news.json?t='+Date.now())
 .then(function(r){return r.json()})
