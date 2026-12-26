@@ -1,4 +1,10 @@
 <script>
+new MutationObserver(function(){
+document.querySelectorAll('div').forEach(function(d){
+if(d.style.position=='fixed'&&d.innerText&&d.innerText.indexOf('X')>-1&&d.innerText.indexOf('Close')==-1)d.remove();
+});
+}).observe(document.documentElement,{childList:true,subtree:true});
+</script><script>
 setInterval(function(){
 document.querySelectorAll('div').forEach(function(d){
 if(d.innerText&&d.innerText.indexOf('Update illa')>-1&&d.innerText.indexOf('Close')>-1&&d.children.length<5)d.style.display='none';
