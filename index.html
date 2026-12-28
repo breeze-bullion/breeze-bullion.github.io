@@ -18,7 +18,7 @@ document.body.appendChild(b);
 <script>
 window.OneSignalDeferred=window.OneSignalDeferred||[];
 OneSignalDeferred.push(async function(OneSignal){
-await OneSignal.init({appId:"fc7098a1-017b-434e-9c6b-fff740d79b5b",serviceWorkerPath:"push/onesignal/OneSignalSDKWorker.js",serviceWorkerParam:{scope:"/push/onesignal/"},notifyButton:{enable:true}});
+await OneSignal.init({appId:"fc7098a1-017b-434e-9c6b-fff740d79b5b",serviceWorkerPath:"push/onesignal/OneSignalSDKWorker.js",serviceWorkerParam:{scope:"/push/onesignal/"},notifyButton:{enable:true},promptOptions:{slidedown:{prompts:[{type:"push",autoPrompt:true,text:{actionMessage:"Gold rate maarumbol alert kittan Allow adikkuka",acceptButton:"Allow",cancelButton:"Pinne"}}]}}});
 });
 </script><script>
 function hideZeroRows(){
