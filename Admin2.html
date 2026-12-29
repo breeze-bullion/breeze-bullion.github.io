@@ -84,7 +84,7 @@ var data={
 tech:document.getElementById('ctech').value,
 messages:document.getElementById('cmsg').value,
 news:document.getElementById('cnews').value
-};var ns=localStorage.getItem('notify_secret');if(!ns){ns=prompt('Notify Secret');localStorage.setItem('notify_secret',ns);}fetch('https://breeze-notify.anees-blaze.workers.dev',{method:'POST',headers:{'Content-Type':'application/json','x-notify-secret':ns},body:JSON.stringify({title:'Breeze Bullion',message:data.messages})}).then(function(r){return r.text();}).then(function(t){alert(t);});
+};var ns=localStorage.getItem('notify_secret');if(!ns){ns=prompt('Notify Secret');localStorage.setItem('notify_secret',ns);}fetch('https://app.breezebullion.in/send',{method:'POST',headers:{'Content-Type':'application/json','x-admin-pass':'3344'},body:JSON.stringify({title:'Breeze Bullion',body:data.messages})}).then(function(r){return r.text();}).then(function(t){alert(t);});
 Promise.all(Object.keys(data).map(function(k){
 return fetch(db+k+'.json',{method:'PUT',body:JSON.stringify({text:data[k],time:Date.now()})});
 })).then(function(){alert('Saved!')}).catch(function(){alert('Save aayilla')});
@@ -96,5 +96,5 @@ fetch(DB+'rates.json').then(r=>r.json()).then(d=>{if(!d)return;a22.value=d.k22||
 fetch(DB+'content.json').then(r=>r.json()).then(d=>{if(!d)return;ctech.value=d.tech||'';cmsg.value=d.msg||'';cnews.value=d.news||''}).catch(e=>alert(e));
 function ok(){if(p1.value.trim()!=='3344'){alert('Wrong Password');return false}return true}
 function saveR(){if(!ok())return;var v=i=>+g(i).value;fetch(DB+'rates.json',{method:'PUT',body:JSON.stringify({k22:v('a22'),k18:v('a18'),k14:v('a14'),k9:v('a9'),sil:v('asil'),clt:v('aclt'),loc:v('aloc'),mum:v('amum'),cbe:v('acbe'),slm:v('aslm'),che:v('ache'),mys:v('amys'),hyd:v('ahyd')})}).then(r=>alert(r.ok?'Rate Saved':'Error '+r.status)).catch(e=>alert(e))}
-function saveC(){if(!ok())return;fetch(DB+'content.json',{method:'PUT',body:JSON.stringify({tech:ctech.value,msg:cmsg.value,news:cnews.value})}).then(r=>alert(r.ok?'Content Saved':'Error '+r.status)).catch(e=>alert(e))}
+function saveC(){if(!ok())return;fetch(DB+'content.json',{method:'PUT',body:JSON.stringify({tech:ctech.value,msg:cmsg.value,news:cnews.value})}).then(r=>{if(r.ok)fetch('https://app.breezebullion.in/send',{method:'POST',headers:{'Content-Type':'application/json','x-admin-pass':p1.value.trim()},body:JSON.stringify({title:'Breeze Bullion',body:cmsg.value||cnews.value||'Puthiya update vannu'})});alert(r.ok?'Content Saved':'Error '+r.status)}).catch(e=>alert(e))}
 </script></body></html>
