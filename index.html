@@ -69,7 +69,7 @@ applySection('LOCAL BULLION','BULLION RTGS',d&&d.localRates&&d.localRates.text==
 }
 window.addEventListener('load',function(){ratesApply2();setInterval(ratesApply2,5000);});
 window.addEventListener('load',function(){
-if(localStorage.getItem('breezeUser'))return;
+if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone))return;if(localStorage.getItem('breezeUser'))return;
 var d=document.createElement('div');
 d.id='loginBox';
 d.style.cssText='position:fixed;inset:0;background:#111;z-index:99999;display:flex;align-items:center;justify-content:center;font-family:sans-serif';
@@ -499,7 +499,7 @@ html body #adm:target{display:block!important;position:fixed!important;top:0!imp
   <script>window.bshow=function(t,label){window.bwant=null;var tas=[...document.querySelectorAll('textarea')];var idx=label=='Tech'?tas.length-3:label=='Message'?tas.length-2:tas.length-1;var txt=tas[idx]?tas[idx].value.trim():'';var box=document.getElementById('bpop2');if(!box){box=document.createElement('div');box.id='bpop2';document.documentElement.appendChild(box)}box.style.cssText='position:fixed;top:210px;left:5%;width:90%;max-height:65%;overflow:auto;background:#fff8e6;color:#2e1709;z-index:2147483645;padding:18px;border-radius:14px;box-sizing:border-box;box-shadow:0 4px 20px #0008;font-size:17px;line-height:1.6';box.innerHTML='<h3 style="margin:0 0 10px">'+t+'</h3><div style="white-space:pre-wrap"></div><button id="bpopclose" style="display:block;width:100%;margin-top:16px;padding:12px;font-size:18px;font-weight:bold;background:#3b1d0a;color:#fff;border:0;border-radius:10px">Close ✕</button>';box.querySelector('div').textContent=txt||'Update illa';document.getElementById('bpopclose').onclick=function(){box.remove()};var m=document.getElementById('bmenu');if(m)m.style.display='none'}</script><script>var ob=window.bshow;window.bshow=function(t,l){ob(t,l);if(l=='News'){var d=document.querySelector('#bpop2 div');var tk=document.getElementById('tk');if(d&&tk&&tk.textContent.trim())d.textContent=tk.textContent.trim()}}</script>
   <script>var ob2=window.bshow;window.bshow=function(t,l){ob2(t,l);if(l=='News'){var d=document.querySelector('#bpop2 div');var m=[...document.querySelectorAll('marquee')].find(x=>x.textContent.trim()&&!x.textContent.includes('Welcome'));if(d&&m)d.textContent=m.textContent.trim()}}</script>
 <div class="bar"><a class="ic" href="tel:+919539272306">📞</a><span id="dt"></span><a class="ic" href="https://wa.me/919539272306">💬</a></div>
-<button class="btn nt" onclick="enableNoti()">🔔 NOTIFICATION ON ചെയ്യൂ</button>
+<button class="btn nt" onclick="enableNoti();var t=setInterval(()=>{if(Notification.permission!=='default'){clearInterval(t);var b=document.getElementById('notiBox');if(b)b.remove()}},500)">🔔 NOTIFICATION ON ചെയ്യൂ</button>
 <div class="h"><span>SPOT</span><span>BUY</span><span>SELL</span><span style="text-align:right">H/L</span></div><div id="spt"></div>
 <div class="h h2"><span>GOLD RATE</span><span>1GM</span><span>8GM</span></div><div id="rws"></div>
 <div class="h h2"><span>LOCAL BULLION</span><span></span><span>SELL</span></div><div id="loc"></div>
@@ -1454,7 +1454,7 @@ if(k){document.getElementById("ovt").textContent=k=="messages"?"💬 Messages":k
 document.getElementById("ovb").textContent=C[k]||"Udane varum...";ov.style.display="block";return}_al(m)};
 if(location.hash.includes("admin")){
 var p=document.createElement("div");
-p.style="position:fixed;left:10px;right:10px;bottom:10px;background:#111;color:#fff;border:1px solid gold;border-radius:12px;padding:15px;z-index:99998";
+p.style="position:fixed;left:10px;right:10px;bottom:10px;background:#111;color:#fff;border:1px solid gold;border-radius:12px;padding:15px;z-index:100001";
 p.innerHTML='<b style="color:gold">Messages / News / Technical</b><textarea id="am" placeholder="Messages" style="width:100%;height:50px;margin:5px 0"></textarea><textarea id="an" placeholder="News" style="width:100%;height:50px;margin:5px 0"></textarea><textarea id="at" placeholder="Technical Analysis" style="width:100%;height:50px;margin:5px 0"></textarea><button id="as" style="background:gold;border:0;padding:10px 20px;border-radius:8px;font-weight:bold;width:100%">Save &amp; Publish</button>';
 document.body.appendChild(p);
 db.ref("content").once("value",s=>{var v=s.val()||{};am.value=v.messages||"";an.value=v.news||"";at.value=v.technical||""});
@@ -1815,28 +1815,13 @@ nl.src=src;
 <script>
 let ip=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;showBox('BREEZE App Install Cheyyuka','INSTALL',async()=>{ip.prompt();await ip.userChoice;hideBox();});});
-function showBox(t,b,fn){if(document.getElementById('ibx'))return;let d=document.createElement('div');d.id='ibx';d.style.cssText='position:fixed;left:15px;right:15px;bottom:80px;background:#111;color:#fff;border:2px solid gold;border-radius:15px;padding:20px;text-align:center;z-index:99999;font-size:20px';d.innerHTML=t+'<br><br><button id="ibtn" style="background:gold;border:0;padding:14px 45px;font-size:20px;font-weight:bold;border-radius:10px">'+b+'</button>';document.body.appendChild(d);document.getElementById('ibtn').onclick=fn;}
+function showBox(t,b,fn){if(document.getElementById('ibx'))return;let d=document.createElement('div');d.id='ibx';d.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:85%;max-width:340px;background:#111;color:#fff;border:2px solid gold;border-radius:15px;padding:20px;text-align:center;z-index:100001;font-size:20px';d.innerHTML=t+'<br><br><button id="ibtn" style="background:gold;border:0;padding:14px 45px;font-size:20px;font-weight:bold;border-radius:10px">'+b+'</button><br><button onclick="document.getElementById(\'ibx\').remove()" style="margin-top:12px;background:none;border:0;color:#fff;text-decoration:underline;font-size:15px">Skip</button>';document.body.appendChild(d);document.getElementById('ibtn').onclick=fn;}
 function hideBox(){let d=document.getElementById('ibx');if(d)d.remove();}
 if(matchMedia('(display-mode: standalone)').matches&&'Notification'in window&&Notification.permission==='default'){setTimeout(()=>showBox('Notification ON Aakkuka','ALLOW',async()=>{await Notification.requestPermission();hideBox();}),1500);}
 </script>
 <script>
 setTimeout(()=>{if(!matchMedia('(display-mode: standalone)').matches){showBox('BREEZE App Install Cheyyuka','INSTALL',async()=>{if(ip){ip.prompt();await ip.userChoice;hideBox();}else{alert('Mukalile 3 dot menu adichu Install app adikkuka');}});}},2000);
 </script>
-<script>
-setTimeout(function(){
-var d=document.createElement('div');
-d.style.cssText='position:fixed;left:12px;right:12px;bottom:85px;background:#111;color:#fff;border:1px solid gold;border-radius:14px;padding:14px;z-index:99999;font-family:sans-serif';
-d.innerHTML='<b>BREEZE App Install Cheyyuka</b><br><br><button id="instBtn" style="background:gold;border:0;padding:10px 22px;border-radius:8px;font-weight:bold">INSTALL</button> <button onclick="this.parentNode.remove()" style="padding:10px">Close</button>';
-document.body.appendChild(d);
-document.getElementById('instBtn').onclick=function(){alert('iPhone: Share button > Add to Home Screen\nAndroid: 3 dot menu > Install app');};
-},1500);
-</script>
-<script>
-setInterval(function(){
-if(document.getElementById('instBox'))return;
-var d=document.createElement('div');d.id='instBox';
-d.style.cssText='position:fixed;left:12px;right:12px;bottom:85px;background:#111;color:#fff;border:2px solid gold;border-radius:14px;padding:14px;z-index:2147483647;font-family:sans-serif';
-d.innerHTML='<b>BREEZE App Install Cheyyuka</b><br><br><button style="background:gold;border:0;padding:10px 22px;border-radius:8px;font-weight:bold" onclick="alert(\'iPhone: Share > Add to Home Screen\\nAndroid: 3 dot > Install app\')">INSTALL</button>';
-document.body.appendChild(d);
-},1000);
-</script>
+
+</body>
+</html>
