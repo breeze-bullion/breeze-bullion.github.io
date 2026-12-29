@@ -73,7 +73,7 @@ if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone))ret
 var d=document.createElement('div');
 d.id='loginBox';
 d.style.cssText='position:fixed;inset:0;background:#111;z-index:99999;display:flex;align-items:center;justify-content:center;font-family:sans-serif';
-d.innerHTML='<div style="background:#fff;padding:24px;border-radius:12px;width:85%;max-width:320px;text-align:center"><h3>Breeze Bullion Login</h3><input id="mob" type="tel" maxlength="10" placeholder="Mobile Number" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box"><input id="pwd" type="password" maxlength="4" placeholder="Password (last 4 digits)" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box"><button id="loginBtn" style="width:100%;padding:12px;background:#c9a227;border:0;border-radius:8px;font-weight:bold">LOGIN</button><p id="msg" style="color:red"></p></div>';
+d.innerHTML='<div style="background:#0a1a3a;padding:24px;border-radius:12px;width:85%;max-width:320px;text-align:center"><h3>Breeze Bullion Login</h3><input id="mob" type="tel" maxlength="10" placeholder="Mobile Number" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box"><input id="pwd" type="password" maxlength="4" placeholder="Password (last 4 digits)" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box"><button id="loginBtn" style="width:100%;padding:12px;background:#c9a227;border:0;border-radius:8px;font-weight:bold">LOGIN</button><p id="msg" style="color:red"></p></div>';
 document.body.appendChild(d);
 document.getElementById('loginBtn').onclick=async function(){
 var m=document.getElementById('mob').value.trim(),p=document.getElementById('pwd').value.trim(),msg=document.getElementById('msg');
@@ -465,11 +465,11 @@ html body #adm:target{display:block!important;position:fixed!important;top:0!imp
 .logo{font-size:34px;color:#d4af37;font-weight:900;letter-spacing:3px;margin-top:24px}.sub{color:#d4af37;letter-spacing:3px}
 .tick{background:#f5d76e;font-weight:800;padding:10px;overflow:hidden;white-space:nowrap}
 .tick span{display:inline-block;animation:s 14s linear infinite}@keyframes s{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
-.bar{display:flex;justify-content:space-between;align-items:center;background:#fff;margin:10px;padding:10px;border-radius:12px;font-weight:700}
+.bar{display:flex;justify-content:space-between;align-items:center;background:#0a1a3a;margin:10px;padding:10px;border-radius:12px;font-weight:700}
 .ic{width:50px;height:50px;border-radius:50%;background:#d4af37;display:flex;align-items:center;justify-content:center;font-size:22px;text-decoration:none}
 .h{background:#3b2d1a;color:#fff;margin:10px;border-radius:10px;padding:13px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:5px;font-weight:900;font-size:13px}
 .h2{grid-template-columns:1.3fr 1fr 1fr}.hg{background:#078a1e;grid-template-columns:1.3fr 1fr 1fr}
-.r{background:#fff;margin:7px 10px;border-radius:10px;padding:9px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:5px;align-items:center;font-weight:700;font-size:13px}
+.r{background:#0a1a3a;margin:7px 10px;border-radius:10px;padding:9px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:5px;align-items:center;font-weight:700;font-size:13px}
 .r2{grid-template-columns:1.3fr 1fr 1fr}.g{background:#078a1e;color:#fff;text-align:center;padding:10px 2px;border-radius:8px}
 .red{background:#e53935;color:#fff;text-align:center;padding:10px 2px;border-radius:8px}
 .b{background:#3b2d1a;color:#fff;text-align:center;padding:11px 2px;border-radius:8px}
@@ -477,11 +477,11 @@ html body #adm:target{display:block!important;position:fixed!important;top:0!imp
 .btn{display:block;margin:12px;border-radius:30px;padding:15px;text-align:center;font-weight:800;text-decoration:none;border:0;width:calc(100% - 24px);font-size:16px}
 .wa{background:#25D366;color:#fff}.cl{background:#d4af37;color:#000}.nt{background:#3b2d1a;color:#f5d76e}
 .adm{opacity:0;background:#ddd;text-align:center;padding:10px;margin:12px;border-radius:10px}
-#adm{display:none;background:#fff;margin:
+#adm{display:none;background:#0a1a3a;margin:
 #adm input{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px}
 #adm label{font-size:12px;font-weight:700}
 #adm button{width:100%;padding:12px;background:#3b2d1a;color:#f5d76e;border:0;border-radius:9px;font-weight:800}
-</style><script src="/push-client.js" defer></script></head><body><div onclick="var m=document.getElementById('bmenu');m.style.display=m.style.display=='block'?'none':'block'" style="position:fixed;top:58px;left:10px;z-index:2147483647;background:#ffd84d;color:#2e1709;font-size:24px;font-weight:bold;cursor:pointer;padding:4px 10px;border-radius:8px;display:block!important;opacity:1!important;visibility:visible!important">☰</div><header style="background:#2e1709;color:#fff!important;padding:8px;height:196px;overflow:hidden;box-sizing:border-box"><table style="width:100%;border-collapse:collapse"><tr><td style="width:55px;min-width:55px"></td><td style="height:180px;opacity:0.7;background:url('IMG-20261218-WA3361.jpg') center 10px/contain no-repeat;mix-blend-mode:lighten"></td><td style="color:#fff!important;text-align:right;font-size:11px;line-height:1.8;width:180px;vertical-align:middle;padding-bottom:50px"><span style="font-size:17px;font-weight:bold">Mobile:9539272306</span><br>Email:breeze.sms@gmail.com<br><a href="https://wa.me/919539272306" target="_blank" style="color:#d4af37;font-weight:bold;font-size:19px;text-decoration:none">Live Support <svg width="24" height="24" viewBox="0 0 24 24" fill="#25D366" style="vertical-align:middle"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg></a></td></tr></table></header><section id="bmenu" style="display:none;position:fixed;top:0;left:0;width:82%;height:100%;background:linear-gradient(#6b4a1f,#3a270e);z-index:99999;padding:220px 20px 70px;box-sizing:border-box"><a href="#" onclick="document.getElementById('bmenu').style.display='none';return false" style="display:block;background:#ffd84d;color:#3a270e;font-weight:bold;font-size:19px;padding:16px;border-radius:14px;text-decoration:none;margin-bottom:28px">🏠&nbsp; Home</a><a href="#" style="display:block;color:#fff;font-weight:bold;font-size:19px;padding:16px;text-decoration:none">📊&nbsp; Live Rate</a><a href="#" style="display:block;color:#fff;font-weight:bold;font-size:19px;padding:16px;text-decoration:none">📈&nbsp; Technical Analysis</a><a href="https://wa.me/919539272306" target="_blank" style="display:block;color:#fff;font-weight:bold;font-size:19px;padding:16px;text-decoration:none">💬&nbsp; Messages</a><a href="#" style="display:block;color:#fff;font-weight:bold;font-size:19px;padding:16px;text-decoration:none">📰&nbsp; News</a></section><style>.top{display:none}body{padding-top:0!important;margin-top:0!important}</style><script>setInterval(function(){var a=[...document.querySelectorAll('div,button')].filter(e=>e.textContent.trim()=='☰');a.forEach((e,i)=>{if(i>0)e.remove();else{e.style.display='block';e.style.opacity='1';e.style.visibility='visible'}})},300)</script><script>setInterval(function(){var ms=document.querySelectorAll('#bmenu');ms.forEach((m,i)=>{if(i>0)m.remove()});var m=ms[0];if(m&&!m.dataset.done){m.dataset.done=1;m.style.cssText='display:none;position:fixed;top:0;left:0;width:82%;height:100%;background:linear-gradient(#6b4a1f,#3a270e);z-index:2147483646;padding:70px 20px;box-sizing:border-box';m.innerHTML='<a href="#" onclick="document.getElementById(\'bmenu\').style.display=\'none\';return false" style="display:block;background:#ffd84d;color:#3a270e;font-weight:bold;font-size:19px;padding:16px;border-radius:14px;text-decoration:none;margin-bottom:28px">🏠&nbsp; Home</a><a href="#" style="display:block;color:#fff;font-weight:bold;font-size:19px;padding:16px;text-decoration:none">📊&nbsp; Live Rate</a><a href="#" style="display:block;color:#fff;font-weight:bold;font-size:19px;padding:16px;text-decoration:none">📈&nbsp; Technical Analysis</a><a href="https://wa.me/919539272306" target="_blank" style="display:block;color:#fff;font-weight:bold;font-size:19px;padding:16px;text-decoration:none">💬&nbsp; Messages</a><a href="#" style="display:block;color:#fff;font-weight:bold;font-size:19px;padding:16px;text-decoration:none">📰&nbsp; News</a>'}var a=[...document.querySelectorAll('div,button')].filter(e=>e.textContent.trim()=='☰');a.forEach((e,i)=>{if(i>0)e.remove();else e.onclick=function(){var m=document.getElementById('bmenu');m.style.display=m.style.display=='block'?'none':'block'}})},300)</script><script>setInterval(function(){var a=[...document.querySelectorAll('div,button')].filter(e=>e.textContent.trim()=='☰'||e.textContent.trim()=='✕');a.forEach((e,i)=>{if(i>0)e.remove();else{e.style.cssText='position:fixed;top:58px;left:10px;z-index:2147483647;background:#ffd84d;color:#2e1709;font-size:24px;font-weight:bold;cursor:pointer;padding:4px 10px;border-radius:8px;display:block!important;opacity:1!important;visibility:visible!important';e.onclick=function(){var m=document.getElementById('bmenu');var open=m.style.display!='block';m.style.display=open?'block':'none';e.textContent=open?'✕':'☰'}}})},200)</script>
+</style><script src="/push-client.js" defer></script></head><body><div onclick="var m=document.getElementById('bmenu');m.style.display=m.style.display=='block'?'none':'block'" style="position:fixed;top:58px;left:10px;z-index:2147483647;background:#ffd84d;color:#2e1709;font-size:24px;font-weight:bold;cursor:pointer;padding:4px 10px;border-radius:8px;display:block!important;opacity:1!important;visibility:visible!important">☰</div><header style="background:#0a1a3a;color:#fff!important;padding:8px;height:196px;overflow:hidden;box-sizing:border-box"><table style="width:100%;border-collapse:collapse"><tr><td style="width:55px;min-width:55px"></td><td style="height:180px;opacity:0.7;background:url('IMG-20261218-WA3361.jpg') center 10px/contain no-repeat;mix-blend-mode:lighten"></td><td style="color:#fff!important;text-align:right;font-size:11px;line-height:1.8;width:180px;vertical-align:middle;padding-bottom:50px"><span style="font-size:17px;font-weight:bold">Mobile:9539272306</span><br>Email:breeze.sms@gmail.com<br><a href="https://wa.me/919539272306" target="_blank" style="color:#d4af37;font-weight:bold;font-size:19px;text-decoration:none">Live Support <svg width="24" height="24" viewBox="0 0 24 24" fill="#25D366" style="vertical-align:middle"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg></a></td></tr></table></header><section id="bmenu" style="display:none;position:fixed;top:0;left:0;width:82%;height:100%;background:linear-gradient(#6b4a1f,#3a270e);z-index:99999;padding:220px 20px 70px;box-sizing:border-box"><a href="#" onclick="document.getElementById('bmenu').style.display='none';return false" style="display:block;background:#ffd84d;color:#3a270e;font-weight:bold;font-size:19px;padding:16px;border-radius:14px;text-decoration:none;margin-bottom:28px">🏠&nbsp; Home</a><a href="#" style="display:block;color:#fff;font-weight:bold;font-size:19px;padding:16px;text-decoration:none">📊&nbsp; Live Rate</a><a href="#" style="display:block;color:#fff;font-weight:bold;font-size:19px;padding:16px;text-decoration:none">📈&nbsp; Technical Analysis</a><a href="https://wa.me/919539272306" target="_blank" style="display:block;color:#fff;font-weight:bold;font-size:19px;padding:16px;text-decoration:none">💬&nbsp; Messages</a><a href="#" style="display:block;color:#fff;font-weight:bold;font-size:19px;padding:16px;text-decoration:none">📰&nbsp; News</a></section><style>.top{display:none}body{padding-top:0!important;margin-top:0!important}</style><script>setInterval(function(){var a=[...document.querySelectorAll('div,button')].filter(e=>e.textContent.trim()=='☰');a.forEach((e,i)=>{if(i>0)e.remove();else{e.style.display='block';e.style.opacity='1';e.style.visibility='visible'}})},300)</script><script>setInterval(function(){var ms=document.querySelectorAll('#bmenu');ms.forEach((m,i)=>{if(i>0)m.remove()});var m=ms[0];if(m&&!m.dataset.done){m.dataset.done=1;m.style.cssText='display:none;position:fixed;top:0;left:0;width:82%;height:100%;background:linear-gradient(#6b4a1f,#3a270e);z-index:2147483646;padding:70px 20px;box-sizing:border-box';m.innerHTML='<a href="#" onclick="document.getElementById(\'bmenu\').style.display=\'none\';return false" style="display:block;background:#ffd84d;color:#3a270e;font-weight:bold;font-size:19px;padding:16px;border-radius:14px;text-decoration:none;margin-bottom:28px">🏠&nbsp; Home</a><a href="#" style="display:block;color:#fff;font-weight:bold;font-size:19px;padding:16px;text-decoration:none">📊&nbsp; Live Rate</a><a href="#" style="display:block;color:#fff;font-weight:bold;font-size:19px;padding:16px;text-decoration:none">📈&nbsp; Technical Analysis</a><a href="https://wa.me/919539272306" target="_blank" style="display:block;color:#fff;font-weight:bold;font-size:19px;padding:16px;text-decoration:none">💬&nbsp; Messages</a><a href="#" style="display:block;color:#fff;font-weight:bold;font-size:19px;padding:16px;text-decoration:none">📰&nbsp; News</a>'}var a=[...document.querySelectorAll('div,button')].filter(e=>e.textContent.trim()=='☰');a.forEach((e,i)=>{if(i>0)e.remove();else e.onclick=function(){var m=document.getElementById('bmenu');m.style.display=m.style.display=='block'?'none':'block'}})},300)</script><script>setInterval(function(){var a=[...document.querySelectorAll('div,button')].filter(e=>e.textContent.trim()=='☰'||e.textContent.trim()=='✕');a.forEach((e,i)=>{if(i>0)e.remove();else{e.style.cssText='position:fixed;top:58px;left:10px;z-index:2147483647;background:#ffd84d;color:#2e1709;font-size:24px;font-weight:bold;cursor:pointer;padding:4px 10px;border-radius:8px;display:block!important;opacity:1!important;visibility:visible!important';e.onclick=function(){var m=document.getElementById('bmenu');var open=m.style.display!='block';m.style.display=open?'block':'none';e.textContent=open?'✕':'☰'}}})},200)</script>
 <script>setInterval(function(){var a=[...document.querySelectorAll('div,button')].filter(e=>e.textContent.trim()=='☰'||e.textContent.trim()=='✕');a.forEach((e,i)=>{if(i>0)e.remove();else{e.style.background='none';e.style.color='#d4af37';e.style.zIndex='2147483647';e.style.display='block';e.style.opacity='1';e.style.visibility='visible'}})},200)</script>
 <script>setInterval(function(){document.querySelectorAll('#bmenu a').forEach(a=>{if(a.textContent.includes('Live Rate')){a.href='#';a.onclick=function(){document.getElementById('bmenu').style.display='none';var b=[...document.querySelectorAll('div,button')].find(e=>e.textContent.trim()=='✕');if(b)b.textContent='☰';window.scrollTo(0,0);return false}}})},300)</script>
 <script>function bshow(t,label){var els=[...document.querySelectorAll('div,section,article,p,span,td')].filter(e=>!e.closest('#bmenu')&&e.textContent.includes(label)&&e.textContent.length<1500);els.sort((a,b)=>a.textContent.length-b.textContent.length);var src=els.find(e=>e.textContent.trim().length>label.length+2);var box=document.getElementById('bbox');if(!box){box=document.createElement('div');box.id='bbox';document.body.appendChild(box)}box.style.cssText='position:fixed;top:210px;left:5%;width:90%;max-height:65%;overflow:auto;background:#fff8e6;color:#2e1709;z-index:2147483645;padding:18px;border-radius:14px;box-sizing:border-box;box-shadow:0 4px 20px #0008;font-size:17px;line-height:1.6';box.innerHTML='<div onclick="document.getElementById(\'bbox\').style.display=\'none\'" style="float:right;font-size:22px;font-weight:bold;cursor:pointer">✕</div><h3 style="margin:0 0 10px">'+t+'</h3>'+(src?src.innerHTML:'Update illa');box.style.display='block';document.getElementById('bmenu').style.display='none';var b=[...document.querySelectorAll('div,button')].find(e=>e.textContent.trim()=='✕');if(b)b.textContent='☰'}setInterval(function(){document.querySelectorAll('#bmenu a').forEach(a=>{var map={'Technical Analysis':'Tech','Messages':'Message','News':'News'};Object.keys(map).forEach(t=>{if(a.textContent.includes(t)){a.href='#';a.onclick=function(){bshow(t,map[t]);return false}}})})},300)</script>
@@ -591,11 +591,11 @@ b.onclick=function(){location.hash="admin";location.reload()};
 .logo{font-size:34px;color:#d4af37;font-weight:900;letter-spacing:3px;margin-top:24px}.sub{color:#d4af37;letter-spacing:3px}
 .tick{background:#f5d76e;font-weight:800;padding:10px;overflow:hidden;white-space:nowrap}
 .tick span{display:inline-block;animation:s 14s linear infinite}@keyframes s{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
-.bar{display:flex;justify-content:space-between;align-items:center;background:#fff;margin:10px;padding:10px;border-radius:12px;font-weight:700}
+.bar{display:flex;justify-content:space-between;align-items:center;background:#0a1a3a;margin:10px;padding:10px;border-radius:12px;font-weight:700}
 .ic{width:50px;height:50px;border-radius:50%;background:#d4af37;display:flex;align-items:center;justify-content:center;font-size:22px;text-decoration:none}
 .h{background:#3b2d1a;color:#fff;margin:10px;border-radius:10px;padding:13px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:5px;font-weight:900;font-size:13px}
 .h2{grid-template-columns:1.3fr 1fr 1fr}.hg{background:#078a1e;grid-template-columns:1.3fr 1fr 1fr}
-.r{background:#fff;margin:7px 10px;border-radius:10px;padding:9px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:5px;align-items:center;font-weight:700;font-size:13px}
+.r{background:#0a1a3a;margin:7px 10px;border-radius:10px;padding:9px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:5px;align-items:center;font-weight:700;font-size:13px}
 .r2{grid-template-columns:1.3fr 1fr 1fr}.g{background:#078a1e;color:#fff;text-align:center;padding:10px 2px;border-radius:8px}
 .red{background:#e53935;color:#fff;text-align:center;padding:10px 2px;border-radius:8px}
 .b{background:#3b2d1a;color:#fff;text-align:center;padding:11px 2px;border-radius:8px}
@@ -603,13 +603,13 @@ b.onclick=function(){location.hash="admin";location.reload()};
 .btn{display:block;margin:12px;border-radius:30px;padding:15px;text-align:center;font-weight:800;text-decoration:none;border:0;width:calc(100% - 24px);font-size:16px}
 .wa{background:#25D366;color:#fff}.cl{background:#d4af37;color:#000}.nt{background:#3b2d1a;color:#f5d76e}
 .adm{opacity:0;background:#ddd;text-align:center;padding:10px;margin:12px;border-radius:10px}
-#adm{display:none;background:#fff;margin:
+#adm{display:none;background:#0a1a3a;margin:
 #adm input{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px}
 #adm label{font-size:12px;font-weight:700}
 #adm button{width:100%;padding:12px;background:#3b2d1a;color:#f5d76e;border:0;border-radius:9px;font-weight:800}
 </style></head><body>
-  <div style="background:#2e1709;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:8px 10px"><div style="color:#d4af37;font-size:26px">☰</div><img src="IMG-20261218-WA3361.jpg" style="width:100px"><div style="text-align:right;font-size:11px;line-height:1.7">📱 9074232130<br>✉️ breeze.sms@gmail.com</div></div><div style="background:#c9a227;color:#2e1709;font-weight:bold;padding:5px"><marquee>Welcome to Breeze Live Market</marquee></div><style>.top{display:none}</style>
-  <div style="display:none;text-align:center;background:#fff;padding:8px"><img src="IMG-20261218-WA3361.jpg" style="width:230px;max-width:85%"></div>
+  <div style="background:#0a1a3a;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:8px 10px"><div style="color:#d4af37;font-size:26px">☰</div><img src="IMG-20261218-WA3361.jpg" style="width:100px"><div style="text-align:right;font-size:11px;line-height:1.7">📱 9074232130<br>✉️ breeze.sms@gmail.com</div></div><div style="background:#c9a227;color:#2e1709;font-weight:bold;padding:5px"><marquee>Welcome to Breeze Live Market</marquee></div><style>.top{display:none}</style>
+  <div style="display:none;text-align:center;background:#0a1a3a;padding:8px"><img src="IMG-20261218-WA3361.jpg" style="width:230px;max-width:85%"></div>
   <div style="display:none;text-align:center;padding:16px 10px 6px"><div style="font-size:30px">👑</div><div style="font-size:30px;font-weight:800;letter-spacing:3px;color:#f5c542">BREEZE</div><div style="font-size:19px;font-weight:700;letter-spacing:6px;color:#f5c542">BULLION</div></div>
 <div class="top">📱 9539 272 306</div>
 <div class="tick"><span id="tk"></span></div>
@@ -706,11 +706,11 @@ b.onclick=function(){location.hash="admin";location.reload()};
 .logo{font-size:34px;color:#d4af37;font-weight:900;letter-spacing:3px;margin-top:24px}.sub{color:#d4af37;letter-spacing:3px}
 .tick{background:#f5d76e;font-weight:800;padding:10px;overflow:hidden;white-space:nowrap}
 .tick span{display:inline-block;animation:s 14s linear infinite}@keyframes s{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
-.bar{display:flex;justify-content:space-between;align-items:center;background:#fff;margin:10px;padding:10px;border-radius:12px;font-weight:700}
+.bar{display:flex;justify-content:space-between;align-items:center;background:#0a1a3a;margin:10px;padding:10px;border-radius:12px;font-weight:700}
 .ic{width:50px;height:50px;border-radius:50%;background:#d4af37;display:flex;align-items:center;justify-content:center;font-size:22px;text-decoration:none}
 .h{background:#3b2d1a;color:#fff;margin:10px;border-radius:10px;padding:13px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:5px;font-weight:900;font-size:13px}
 .h2{grid-template-columns:1.3fr 1fr 1fr}.hg{background:#078a1e;grid-template-columns:1.3fr 1fr 1fr}
-.r{background:#fff;margin:7px 10px;border-radius:10px;padding:9px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:5px;align-items:center;font-weight:700;font-size:13px}
+.r{background:#0a1a3a;margin:7px 10px;border-radius:10px;padding:9px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:5px;align-items:center;font-weight:700;font-size:13px}
 .r2{grid-template-columns:1.3fr 1fr 1fr}.g{background:#078a1e;color:#fff;text-align:center;padding:10px 2px;border-radius:8px}
 .red{background:#e53935;color:#fff;text-align:center;padding:10px 2px;border-radius:8px}
 .b{background:#3b2d1a;color:#fff;text-align:center;padding:11px 2px;border-radius:8px}
@@ -718,13 +718,13 @@ b.onclick=function(){location.hash="admin";location.reload()};
 .btn{display:block;margin:12px;border-radius:30px;padding:15px;text-align:center;font-weight:800;text-decoration:none;border:0;width:calc(100% - 24px);font-size:16px}
 .wa{background:#25D366;color:#fff}.cl{background:#d4af37;color:#000}.nt{background:#3b2d1a;color:#f5d76e}
 .adm{opacity:0;background:#ddd;text-align:center;padding:10px;margin:12px;border-radius:10px}
-#adm{display:none;background:#fff;margin:
+#adm{display:none;background:#0a1a3a;margin:
 #adm input{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px}
 #adm label{font-size:12px;font-weight:700}
 #adm button{width:100%;padding:12px;background:#3b2d1a;color:#f5d76e;border:0;border-radius:9px;font-weight:800}
 </style></head><body>
-  <div style="background:#2e1709;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:8px 10px"><div style="color:#d4af37;font-size:26px">☰</div><img src="IMG-20261218-WA3361.jpg" style="width:100px"><div style="text-align:right;font-size:11px;line-height:1.7">📱 9074232130<br>✉️ breeze.sms@gmail.com</div></div><div style="background:#c9a227;color:#2e1709;font-weight:bold;padding:5px"><marquee>Welcome to Breeze Live Market</marquee></div><style>.top{display:none}</style>
-  <div style="display:none;text-align:center;background:#fff;padding:8px"><img src="IMG-20261218-WA3361.jpg" style="width:230px;max-width:85%"></div>
+  <div style="background:#0a1a3a;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:8px 10px"><div style="color:#d4af37;font-size:26px">☰</div><img src="IMG-20261218-WA3361.jpg" style="width:100px"><div style="text-align:right;font-size:11px;line-height:1.7">📱 9074232130<br>✉️ breeze.sms@gmail.com</div></div><div style="background:#c9a227;color:#2e1709;font-weight:bold;padding:5px"><marquee>Welcome to Breeze Live Market</marquee></div><style>.top{display:none}</style>
+  <div style="display:none;text-align:center;background:#0a1a3a;padding:8px"><img src="IMG-20261218-WA3361.jpg" style="width:230px;max-width:85%"></div>
   <div style="display:none;text-align:center;padding:16px 10px 6px"><div style="font-size:30px">👑</div><div style="font-size:30px;font-weight:800;letter-spacing:3px;color:#f5c542">BREEZE</div><div style="font-size:19px;font-weight:700;letter-spacing:6px;color:#f5c542">BULLION</div></div>
 <div class="top">📱 9539 272 306</div>
 <div class="tick"><span id="tk"></span></div>
@@ -850,11 +850,11 @@ b.onclick=function(){location.hash="admin";location.reload()};
 .logo{font-size:34px;color:#d4af37;font-weight:900;letter-spacing:3px;margin-top:24px}.sub{color:#d4af37;letter-spacing:3px}
 .tick{background:#f5d76e;font-weight:800;padding:10px;overflow:hidden;white-space:nowrap}
 .tick span{display:inline-block;animation:s 14s linear infinite}@keyframes s{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
-.bar{display:flex;justify-content:space-between;align-items:center;background:#fff;margin:10px;padding:10px;border-radius:12px;font-weight:700}
+.bar{display:flex;justify-content:space-between;align-items:center;background:#0a1a3a;margin:10px;padding:10px;border-radius:12px;font-weight:700}
 .ic{width:50px;height:50px;border-radius:50%;background:#d4af37;display:flex;align-items:center;justify-content:center;font-size:22px;text-decoration:none}
 .h{background:#3b2d1a;color:#fff;margin:10px;border-radius:10px;padding:13px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:5px;font-weight:900;font-size:13px}
 .h2{grid-template-columns:1.3fr 1fr 1fr}.hg{background:#078a1e;grid-template-columns:1.3fr 1fr 1fr}
-.r{background:#fff;margin:7px 10px;border-radius:10px;padding:9px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:5px;align-items:center;font-weight:700;font-size:13px}
+.r{background:#0a1a3a;margin:7px 10px;border-radius:10px;padding:9px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:5px;align-items:center;font-weight:700;font-size:13px}
 .r2{grid-template-columns:1.3fr 1fr 1fr}.g{background:#078a1e;color:#fff;text-align:center;padding:10px 2px;border-radius:8px}
 .red{background:#e53935;color:#fff;text-align:center;padding:10px 2px;border-radius:8px}
 .b{background:#3b2d1a;color:#fff;text-align:center;padding:11px 2px;border-radius:8px}
@@ -862,13 +862,13 @@ b.onclick=function(){location.hash="admin";location.reload()};
 .btn{display:block;margin:12px;border-radius:30px;padding:15px;text-align:center;font-weight:800;text-decoration:none;border:0;width:calc(100% - 24px);font-size:16px}
 .wa{background:#25D366;color:#fff}.cl{background:#d4af37;color:#000}.nt{background:#3b2d1a;color:#f5d76e}
 .adm{opacity:0;background:#ddd;text-align:center;padding:10px;margin:12px;border-radius:10px}
-#adm{display:none;background:#fff;margin:
+#adm{display:none;background:#0a1a3a;margin:
 #adm input{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px}
 #adm label{font-size:12px;font-weight:700}
 #adm button{width:100%;padding:12px;background:#3b2d1a;color:#f5d76e;border:0;border-radius:9px;font-weight:800}
 </style></head><body>
-  <div style="background:#2e1709;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:8px 10px"><div style="color:#d4af37;font-size:26px">☰</div><img src="IMG-20261218-WA3361.jpg" style="width:100px"><div style="text-align:right;font-size:11px;line-height:1.7">📱 9074232130<br>✉️ breeze.sms@gmail.com</div></div><div style="background:#c9a227;color:#2e1709;font-weight:bold;padding:5px"><marquee>Welcome to Breeze Live Market</marquee></div><style>.top{display:none}</style>
-  <div style="display:none;text-align:center;background:#fff;padding:8px"><img src="IMG-20261218-WA3361.jpg" style="width:230px;max-width:85%"></div>
+  <div style="background:#0a1a3a;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:8px 10px"><div style="color:#d4af37;font-size:26px">☰</div><img src="IMG-20261218-WA3361.jpg" style="width:100px"><div style="text-align:right;font-size:11px;line-height:1.7">📱 9074232130<br>✉️ breeze.sms@gmail.com</div></div><div style="background:#c9a227;color:#2e1709;font-weight:bold;padding:5px"><marquee>Welcome to Breeze Live Market</marquee></div><style>.top{display:none}</style>
+  <div style="display:none;text-align:center;background:#0a1a3a;padding:8px"><img src="IMG-20261218-WA3361.jpg" style="width:230px;max-width:85%"></div>
   <div style="display:none;text-align:center;padding:16px 10px 6px"><div style="font-size:30px">👑</div><div style="font-size:30px;font-weight:800;letter-spacing:3px;color:#f5c542">BREEZE</div><div style="font-size:19px;font-weight:700;letter-spacing:6px;color:#f5c542">BULLION</div></div>
 <div class="top">📱 9539 272 306</div>
 <div class="tick"><span id="tk"></span></div>
@@ -965,11 +965,11 @@ b.onclick=function(){location.hash="admin";location.reload()};
 .logo{font-size:34px;color:#d4af37;font-weight:900;letter-spacing:3px;margin-top:24px}.sub{color:#d4af37;letter-spacing:3px}
 .tick{background:#f5d76e;font-weight:800;padding:10px;overflow:hidden;white-space:nowrap}
 .tick span{display:inline-block;animation:s 14s linear infinite}@keyframes s{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
-.bar{display:flex;justify-content:space-between;align-items:center;background:#fff;margin:10px;padding:10px;border-radius:12px;font-weight:700}
+.bar{display:flex;justify-content:space-between;align-items:center;background:#0a1a3a;margin:10px;padding:10px;border-radius:12px;font-weight:700}
 .ic{width:50px;height:50px;border-radius:50%;background:#d4af37;display:flex;align-items:center;justify-content:center;font-size:22px;text-decoration:none}
 .h{background:#3b2d1a;color:#fff;margin:10px;border-radius:10px;padding:13px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:5px;font-weight:900;font-size:13px}
 .h2{grid-template-columns:1.3fr 1fr 1fr}.hg{background:#078a1e;grid-template-columns:1.3fr 1fr 1fr}
-.r{background:#fff;margin:7px 10px;border-radius:10px;padding:9px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:5px;align-items:center;font-weight:700;font-size:13px}
+.r{background:#0a1a3a;margin:7px 10px;border-radius:10px;padding:9px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:5px;align-items:center;font-weight:700;font-size:13px}
 .r2{grid-template-columns:1.3fr 1fr 1fr}.g{background:#078a1e;color:#fff;text-align:center;padding:10px 2px;border-radius:8px}
 .red{background:#e53935;color:#fff;text-align:center;padding:10px 2px;border-radius:8px}
 .b{background:#3b2d1a;color:#fff;text-align:center;padding:11px 2px;border-radius:8px}
@@ -977,13 +977,13 @@ b.onclick=function(){location.hash="admin";location.reload()};
 .btn{display:block;margin:12px;border-radius:30px;padding:15px;text-align:center;font-weight:800;text-decoration:none;border:0;width:calc(100% - 24px);font-size:16px}
 .wa{background:#25D366;color:#fff}.cl{background:#d4af37;color:#000}.nt{background:#3b2d1a;color:#f5d76e}
 .adm{opacity:0;background:#ddd;text-align:center;padding:10px;margin:12px;border-radius:10px}
-#adm{display:none;background:#fff;margin:
+#adm{display:none;background:#0a1a3a;margin:
 #adm input{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px}
 #adm label{font-size:12px;font-weight:700}
 #adm button{width:100%;padding:12px;background:#3b2d1a;color:#f5d76e;border:0;border-radius:9px;font-weight:800}
 </style></head><body>
-  <div style="background:#2e1709;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:8px 10px"><div style="color:#d4af37;font-size:26px">☰</div><img src="IMG-20261218-WA3361.jpg" style="width:100px"><div style="text-align:right;font-size:11px;line-height:1.7">📱 9074232130<br>✉️ breeze.sms@gmail.com</div></div><div style="background:#c9a227;color:#2e1709;font-weight:bold;padding:5px"><marquee>Welcome to Breeze Live Market</marquee></div><style>.top{display:none}</style>
-  <div style="display:none;text-align:center;background:#fff;padding:8px"><img src="IMG-20261218-WA3361.jpg" style="width:230px;max-width:85%"></div>
+  <div style="background:#0a1a3a;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:8px 10px"><div style="color:#d4af37;font-size:26px">☰</div><img src="IMG-20261218-WA3361.jpg" style="width:100px"><div style="text-align:right;font-size:11px;line-height:1.7">📱 9074232130<br>✉️ breeze.sms@gmail.com</div></div><div style="background:#c9a227;color:#2e1709;font-weight:bold;padding:5px"><marquee>Welcome to Breeze Live Market</marquee></div><style>.top{display:none}</style>
+  <div style="display:none;text-align:center;background:#0a1a3a;padding:8px"><img src="IMG-20261218-WA3361.jpg" style="width:230px;max-width:85%"></div>
   <div style="display:none;text-align:center;padding:16px 10px 6px"><div style="font-size:30px">👑</div><div style="font-size:30px;font-weight:800;letter-spacing:3px;color:#f5c542">BREEZE</div><div style="font-size:19px;font-weight:700;letter-spacing:6px;color:#f5c542">BULLION</div></div>
 <div class="top">📱 9539 272 306</div>
 <div class="tick"><span id="tk"></span></div>
@@ -1042,7 +1042,7 @@ function notify(d){if(Notification.permission!='granted')return;
 var t='BREEZE BULLION Rate മാറി',b='22K: '+d.k22+'/gm | 8gm: '+(d.k22*8);
 if(navigator.serviceWorker){navigator.serviceWorker.ready.then(function(reg){reg.showNotification(t,{body:b})})}
 else new Notification(t,{body:b})}
-// <div style="background:#fff;padding:10px"><input id="bbk" placeholder="Key paste cheyyu" style="width:65%;padding:12px;font-size:16px"><button onclick="localStorage.setItem('bbk',document.getElementById('bbk').value.trim());this.textContent='SAVED'" style="padding:12px">SAVE</button></div>
+// <div style="background:#0a1a3a;padding:10px"><input id="bbk" placeholder="Key paste cheyyu" style="width:65%;padding:12px;font-size:16px"><button onclick="localStorage.setItem('bbk',document.getElementById('bbk').value.trim());this.textContent='SAVED'" style="padding:12px">SAVE</button></div>
 async function enableNoti(){var p=await Notification.requestPermission();
 if(p=='granted'){alert('Notification ON ആയി ✅');notify(r)}else alert('Allow അമർത്തണം')}
 async function saveR(){if(E('p1').value!='breeze123')return alert('Wrong Password');
@@ -1053,7 +1053,7 @@ if(res.ok)alert('Saved ✅ എല്ലാവർക്കും Rate മാറ�
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 show();setD();fetchRates();load();live();
 setInterval(fetchRates,15000);setInterval(load,60000);setInterval(setD,1000);
-</script><div style="position:fixed;190px;top:top:190px;top:190px;75px;left:0;right:0;z-index:9999;background:#fff;padding:10px"><input id="bbk" placeholder="Key paste cheyyu" style="width:65%;padding:12px;font-size:16px"><button onclick="localStorage.setItem('bbk',document.getElementById('bbk').value.trim());this.textContent='SAVED'" style="padding:12px">SAVE</button></div><div id="menuBtn" onclick="openMenu()">☰</div>
+</script><div style="position:fixed;190px;top:top:190px;top:190px;75px;left:0;right:0;z-index:9999;background:#0a1a3a;padding:10px"><input id="bbk" placeholder="Key paste cheyyu" style="width:65%;padding:12px;font-size:16px"><button onclick="localStorage.setItem('bbk',document.getElementById('bbk').value.trim());this.textContent='SAVED'" style="padding:12px">SAVE</button></div><div id="menuBtn" onclick="openMenu()">☰</div>
 <div id="sideMenu">
 <div class="mHead">BREEZE<br><span>LIVE MARKET</span><b onclick="closeMenu()">✕</b></div>
 <div class="mItem" onclick="closeMenu()">🏠 Home</div>
@@ -1069,7 +1069,7 @@ setInterval(fetchRates,15000);setInterval(load,60000);setInterval(setD,1000);
 <div id="menuBg" onclick="closeMenu()"></div>
 <style>
 #menuBtn{position:fixed;top:8px;left:12px;z-index:9999;color:#fff;font-size:30px;cursor:pointer}
-#sideMenu{position:fixed;top:0;left:-290px;width:280px;height:100%;background:#fff;z-index:10000;transition:.3s;overflow:auto;box-shadow:2px 0 15px #0008;font-family:sans-serif}
+#sideMenu{position:fixed;top:0;left:-290px;width:280px;height:100%;background:#0a1a3a;z-index:10000;transition:.3s;overflow:auto;box-shadow:2px 0 15px #0008;font-family:sans-serif}
 .mHead{background:linear-gradient(#6b3a12,#3d2008);color:#f5c542;font-size:26px;font-weight:bold;padding:22px;position:relative}
 .mHead span{font-size:14px;letter-spacing:3px;color:#fff}
 .mHead b{position:absolute;right:16px;top:14px;color:#fff;font-size:22px;cursor:pointer}
@@ -1307,7 +1307,7 @@ else if(!found)alert('Admin Panel കിട്ടിയില്ല');
   var saved=JSON.parse(localStorage.getItem('bb_admin')||'{}');
 var panel=document.createElement('div');
 panel.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10005;display:none;align-items:center;justify-content:center;';
-panel.innerHTML='<div style="background:#fff;width:86vw;max-width:340px;border-radius:14px;padding:20px;box-sizing:border-box;">'
+panel.innerHTML='<div style="background:#0a1a3a;width:86vw;max-width:340px;border-radius:14px;padding:20px;box-sizing:border-box;">'
 +'<div style="font-weight:bold;font-size:18px;margin-bottom:14px;">⚙️ Admin Panel</div>'
 +'<label>GOLD Rate</label><input id="bb_gold" style="width:100%;padding:10px;margin:5px 0 12px;box-sizing:border-box;" value="'+(saved.gold||'')+'">'
 +'<label>SILVER Rate</label><input id="bb_silver" style="width:100%;padding:10px;margin:5px 0 12px;box-sizing:border-box;" value="'+(saved.silver||'')+'">'
@@ -1344,7 +1344,7 @@ var bbLabels=['KGSMA/916','AKGSMA/916','TRICHUR/916','KGSDA/916','KJF/916','GOLD
 var bbRates=JSON.parse(localStorage.getItem('bb_rates')||'{}');
 var bbPanel=document.createElement('div');
 bbPanel.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10006;display:none;align-items:center;justify-content:center;';
-var bbHtml='<div style="background:#fff;width:88vw;max-width:350px;max-height:88vh;overflow:auto;border-radius:14px;padding:20px;box-sizing:border-box;"><div style="font-weight:bold;font-size:18px;margin-bottom:12px;">⚙️ Rate മാറ്റുക</div>';
+var bbHtml='<div style="background:#0a1a3a;width:88vw;max-width:350px;max-height:88vh;overflow:auto;border-radius:14px;padding:20px;box-sizing:border-box;"><div style="font-weight:bold;font-size:18px;margin-bottom:12px;">⚙️ Rate മാറ്റുക</div>';
 bbLabels.forEach(function(l,i){bbHtml+='<label>'+l+' (1 gram)</label><input id="bb_r'+i+'" type="number" style="width:100%;padding:10px;margin:4px 0 10px;box-sizing:border-box;" value="'+(bbRates[l]||'')+'">';});
 bbHtml+='<label>Message</label><textarea id="bb_rmsg" rows="2" style="width:100%;padding:10px;margin:4px 0 12px;box-sizing:border-box;">'+(bbRates.msg||'')+'</textarea>'
 +'<button id="bb_rsave" style="width:100%;background:#f5c400;border:0;padding:13px;font-weight:bold;border-radius:9px;">Save</button>'
@@ -1381,7 +1381,7 @@ var bbLocal=['CLT','TCR','EKM','PGT','MUM','CBE','SLM',];
 var bbAll=bbLabels.concat(bbLocal);
 var bbPanel2=document.createElement('div');
 bbPanel2.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10007;display:none;align-items:center;justify-content:center;';
-var bbH='<div style="background:#fff;width:88vw;max-width:350px;max-height:88vh;overflow:auto;border-radius:14px;padding:20px;box-sizing:border-box;"><div style="font-weight:bold;font-size:18px;margin-bottom:12px;">⚙️ Rate മാറ്റുക</div>';
+var bbH='<div style="background:#0a1a3a;width:88vw;max-width:350px;max-height:88vh;overflow:auto;border-radius:14px;padding:20px;box-sizing:border-box;"><div style="font-weight:bold;font-size:18px;margin-bottom:12px;">⚙️ Rate മാറ്റുക</div>';
 bbAll.forEach(function(l,i){bbH+='<label>'+l+'</label><input id="bb_a'+i+'" type="number" style="width:100%;padding:10px;margin:4px 0 10px;box-sizing:border-box;" value="'+(bbRates[l]||'')+'">';});
 bbH+='<label>Message</label><textarea id="bb_amsg" rows="2" style="width:100%;padding:10px;margin:4px 0 12px;box-sizing:border-box;">'+(bbRates.msg||'')+'</textarea>'
 +'<button id="bb_asave" style="width:100%;background:#f5c400;border:0;padding:13px;font-weight:bold;border-radius:9px;">Save</button>'
