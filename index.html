@@ -400,7 +400,7 @@ if(!bbRates[l])return;
 document.querySelectorAll('*').forEach(function(e){
 if(e.children.length||e.textContent.trim()!==l)return;
 var row=e;
-for(var k=0;k<2&&row;k++){
+for(var k=0;k<5&&row;k++){
 var nums=[];
 row.querySelectorAll('*').forEach(function(x){if(!x.children.length&&/^\d+$/.test(x.textContent.trim()))nums.push(x);});
 if(nums.length>=2){nums[0].textContent=bbRates[l];nums[1].textContent=bbRates[l]*8;break;}
@@ -437,7 +437,7 @@ if(!bbRates[l])return;
 document.querySelectorAll('*').forEach(function(e){
 if(e.children.length||e.textContent.trim()!==l)return;
 var row=e;
-for(var k=0;k<2&&row;k++){
+for(var k=0;k<5&&row;k++){
 var done=false;
 row.querySelectorAll('*').forEach(function(x){if(!x.children.length&&/^\d+\/\d+$/.test(x.textContent.trim())){x.textContent='0/'+bbRates[l];done=true;}});
 if(done)break;
@@ -456,53 +456,7 @@ localStorage.setItem('bb_rates',JSON.stringify(o));
 bbPanel2.style.display='none';bbApplyRates();bbApplyLocal();alert('Saved ✅');
 };
 
- }; </script><script>if(!matchMedia("(display-mode: standalone)").matches){var g=document.createElement('div');g.id='gate1';g.style.cssText='position:fixed;inset:0;background:#331806;color:#fff;z-index:100002;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:24px;font-weight:bold;text-align:center;padding:30px';g.innerHTML='<img src="IMG-20261218-WA3361.jpg" style="width:230px;height:230px;border-radius:28px;margin-bottom:28px"><button id="gbtn" style="margin-top:22px;background:gold;color:#000;border:none;padding:16px 36px;border-radius:14px;font-size:19px;font-weight:bold">INSTALL APP</button><br><button id="gcont" style="margin-top:16px;background:transparent;color:#fff;border:1px solid #ffffff88;padding:12px 30px;border-radius:14px;font-size:16px">Continue</button>';document.body.appendChild(g);document.getElementById('gcont').onclick=()=>{g.remove()};document.getElementById('gbtn').onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;location.reload()}else alert('Chrome menu > Install app / Add to Home screen')}}</script>
-<style>
-#loginBox{background:radial-gradient(circle at top,#2a2100,#000 65%)!important}
-#loginBox>div{background:rgba(20,20,20,.92)!important;border:1px solid rgba(212,175,55,.55)!important;border-radius:24px!important;padding:34px 26px!important;box-shadow:0 24px 60px rgba(0,0,0,.75)!important;max-width:360px!important;width:88%!important}
-#loginBox input{width:100%!important;box-sizing:border-box!important;background:#0d0d0d!important;color:#fff!important;border:1px solid #444!important;border-radius:14px!important;padding:15px!important;margin:8px 0!important;font-size:16px!important;outline:none!important}
-#loginBox input:focus{border-color:#d4af37!important;box-shadow:0 0 0 3px rgba(212,175,55,.18)!important}
-#loginBox button{width:100%!important;background:linear-gradient(135deg,#f6d365,#b8860b)!important;color:#111!important;border:0!important;border-radius:14px!important;padding:15px!important;font-size:17px!important;font-weight:800!important;letter-spacing:.5px!important;margin-top:12px!important}
-#ibx{left:18px!important;right:18px!important;bottom:24px!important;background:rgba(17,17,17,.97)!important;border:1px solid rgba(212,175,55,.7)!important;border-radius:24px!important;padding:28px 22px!important;box-shadow:0 24px 60px rgba(0,0,0,.8)!important;font-family:Arial,sans-serif!important}
-#ibtn{display:block!important;width:100%!important;background:linear-gradient(135deg,#f6d365,#b8860b)!important;color:#111!important;border:0!important;padding:16px!important;font-size:17px!important;font-weight:800!important;border-radius:14px!important;letter-spacing:.5px!important}
-</style>
-<script>
-window.addEventListener('appinstalled',()=>{setTimeout(()=>{hideBox();if('Notification' in window&&Notification.permission==='default'){showBox('BREEZE<br><small>Rate alerts kittan notification ON aakkuka</small>','ALLOW',async()=>{await Notification.requestPermission();hideBox();});}},600);});
-</script>
-<script>
-window.addEventListener('load',()=>{setTimeout(()=>{
-const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-if(!standalone||!('Notification' in window)||Notification.permission!=='default'||document.getElementById('notifBox'))return;
-const d=document.createElement('div');d.id='notifBox';
-d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:999999;display:flex;align-items:center;justify-content:center;padding:22px;font-family:Arial';
-d.innerHTML='<div style="background:#141414;border:1px solid #d4af37;border-radius:24px;padding:30px 24px;max-width:350px;width:100%;text-align:center;color:#fff;box-shadow:0 24px 60px #000"><div style="font-size:42px">🔔</div><h2 style="color:#f6d365;margin:10px 0">BREEZE Alerts</h2><p style="color:#ddd;line-height:1.5">Get instant alerts when gold rates change.<br>Turn on notifications to stay updated.</p><button id="notifAllow" style="width:100%;background:linear-gradient(135deg,#f6d365,#b8860b);color:#111;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:800;margin-top:14px">ALLOW</button><button id="notifLater" style="width:100%;background:none;color:#aaa;border:0;padding:12px;font-size:15px">Later</button></div>';
-document.body.appendChild(d);
-setInterval(()=>{const b=document.getElementById('notifAllow');if(b&&b.textContent!=='ALLOW')b.textContent='ALLOW';},200);document.getElementById('notifLater').onclick=()=>d.remove();
-document.getElementById('notifAllow').onclick=async()=>{await Notification.requestPermission();d.remove();};
-},900);});
-</script>
-<script>
-setInterval(function(){
-var m=localStorage.getItem('bb_login'),t=localStorage.getItem('bb_token');
-if(!m)return;
-if(!t){t=Date.now()+'-'+Math.random();localStorage.setItem('bb_token',t);fetch('https://breeze-bullion-default-rtdb.firebaseio.com/sessions/'+m+'.json',{method:'PUT',body:JSON.stringify(t)});return;}
-fetch('https://breeze-bullion-default-rtdb.firebaseio.com/sessions/'+m+'.json').then(r=>r.json()).then(function(v){
-if(v&&v!==t){['bb_login','bb_token','breezeUser','bbk','bk2'].forEach(function(k){localStorage.removeItem(k)});alert('This number logged in on another phone');location.reload();}
-});
-},5000);
-</script><script>
-window.addEventListener('load',()=>setTimeout(()=>{
-if(document.getElementById('bbLogout'))return;
-const items=[...document.querySelectorAll('div,a,li,button')];
-const news=items.find(e=>e.children.length<3&&e.textContent.trim().endsWith('News')&&e.textContent.trim().length<12);
-if(!news)return;
-const b=news.cloneNode(false);b.id='bbLogout';b.textContent='🚪 Logout';
-b.style.cssText+=';cursor:pointer;color:#ff6b6b!important';
-b.onclick=()=>{['bb_login','bb_token','breezeUser','bbk','bk2'].forEach(function(k){localStorage.removeItem(k)});location.reload();};
-news.parentNode.insertBefore(b,news.nextSibling);
-},1000));
-</script>
-<script>setInterval(function(){var m=document.getElementById('bmenu');if(!m||document.getElementById('bbout'))return;var a=document.createElement('a');a.id='bbout';a.href='#';a.textContent='🚪  Logout';a.style.cssText='display:block;color:#fff;font-weight:bold;font-size:19px;padding:16px;text-decoration:none';a.onclick=function(e){e.preventDefault();['bb_login','bb_token','breezeUser','bbk','bk2'].forEach(function(k){localStorage.removeItem(k)});location.reload()};m.appendChild(a)},1000)</script><script>setInterval(function(){if(window.bbApplyLocal)bbApplyLocal()},500)</script><script>setInterval(function(){try{var a=document.getElementById('r_TCR'),b=document.getElementById('r_EKM'),c=document.getElementById('r_PGT');if(a&&b&&c){b.value=a.value;c.value=a.value;b.disabled=c.disabled=true}var o=JSON.parse(localStorage.bb_rates||'{}');if(o.TCR&&(o.EKM!=o.TCR||o.PGT!=o.TCR)){o.EKM=o.PGT=o.TCR;localStorage.bb_rates=JSON.stringify(o);if(window.bbApplyRates)bbApplyRates()}}catch(e){}},500)</script></body></html>
+ }; </script></html>
 <script>load();setInterval(load,60000);if(location.hash!='#admin'){var s=document.createElement('style');s.textContent='.adm,#admDiv,#bbk,div:has(>#bbk){display:none!important}';document.head.appendChild(s)}</script><template>
 <script>setInterval(function(){try{bbRates={}}catch(e){}localStorage.removeItem('bb_rates');var i=document.querySelector('input[placeholder="Key paste cheyyu"]');if(i)i.parentElement.style.display='none'},200)</script>
   <script>async function live8(){try{var g=(await(await fetch('https://api.gold-api.com/price/XAU')).json()).price,s=(await(await fetch('https://api.gold-api.com/price/XAG')).json()).price,r=92.32,mg=Math.round((g+.57)_r/31.1035_10_1.1581/10)_10,ms=Math.round((s+.025)_r/31.1035_1000_1.1879/10)_10,a=[...document.querySelectorAll('_')].filter(e=>!e.children.length&&/^[0-9][0-9,]_(\.[0-9]+)?$/.test(e.textContent.trim())),v={0:(g-.57).toFixed(2),1:(g+.57).toFixed(2),2:(s-.025).toFixed(2),3:(s+.025).toFixed(2),4:'92.30',5:'92.34',6:mg-40,7:mg,8:ms-40,9:ms};for(var i in v)if(a[i])a[i].textContent=v[i]}catch(e){}}live8();setInterval(live8,200)</script>
@@ -518,13 +472,13 @@ news.parentNode.insertBefore(b,news.nextSibling);
 <script>(()=>{let mm=document.createElement('div');mm.id='menubox';mm.innerHTML='<div onclick="window.scrollTo({top:0,behavior:\'smooth\'})">Home</div><br><div>Live Rates</div><br><div>Contact</div>';mm.style.cssText='display:none;position:fixed;top:140px;left:18px;z-index:99999;background:#111;color:#FFD700;padding:16px 22px;border:1px solid #FFD700;border-radius:8px;font-size:18px';document.body.appendChild(mm);setInterval(()=>{let e=document.getElementById('manjavara');if(e&&!e.onclick)e.onclick=()=>mm.style.display=mm.style.display=='none'?'block':'none'},500)})()</script>
 <script>setInterval(()=>{let m=document.getElementById('menubox');if(!m)return;[...m.children].forEach(c=>{if(c.dataset.ok)return;c.dataset.ok=1;c.style.cursor='pointer';c.onclick=()=>{m.style.display='none';let t=c.textContent;if(t.includes('Home')||t.includes('Live'))window.scrollTo({top:0,behavior:'smooth'});else alert(t.trim()+' - udane varum')}})},500)</script>
 <script>(()=>{if(location.hash!='#admin')return;if(prompt('Admin Password')!='ansans'){alert('Password thettaanu');return}let a=document.createElement('div');a.innerHTML='<h2 style="color:#FFD700">Admin - Rate Mattam</h2>GOLD 999<br><input id="r999" type="number" style="width:100%;padding:12px;font-size:20px"><br><br>GOLD 995<br><input id="r995" type="number" style="width:100%;padding:12px;font-size:20px"><br><br>SILVER<br><input id="rsil" type="number" style="width:100%;padding:12px;font-size:20px"><br><br><button id="rsave" style="width:100%;padding:14px;background:#FFD700;font-size:20px;font-weight:bold">Save</button>';a.style.cssText='position:fixed;inset:0;z-index:999999;background:#111;color:#fff;padding:24px;font-size:18px';document.body.appendChild(a);document.getElementById('rsave').onclick=()=>{localStorage.r999=document.getElementById('r999').value;localStorage.r995=document.getElementById('r995').value;localStorage.rsil=document.getElementById('rsil').value;alert('Rate save aayi');location.hash='';location.reload()}})()</script>
-<script>(()=>{let F=['KGSMA','AKGSMA','TRICHUR','KGSDA','KJF','18K','14K','9K','SILVER','CLT','TCR','EKM','PGT','MUM','CBE','SLM',];if(location.hash!='#admin')return;if(prompt('Admin Password')!='ansans'){alert('Password thettaanu');return}let old=JSON.parse(localStorage.bb_rates||'{}');let a=document.createElement('div');a.innerHTML='<h2 style="color:#FFD700">Admin - Rate Mattam</h2>'+F.map(x=>x+'<br><input id="r_'+x.replace(/[^A-Z0-9]/g,'_')+'" type="number" value="'+(old[x]||'')+'" style="width:100%;padding:11px;font-size:19px;margin:4px 0 14px">').join('')+'<button id="rsave" style="width:100%;padding:15px;background:#FFD700;font-size:20px;font-weight:bold">Save</button><br><br>';a.style.cssText='position:fixed;inset:0;z-index:999999;background:#111;color:#fff;padding:22px;font-size:17px;overflow:auto';document.body.appendChild(a);document.getElementById('rsave').onclick=()=>{let o={};F.forEach(x=>o[x]=document.getElementById('r_'+x.replace(/[^A-Z0-9]/g,'_')).value);localStorage.bb_rates=JSON.stringify(o);alert('Rate save aayi');location.hash='';location.reload()}})()</script>
+<script>(()=>{let F=['KGSMA','AKGSMA','TRICHUR','KGSDA','KJF','18K','14K','9K','SILVER','CLT','TCR','EKM','PGT','MUM','CBE','SLM',];if(location.hash!='#admin')return;if(prompt('Admin Password')!='ansans'){alert('Password thettaanu');return}let old=JSON.parse(localStorage.rates||'{}');let a=document.createElement('div');a.innerHTML='<h2 style="color:#FFD700">Admin - Rate Mattam</h2>'+F.map(x=>x+'<br><input id="r_'+x.replace(/[^A-Z0-9]/g,'_')+'" type="number" value="'+(old[x]||'')+'" style="width:100%;padding:11px;font-size:19px;margin:4px 0 14px">').join('')+'<button id="rsave" style="width:100%;padding:15px;background:#FFD700;font-size:20px;font-weight:bold">Save</button><br><br>';a.style.cssText='position:fixed;inset:0;z-index:999999;background:#111;color:#fff;padding:22px;font-size:17px;overflow:auto';document.body.appendChild(a);document.getElementById('rsave').onclick=()=>{let o={};F.forEach(x=>o[x]=document.getElementById('r_'+x.replace(/[^A-Z0-9]/g,'_')).value);localStorage.rates=JSON.stringify(o);alert('Rate save aayi');location.hash='';location.reload()}})()</script>
 
 
-<script>setInterval(()=>{let R=JSON.parse(localStorage.bb_rates||'{}');let M={KGSMA:'KGSMA/916',AKGSMA:'AKGSMA/916',TRICHUR:'TRICHUR/916',KGSDA:'KGSDA/916',KJF:'KJF/916','18K':'GOLD 18K','14K':'GOLD 14K','9K':'GOLD 9K',SILVER:'SILVER',CLT:'CLT',TCR:'TCR',EKM:'EKM',PGT:'PGT',MUM:'MUM',CBE:'CBE',SLM:'SLM','SILVER/SALEM':'SILVER/SALEM'};Object.keys(M).forEach(k=>{let v=R[k];if(!v)return;let e=[...document.querySelectorAll('_')].find(x=>x.children.length==0&&x.textContent.trim()==M[k]);if(!e)return;let p=e;for(let i=0;i<6&&p;i++){p=p.parentElement;if(!p)break;let n=[...p.querySelectorAll('_')].filter(x=>x.children.length==0&&/^[₹\s]_[\d,]+(\.\d+)?$/.test(x.textContent.trim())&&x.textContent.replace(/\D/g,'').length>=3);if(n.length==2){n[0].textContent=v;n[1].textContent=v_8;break}if(n.length==1){n[0].textContent=v;break}if(n.length>2)break}})},700)</script>
-<script>setInterval(()=>{if(location.hash=='#admin')return;let R=JSON.parse(localStorage.bb_rates||'{}');let L=['CLT','TCR','EKM','PGT','MUM','CBE','SLM','SILVER/SALEM'];document.querySelectorAll('b').forEach(b=>{let k=b.textContent.trim();if(!L.includes(k)||!R[k])return;let s=b.parentElement.querySelectorAll('span');if(s.length)s[s.length-1].textContent='0/'+R[k]})},400)</script>
-<script>window.PR={};fetch('rates.json?t='+Date.now()).then(r=>r.json()).then(j=>window.PR=j);setInterval(()=>{if(location.hash=='#admin')return;let R={...window.PR,...JSON.parse(localStorage.bb_rates||'{}')};document.querySelectorAll('.r').forEach(e=>{let k=e.querySelector('b')?.textContent.trim();let s=e.querySelectorAll('span');if(R[k]&&s.length>1)s[1].textContent=R[k]});let L=['CLT','TCR','EKM','PGT','MUM','CBE','SLM','SILVER/SALEM'];document.querySelectorAll('b').forEach(b=>{let k=b.textContent.trim();if(!L.includes(k)||!R[k])return;let s=b.parentElement.querySelectorAll('span');if(s.length)s[s.length-1].textContent='0/'+R[k]})},400)</script>
-<script>document.addEventListener('click',async e=>{if(location.hash!='#admin'||!e.target.textContent.toLowerCase().includes('save')||window._go)return;e.preventDefault();e.stopPropagation();try{alert('Thudangi');let t=(localStorage.ghtoken||'').trim();let H={Authorization:'Bearer '+t,Accept:'application/vnd.github+json'};let u='https://api.github.com/repos/breeze-bullion/breeze-bullion.github.io/contents/rates.json';let g=await(await fetch(u,{headers:H})).json();alert('File kandu');window._go=1;e.target.click();let r=await fetch(u,{method:'PUT',headers:H,keepalive:true,body:JSON.stringify({message:'rates',content:btoa(localStorage.bb_rates||'{}'),sha:g.sha})});alert(r.ok?'Ellavarude phone-ilum update aakum':'Error '+r.status)}catch(x){alert('Error: '+x.message)}},true)</script>
+<script>setInterval(()=>{let R=JSON.parse(localStorage.rates||'{}');let M={KGSMA:'KGSMA/916',AKGSMA:'AKGSMA/916',TRICHUR:'TRICHUR/916',KGSDA:'KGSDA/916',KJF:'KJF/916','18K':'GOLD 18K','14K':'GOLD 14K','9K':'GOLD 9K',SILVER:'SILVER',CLT:'CLT',TCR:'TCR',EKM:'EKM',PGT:'PGT',MUM:'MUM',CBE:'CBE',SLM:'SLM','SILVER/SALEM':'SILVER/SALEM'};Object.keys(M).forEach(k=>{let v=R[k];if(!v)return;let e=[...document.querySelectorAll('_')].find(x=>x.children.length==0&&x.textContent.trim()==M[k]);if(!e)return;let p=e;for(let i=0;i<6&&p;i++){p=p.parentElement;if(!p)break;let n=[...p.querySelectorAll('_')].filter(x=>x.children.length==0&&/^[₹\s]_[\d,]+(\.\d+)?$/.test(x.textContent.trim())&&x.textContent.replace(/\D/g,'').length>=3);if(n.length==2){n[0].textContent=v;n[1].textContent=v_8;break}if(n.length==1){n[0].textContent=v;break}if(n.length>2)break}})},700)</script>
+<script>setInterval(()=>{if(location.hash=='#admin')return;let R=JSON.parse(localStorage.rates||'{}');let L=['CLT','TCR','EKM','PGT','MUM','CBE','SLM','SILVER/SALEM'];document.querySelectorAll('b').forEach(b=>{let k=b.textContent.trim();if(!L.includes(k)||!R[k])return;let s=b.parentElement.querySelectorAll('span');if(s.length)s[s.length-1].textContent='0/'+R[k]})},400)</script>
+<script>window.PR={};fetch('rates.json?t='+Date.now()).then(r=>r.json()).then(j=>window.PR=j);setInterval(()=>{if(location.hash=='#admin')return;let R={...window.PR,...JSON.parse(localStorage.rates||'{}')};document.querySelectorAll('.r').forEach(e=>{let k=e.querySelector('b')?.textContent.trim();let s=e.querySelectorAll('span');if(R[k]&&s.length>1)s[1].textContent=R[k]});let L=['CLT','TCR','EKM','PGT','MUM','CBE','SLM','SILVER/SALEM'];document.querySelectorAll('b').forEach(b=>{let k=b.textContent.trim();if(!L.includes(k)||!R[k])return;let s=b.parentElement.querySelectorAll('span');if(s.length)s[s.length-1].textContent='0/'+R[k]})},400)</script>
+<script>document.addEventListener('click',async e=>{if(location.hash!='#admin'||!e.target.textContent.toLowerCase().includes('save')||window._go)return;e.preventDefault();e.stopPropagation();try{alert('Thudangi');let t=(localStorage.ghtoken||'').trim();let H={Authorization:'Bearer '+t,Accept:'application/vnd.github+json'};let u='https://api.github.com/repos/breeze-bullion/breeze-bullion.github.io/contents/rates.json';let g=await(await fetch(u,{headers:H})).json();alert('File kandu');window._go=1;e.target.click();let r=await fetch(u,{method:'PUT',headers:H,keepalive:true,body:JSON.stringify({message:'rates',content:btoa(localStorage.rates||'{}'),sha:g.sha})});alert(r.ok?'Ellavarude phone-ilum update aakum':'Error '+r.status)}catch(x){alert('Error: '+x.message)}},true)</script>
 <script>let _a=window.alert;window.alert=m=>{if(['Thudangi','File kandu','Rate save aayi'].includes(m)||String(m).startsWith('Token length')||String(m).startsWith('Status:'))return;_a(m)}</script>
 <script>let _p2=window.prompt,_c2=null,_t2=0;window.prompt=(m,d)=>{if(String(m).toLowerCase().includes('password')&&_c2&&Date.now()-_t2<120000)return _c2;_c2=_p2(m,d);_t2=Date.now();return _c2}</script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -543,7 +497,7 @@ if(k){document.getElementById("ovt").textContent=k=="messages"?"💬 Messages":k
 document.getElementById("ovb").textContent=C[k]||"Udane varum...";ov.style.display="block";return}_al(m)};
 if(location.hash.includes("admin")){
 var p=document.createElement("div");
-p.style="position:fixed;left:10px;right:10px;bottom:10px;background:#111;color:#fff;border:1px solid gold;border-radius:12px;padding:15px;z-index:99998";
+p.style="position:fixed;left:10px;right:10px;bottom:10px;background:#111;color:#fff;border:1px solid gold;border-radius:12px;padding:15px;z-index:100001";
 p.innerHTML='<b style="color:gold">Messages / News / Technical</b><textarea id="am" placeholder="Messages" style="width:100%;height:50px;margin:5px 0"></textarea><textarea id="an" placeholder="News" style="width:100%;height:50px;margin:5px 0"></textarea><textarea id="at" placeholder="Technical Analysis" style="width:100%;height:50px;margin:5px 0"></textarea><button id="as" style="background:gold;border:0;padding:10px 20px;border-radius:8px;font-weight:bold;width:100%">Save &amp; Publish</button>';
 document.body.appendChild(p);
 db.ref("content").once("value",s=>{var v=s.val()||{};am.value=v.messages||"";an.value=v.news||"";at.value=v.technical||""});
@@ -704,8 +658,9 @@ var m=document.createElement('link');m.rel='manifest';m.href='manifest.json';doc
 var f=document.createElement('link');f.rel='icon';f.href='IMG-20261220-WA4430.jpg';document.head.appendChild(f);
 </script>
 <script>
-if(!localStorage.getItem('bb_login')){
+var _lg=localStorage.getItem('bb_login');if(_lg){fetch('https://breeze-bullion-default-rtdb.firebaseio.com/users/'+_lg+'.json?x='+Date.now()).then(function(r){return r.json()}).then(function(v){if(!v){localStorage.removeItem('bb_login');location.reload()}})}if(!localStorage.getItem('bb_login')){
 var d=document.createElement('div');
+d.style.cssText='position:fixed;inset:0;background:#111;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;';
 d.style.cssText='position:fixed;inset:0;z-index:99999;background:#0a0a0a;color:#d4af37;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center';
 d.innerHTML='<img src="IMG-20261220-WA4430.jpg" style="width:110px;border-radius:20px"><h2>BREEZE BULLION</h2><input id="lm" type="tel" placeholder="Mobile Number" style="width:100%;max-width:320px;padding:14px;border-radius:10px;font-size:17px"><input id="lp" type="password" placeholder="Password" style="width:100%;max-width:320px;padding:14px;border-radius:10px;font-size:17px"><button id="lb" style="width:100%;max-width:320px;padding:14px;border-radius:10px;background:#d4af37;border:none;font-weight:bold;font-size:17px">LOGIN</button><div id="le" style="color:#ff6666"></div>';
 document.body.appendChild(d);
@@ -713,7 +668,7 @@ document.getElementById('lb').onclick=function(){
 var m=document.getElementById('lm').value.trim(),p=document.getElementById('lp').value;
 fetch('https://breeze-bullion-default-rtdb.firebaseio.com/users/'+m+'.json')
 .then(r=>r.json()).then(function(v){
-if(v&&String(v)===p){var t=Date.now()+'-'+Math.random();localStorage.setItem('bb_login',m);localStorage.setItem('bb_token',t);fetch('https://breeze-bullion-default-rtdb.firebaseio.com/sessions/'+m+'.json',{method:'PUT',body:JSON.stringify(t)});d.remove();}
+if(v&&String(v)===p){localStorage.setItem('bb_login',m);d.remove();}
 else document.getElementById('le').textContent='Number / Password thettaanu';
 });};
 }
@@ -903,30 +858,14 @@ nl.src=src;
 <script>(function f(){var es=document.querySelectorAll('#ctext'),ts=document.querySelectorAll('#ctitle');es.forEach(function(e,i){var t=ts[i]||ts[0];if(t&&e.textContent.trim()=='Update illa'){var s=t.textContent.toLowerCase(),k=s.includes('tech')?'tech':s.includes('message')?'msg':'news';fetch('https://breeze-bullion-default-rtdb.firebaseio.com/content.json?x='+Date.now()).then(function(r){return r.json()}).then(function(o){if(o&&o[k])e.textContent=o[k]})}});setTimeout(f,500)})()</script>
 <script>
 let ip=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;window.ip=e;showBox('BREEZE App Install Cheyyuka','INSTALL',async()=>{window.ip.prompt();await window.ip.userChoice;hideBox();});});
-function showBox(t,b,fn){if(document.getElementById('ibx'))return;let d=document.createElement('div');d.id='ibx';d.style.cssText='position:fixed;left:15px;right:15px;bottom:80px;background:#111;color:#fff;border:2px solid gold;border-radius:15px;padding:20px;text-align:center;z-index:99999;font-size:20px';d.innerHTML=t+'<br><br><button id="ibtn" style="background:gold;border:0;padding:14px 45px;font-size:20px;font-weight:bold;border-radius:10px">'+b+'</button>';document.body.appendChild(d);document.getElementById('ibtn').onclick=fn;}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;void('BREEZE App Install Cheyyuka','INSTALL',async()=>{ip.prompt();await ip.userChoice;hideBox();});});
+function showBox(t,b,fn){if(document.getElementById('ibx'))return;let d=document.createElement('div');d.id='ibx';d.style.cssText='position:fixed;inset:0;background:#331806;color:#fff;padding:30px;text-align:center;z-index:100001;font-size:24px;font-weight:bold;display:flex;flex-direction:column;align-items:center;justify-content:center';d.innerHTML='<img src="IMG-20261220-WA4430.jpg" style="width:230px;height:230px;border-radius:28px;margin-bottom:22px">'+t+'<br><br><button id="ibtn" style="background:gold;border:0;padding:14px 45px;font-size:20px;font-weight:bold;border-radius:10px">'+b+'</button><br><button onclick="document.getElementById(\'ibx\').remove()" style="margin-top:12px;background:none;border:0;color:#fff;text-decoration:underline;font-size:15px">Skip</button>';document.body.appendChild(d);document.getElementById('ibtn').onclick=fn;}
 function hideBox(){let d=document.getElementById('ibx');if(d)d.remove();}
 if(matchMedia('(display-mode: standalone)').matches&&'Notification'in window&&Notification.permission==='default'){setTimeout(()=>showBox('Notification ON Aakkuka','ALLOW',async()=>{await Notification.requestPermission();hideBox();}),1500);}
 </script>
 <script>
-setTimeout(()=>{if(!matchMedia('(display-mode: standalone)').matches){showBox('BREEZE App Install Cheyyuka','INSTALL',async()=>{if(ip){window.ip.prompt();await window.ip.userChoice;hideBox();}else{alert('Mukalile 3 dot menu adichu Install app adikkuka');}});}},2000);
+setTimeout(()=>{if(!matchMedia('(display-mode: standalone)').matches){void('BREEZE App Install Cheyyuka','INSTALL',async()=>{if(ip){ip.prompt();await ip.userChoice;hideBox();}else{alert('Mukalile 3 dot menu adichu Install app adikkuka');}});}},2000);
 </script>
-<script>
-setTimeout(function(){
-var d=document.createElement('div');
-d.style.cssText='position:fixed;left:12px;right:12px;bottom:85px;background:#111;color:#fff;border:1px solid gold;border-radius:14px;padding:14px;z-index:99999;font-family:sans-serif';
-d.innerHTML='<b>BREEZE App Install Cheyyuka</b><br><br><button id="instBtn" style="background:gold;border:0;padding:10px 22px;border-radius:8px;font-weight:bold">INSTALL</button> <button onclick="this.parentNode.remove()" style="padding:10px">Close</button>';
-document.body.appendChild(d);
-document.getElementById('instBtn').onclick=function(){alert('iPhone: Share button > Add to Home Screen\nAndroid: 3 dot menu > Install app');};
-},1500);
-</script>
-<script>
-setInterval(function(){
-if(document.getElementById('instBox'))return;
-var d=document.createElement('div');d.id='instBox';
-d.style.cssText='position:fixed;left:12px;right:12px;bottom:85px;background:#111;color:#fff;border:2px solid gold;border-radius:14px;padding:14px;z-index:2147483647;font-family:sans-serif';
-d.innerHTML='<b>BREEZE App Install Cheyyuka</b><br><br><button style="background:gold;border:0;padding:10px 22px;border-radius:8px;font-weight:bold" onclick="alert(\'iPhone: Share > Add to Home Screen\\nAndroid: 3 dot > Install app\')">INSTALL</button>';
-document.body.appendChild(d);
-},1000);
-</script>
-<script>setInterval(function(){try{var o=JSON.parse(localStorage.bb_rates||'{}');var g=o.TCR||o.EKM||o.PGT||o['TCR/EKM/PGT'];document.querySelectorAll('div').forEach(function(d){if(d.children.length<2)return;var a=d.children[0].textContent.trim(),b=d.children[1];if(!/^\d+\/\d+$/.test(b.textContent.trim()))return;if(a=='CLT'&&o.CLT)b.textContent='0/'+o.CLT;if((a=='TCR'||a=='EKM'||a=='PGT')&&g)b.textContent='0/'+g})}catch(e){}},300)</script>
+
+<script>if(!matchMedia("(display-mode: standalone)").matches){var g=document.createElement('div');g.id='gate1';g.style.cssText='position:fixed;inset:0;background:#331806;color:#fff;z-index:100002;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:24px;font-weight:bold;text-align:center;padding:30px';g.innerHTML='<img src="IMG-20261218-WA3361.jpg" style="width:230px;height:230px;border-radius:28px;margin-bottom:28px"><button id="gbtn" style="margin-top:22px;background:gold;color:#000;border:none;padding:16px 36px;border-radius:14px;font-size:19px;font-weight:bold">INSTALL APP</button><br><button id="gcont" style="margin-top:16px;background:transparent;color:#fff;border:1px solid #ffffff88;padding:12px 30px;border-radius:14px;font-size:16px">Continue</button>';document.body.appendChild(g);document.getElementById('gcont').onclick=()=>{g.remove()};document.getElementById('gbtn').onclick=async()=>{if(typeof installPrompt!=='undefined'&&installPrompt){installPrompt.prompt();await installPrompt.userChoice;location.reload()}else alert('Chrome menu > Install app / Add to Home screen')}}</script></body>
+</html>
