@@ -1419,6 +1419,18 @@ bbPanel2.style.display='none';bbApplyRates();bbApplyLocal();alert('Saved ✅');
 };
 
  }; </script><script>if(!matchMedia("(display-mode: standalone)").matches){var g=document.createElement('div');g.id='gate1';g.style.cssText='position:fixed;inset:0;background:#331806;color:#fff;z-index:100002;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:24px;font-weight:bold;text-align:center;padding:30px';g.innerHTML='<img src="IMG-20261218-WA3361.jpg" style="width:230px;height:230px;border-radius:28px;margin-bottom:28px"><button id="gbtn" style="margin-top:22px;background:gold;color:#000;border:none;padding:16px 36px;border-radius:14px;font-size:19px;font-weight:bold">INSTALL APP</button><br><button id="gcont" style="margin-top:16px;background:transparent;color:#fff;border:1px solid #ffffff88;padding:12px 30px;border-radius:14px;font-size:16px">Continue</button>';document.body.appendChild(g);document.getElementById('gcont').onclick=()=>{g.remove()};document.getElementById('gbtn').onclick=async()=>{if(typeof installPrompt!=='undefined'&&installPrompt){installPrompt.prompt();await installPrompt.userChoice;location.reload()}else alert('Chrome menu > Install app / Add to Home screen')}}</script>
+<style>
+#loginBox{background:radial-gradient(circle at top,#2a2100,#000 65%)!important}
+#loginBox>div{background:rgba(20,20,20,.92)!important;border:1px solid rgba(212,175,55,.55)!important;border-radius:24px!important;padding:34px 26px!important;box-shadow:0 24px 60px rgba(0,0,0,.75)!important;max-width:360px!important;width:88%!important}
+#loginBox input{width:100%!important;box-sizing:border-box!important;background:#0d0d0d!important;color:#fff!important;border:1px solid #444!important;border-radius:14px!important;padding:15px!important;margin:8px 0!important;font-size:16px!important;outline:none!important}
+#loginBox input:focus{border-color:#d4af37!important;box-shadow:0 0 0 3px rgba(212,175,55,.18)!important}
+#loginBox button{width:100%!important;background:linear-gradient(135deg,#f6d365,#b8860b)!important;color:#111!important;border:0!important;border-radius:14px!important;padding:15px!important;font-size:17px!important;font-weight:800!important;letter-spacing:.5px!important;margin-top:12px!important}
+#ibx{left:18px!important;right:18px!important;bottom:24px!important;background:rgba(17,17,17,.97)!important;border:1px solid rgba(212,175,55,.7)!important;border-radius:24px!important;padding:28px 22px!important;box-shadow:0 24px 60px rgba(0,0,0,.8)!important;font-family:Arial,sans-serif!important}
+#ibtn{display:block!important;width:100%!important;background:linear-gradient(135deg,#f6d365,#b8860b)!important;color:#111!important;border:0!important;padding:16px!important;font-size:17px!important;font-weight:800!important;border-radius:14px!important;letter-spacing:.5px!important}
+</style>
+<script>
+window.addEventListener('appinstalled',()=>{setTimeout(()=>{hideBox();if('Notification' in window&&Notification.permission==='default'){showBox('BREEZE<br><small>Rate alerts kittan notification ON aakkuka</small>','ALLOW NOTIFICATION',async()=>{await Notification.requestPermission();hideBox();});}},600);});
+</script>
 </body></html>
 <script>load();setInterval(load,60000);if(location.hash!='#admin'){var s=document.createElement('style');s.textContent='.adm,#admDiv,#bbk,div:has(>#bbk){display:none!important}';document.head.appendChild(s)}</script><template>
 <script>setInterval(function(){try{bbRates={}}catch(e){}localStorage.removeItem('bb_rates');var i=document.querySelector('input[placeholder="Key paste cheyyu"]');if(i)i.parentElement.style.display='none'},200)</script>
