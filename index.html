@@ -1146,33 +1146,6 @@ goldMenu.style.cssText='position:fixed;top:14px;left:14px;z-index:9999;backgroun
 goldMenu.onclick=()=>{if(menuBtns[0])menuBtns[0].click()};
 document.body.appendChild(goldMenu);
 </script><script>
-let logoImg=document.querySelector('header img')||document.querySelector('img');
-if(logoImg) logoImg.style.marginLeft='55px';
-</script><script>
-if(logoImg){
-logoImg.style.marginLeft='0';
-logoImg.style.position='fixed';
-logoImg.style.top='6px';
-logoImg.style.right='55px';
-logoImg.style.zIndex='9998';
-}
-</script><script>
-if(logoImg) logoImg.style.right='-25px';
-</script><script>
-if(logoImg){
-logoImg.style.right='auto';
-logoImg.style.left='50%';
-logoImg.style.transform='translateX(-50%)';
-logoImg.style.top='38px';
-}
-</script><script>
-if(logoImg){
-logoImg.style.width='150px';
-logoImg.style.height='auto';
-logoImg.style.left='36%';
-logoImg.style.top='5px';
-}
-</script><script>
 var hd=document.querySelector('header');
 if(hd){hd.style.height='115px';hd.style.position='relative';}
 var tp=document.querySelector('.top');
@@ -1213,28 +1186,6 @@ if(typeof nh2!=='undefined'){
 nh2.style.width='100vw';nh2.style.maxWidth='100vw';
 var ct2=nh2.children[1];
 ct2.style.right='12px';ct2.style.width='42%';
-}
-</script><script>
-if(logoImg){
-logoImg.style.mixBlendMode='screen';
-logoImg.style.filter='brightness(1.15) contrast(1.1)';
-}
-</script><script>
-if(logoImg){
-logoImg.style.mixBlendMode='normal';
-logoImg.style.filter='none';
-var im=new Image();
-im.onload=function(){
-var c=document.createElement('canvas');c.width=im.width;c.height=im.height;
-var x=c.getContext('2d');x.drawImage(im,0,0);
-var d=x.getImageData(0,0,c.width,c.height),p=d.data;
-for(var i=0;i<p.length;i+=4){
-if(p[i+1]<85)p[i+3]=0;
-}
-x.putImageData(d,0,0);
-logoImg.src=c.toDataURL();
-};
-im.src=logoImg.src;
 }
 </script><script>
 document.querySelectorAll('marquee').forEach(function(m){m.style.display='none';if(m.parentElement)m.parentElement.style.display='none';});
