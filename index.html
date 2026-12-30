@@ -18,7 +18,7 @@ document.body.appendChild(b);
 async function subscribePush(){
   try{
     const reg = await navigator.serviceWorker.ready;
-    const key = await (await fetch('https://app.breezebullion.in/vapid-public')).text();
+    const key = (await (await fetch('https://app.breezebullion.in/vapid-public')).json()).key;
     const pad = '='.repeat((4 - key.length % 4) % 4);
     const raw = atob((key + pad).replace(/-/g,'+').replace(/_/g,'/'));
     const appKey = Uint8Array.from([...raw].map(c => c.charCodeAt(0)));
