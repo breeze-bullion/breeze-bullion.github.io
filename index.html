@@ -14,7 +14,28 @@ installPrompt=null;
 };
 document.body.appendChild(b);
 });
-</script><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}</script><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b0b0f"><script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+</script><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}</script><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b0b0f"><script>
+async function subscribePush(){
+  try{
+    const reg = await navigator.serviceWorker.ready;
+    const key = await (await fetch('https://app.breezebullion.in/vapid-public')).text();
+    const pad = '='.repeat((4 - key.length % 4) % 4);
+    const raw = atob((key + pad).replace(/-/g,'+').replace(/_/g,'/'));
+    const appKey = Uint8Array.from([...raw].map(c => c.charCodeAt(0)));
+    let sub = await reg.pushManager.getSubscription();
+    if (sub) { try { await sub.unsubscribe(); } catch(e){} }
+    sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:appKey});
+    await fetch('https://app.breezebullion.in/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(sub)});
+  }catch(e){ console.log('push', e); }
+}
+window.subscribePush = subscribePush;
+if ('Notification' in window && Notification.permission === 'granted') subscribePush();
+document.addEventListener('click', async () => {
+  if ('Notification' in window && Notification.permission === 'default') {
+    if (await Notification.requestPermission() === 'granted') subscribePush();
+  }
+}, {once:true});
+</script>
 <script>
 window.OneSignalDeferred=window.OneSignalDeferred||[];
 OneSignalDeferred.push(async function(OneSignal){
