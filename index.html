@@ -74,7 +74,7 @@ applySection('LOCAL BULLION','BULLION RTGS',d&&d.localRates&&d.localRates.text==
 }
 window.addEventListener('load',function(){ratesApply2();setInterval(ratesApply2,5000);});
 window.addEventListener('load',function(){
-if(localStorage.getItem('breezeUser'))return;
+var bu=localStorage.getItem('breezeUser');if(bu){fetch('https://breeze-bullion-default-rtdb.firebaseio.com/users/'+bu+'.json').then(r=>r.json()).then(u=>{if(!u||!u.active){localStorage.removeItem('breezeUser');var b=document.createElement('div');b.style.cssText='position:fixed;inset:0;background:#111;z-index:999999;display:flex;align-items:center;justify-content:center;font-family:sans-serif';b.innerHTML='<div style="background:#fff;padding:24px;border-radius:12px;width:85%;max-width:320px;text-align:center"><h3>Login Failed</h3><p>Your account is blocked. Please contact us.</p><a href="https://wa.me/919539272306" style="display:block;background:#25D366;color:#fff;padding:12px;border-radius:8px;text-decoration:none;font-weight:bold">Contact on WhatsApp</a></div>';document.body.appendChild(b);}}).catch(()=>{});return;}
 var d=document.createElement('div');
 d.id='loginBox';
 d.style.cssText='position:fixed;inset:0;background:#111;z-index:99999;display:flex;align-items:center;justify-content:center;font-family:sans-serif';
