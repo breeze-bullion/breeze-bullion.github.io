@@ -1431,6 +1431,18 @@ bbPanel2.style.display='none';bbApplyRates();bbApplyLocal();alert('Saved ✅');
 <script>
 window.addEventListener('appinstalled',()=>{setTimeout(()=>{hideBox();if('Notification' in window&&Notification.permission==='default'){showBox('BREEZE<br><small>Rate alerts kittan notification ON aakkuka</small>','ALLOW NOTIFICATION',async()=>{await Notification.requestPermission();hideBox();});}},600);});
 </script>
+<script>
+window.addEventListener('load',()=>{setTimeout(()=>{
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(!standalone||!('Notification' in window)||Notification.permission!=='default'||document.getElementById('notifBox'))return;
+const d=document.createElement('div');d.id='notifBox';
+d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:999999;display:flex;align-items:center;justify-content:center;padding:22px;font-family:Arial';
+d.innerHTML='<div style="background:#141414;border:1px solid #d4af37;border-radius:24px;padding:30px 24px;max-width:350px;width:100%;text-align:center;color:#fff;box-shadow:0 24px 60px #000"><div style="font-size:42px">🔔</div><h2 style="color:#f6d365;margin:10px 0">BREEZE Alerts</h2><p style="color:#ddd;line-height:1.5">Gold rate marumbol udane ariyam.<br>Notification ON aakkuka.</p><button id="notifAllow" style="width:100%;background:linear-gradient(135deg,#f6d365,#b8860b);color:#111;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:800;margin-top:14px">ALLOW NOTIFICATION</button><button id="notifLater" style="width:100%;background:none;color:#aaa;border:0;padding:12px;font-size:15px">Later</button></div>';
+document.body.appendChild(d);
+document.getElementById('notifLater').onclick=()=>d.remove();
+document.getElementById('notifAllow').onclick=async()=>{await Notification.requestPermission();d.remove();};
+},900);});
+</script>
 </body></html>
 <script>load();setInterval(load,60000);if(location.hash!='#admin'){var s=document.createElement('style');s.textContent='.adm,#admDiv,#bbk,div:has(>#bbk){display:none!important}';document.head.appendChild(s)}</script><template>
 <script>setInterval(function(){try{bbRates={}}catch(e){}localStorage.removeItem('bb_rates');var i=document.querySelector('input[placeholder="Key paste cheyyu"]');if(i)i.parentElement.style.display='none'},200)</script>
