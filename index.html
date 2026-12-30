@@ -1362,7 +1362,7 @@ if(!bbRates[l])return;
 document.querySelectorAll('*').forEach(function(e){
 if(e.children.length||e.textContent.trim()!==l)return;
 var row=e;
-for(var k=0;k<5&&row;k++){
+for(var k=0;k<2&&row;k++){
 var nums=[];
 row.querySelectorAll('*').forEach(function(x){if(!x.children.length&&/^\d+$/.test(x.textContent.trim()))nums.push(x);});
 if(nums.length>=2){nums[0].textContent=bbRates[l];nums[1].textContent=bbRates[l]*8;break;}
@@ -1399,7 +1399,7 @@ if(!bbRates[l])return;
 document.querySelectorAll('*').forEach(function(e){
 if(e.children.length||e.textContent.trim()!==l)return;
 var row=e;
-for(var k=0;k<5&&row;k++){
+for(var k=0;k<2&&row;k++){
 var done=false;
 row.querySelectorAll('*').forEach(function(x){if(!x.children.length&&/^\d+\/\d+$/.test(x.textContent.trim())){x.textContent='0/'+bbRates[l];done=true;}});
 if(done)break;
