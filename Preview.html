@@ -1,19 +1,8 @@
 <script>
-fetch('index.html?v='+Date.now()).then(r=>r.text()).then(t=>{
-let L=String.fromCharCode(60);
-let p=t.split(L+'!DOCTYPE');
-let i=p[0].indexOf("var bu=localStorage");
-let login=p[0].slice(p[0].lastIndexOf(L+'script>',i),p[0].indexOf(L+'/script>',i)+9);
-let li=t.indexOf('Live Support');
-let h=t.slice(t.lastIndexOf(L+'header',li),t.indexOf(L+'/header>',li)+9).replace('font-size:11px','font-size:15px').replace('font-size:17px','font-size:18px').replace('width:180px','width:210px');
-let s=(L+'!DOCTYPE'+p[5]).replace(L+'/template>','').replace(/<div style="background:#2e1709;color:#fff;display:flex[\s\S]*?<\/div><\/div>/,'').replace(L+'body>',L+'body>')+p[0];
-document.open();document.write(s);document.close();
-let sc=document.createElement('script');
-sc.textContent=`setInterval(()=>{document.body.style.paddingTop='0';document.querySelectorAll('div').forEach(e=>{let cs=getComputedStyle(e);if(cs.position=='fixed'&&cs.top=='0px'&&e.textContent.includes('9074232130'))e.style.display='none';});if(document.getElementById('bbLogout2'))return;let n=[...document.querySelectorAll('div,a,li,button')].find(e=>!e.children[3]&&e.textContent.trim().endsWith('News'));if(!n)return;let b=n.cloneNode(false);b.id='bbLogout2';b.textContent='🚪 Logout';b.style.cssText+=';cursor:pointer;color:#ff6b6b!important;display:block';b.onclick=()=>{['bb_login','bb_token','breezeUser','bbk','bk2'].forEach(k=>localStorage.removeItem(k));location.reload();};n.parentNode.insertBefore(b,n.nextSibling);},1000);
-async function subscribePush(){try{const reg=await navigator.serviceWorker.ready;const key=(await(await fetch('https://app.breezebullion.in/vapid-public')).json()).key;const pad='='.repeat((4-key.length%4)%4);const raw=atob((key+pad).replace(/-/g,'+').replace(/_/g,'/'));const appKey=Uint8Array.from([...raw].map(c=>c.charCodeAt(0)));let sub=await reg.pushManager.getSubscription();if(sub){try{await sub.unsubscribe()}catch(e){}}sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:appKey});await fetch('https://app.breezebullion.in/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(sub)});}catch(e){console.log('push',e)}}
-window.subscribePush=subscribePush;
-if('Notification' in window&&Notification.permission==='granted')subscribePush();
-document.addEventListener('click',async()=>{if('Notification' in window&&Notification.permission==='default'){if(await Notification.requestPermission()==='granted')subscribePush();}},{once:true});`;
-document.body.appendChild(sc);
-});
+document.body.style.margin='0';
+let f=document.createElement('iframe');
+f.src='index.html?v='+Date.now();
+f.style.cssText='width:100%;height:100vh;border:0';
+document.body.appendChild(f);
+f.onload=()=>setInterval(()=>{try{let d=f.contentDocument;d.querySelectorAll('div').forEach(e=>{let cs=d.defaultView.getComputedStyle(e);if(cs.position=='fixed'&&cs.top=='0px'&&e.textContent.includes('9074232130'))e.style.display='none';});d.body.style.paddingTop='0';}catch(e){}},500);
 </script>
