@@ -9,7 +9,7 @@ let f=document.createElement('iframe');
 f.src='index.html?v='+Date.now();
 f.style.cssText='width:100%;height:100vh;border:0;display:block';
 document.body.appendChild(f);
-f.onload=()=>setInterval(()=>{try{let d=f.contentDocument;d.querySelectorAll('div').forEach(e=>{let cs=d.defaultView.getComputedStyle(e);if(cs.position=='fixed'&&cs.top=='0px'&&e.textContent.includes('9074232130'))e.style.display='none';});d.body.style.paddingTop='0';if(!d.getElementById('fix')){let s=d.createElement('style');s.id='fix';s.textContent='*{transition:none!important;animation-delay:0s!important}';d.head.appendChild(s);}}catch(e){}},500);
+f.onload=()=>setInterval(()=>{try{let d=f.contentDocument;d.querySelectorAll('div').forEach(e=>{let cs=d.defaultView.getComputedStyle(e);if(cs.position=='fixed'&&cs.top=='0px'&&e.textContent.includes('9074232130'))e.style.display='none';});d.body.style.paddingTop='0';if(!d.getElementById('fix')){let s=d.createElement('style');s.id='fix';s.textContent='*{transition:none!important;animation-delay:0s!important}[class*=menu] span,[class*=burger] span,[class*=ham] span{transform:none!important;opacity:1!important;display:block!important}';d.head.appendChild(s);}}catch(e){}},500);
 </script>
 </body>
 </html>
