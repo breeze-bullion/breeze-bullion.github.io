@@ -1,7 +1,8 @@
 <script>
 fetch('index.html?v='+Date.now()).then(r=>r.text()).then(t=>{
 let p=t.split('<!DOCTYPE');
-let s=p[0]+'<!DOCTYPE'+p[1]+p[5].slice(p[5].indexOf('</html>')+7);
+let sc5=[...p[5].matchAll(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g)].map(m=>m[0]).join('');
+let s=p[0]+'<!DOCTYPE'+p[1]+sc5+p[5].slice(p[5].indexOf('</html>')+7);
 document.open();document.write(s);document.close();
 let sc=document.createElement('script');
 sc.textContent=`setInterval(()=>{let e=document.getElementById('early');if(e)e.remove();},500);
