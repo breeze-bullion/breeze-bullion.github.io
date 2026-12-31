@@ -7,6 +7,5 @@ f.src='index.html?v='+Date.now();
 f.style.cssText='width:100%;height:100vh;border:0;display:block';
 document.body.appendChild(f);
 f.onload=()=>setInterval(()=>{try{let d=f.contentDocument;d.querySelectorAll('div').forEach(e=>{let cs=d.defaultView.getComputedStyle(e);if(cs.position=='fixed'&&cs.top=='0px'&&e.textContent.includes('9074232130'))e.style.display='none';});d.body.style.paddingTop='0';}catch(e){}},500);
-d.querySelectorAll('*').forEach(e=>{let c=(e.className||'').toString().toLowerCase();if((c.includes('menu')||c.includes('burger')||c.includes('ham'))&&d.defaultView.getComputedStyle(e).position=='fixed')e.style.position='absolute';});
 };
 </script>
