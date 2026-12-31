@@ -3,15 +3,15 @@ fetch('index.html?v='+Date.now()).then(r=>r.text()).then(t=>{
 let p=t.split('<!DOCTYPE');
 let i=p[0].indexOf("var bu=localStorage");
 let login=p[0].slice(p[0].lastIndexOf('<script>',i),p[0].indexOf('</script>',i)+9);
-let h=p[1].slice(p[1].indexOf('<header'),p[1].indexOf('</header>')+9);
-let s=('<!DOCTYPE'+p[5]).replace('</template>','').replace('<body>','<body>'+h)+login;
+let h=p[1].slice(p[1].indexOf('<header'),p[1].indexOf('</header>')+9).replace('font-size:11px','font-size:15px').replace('font-size:17px','font-size:18px').replace('width:180px','width:210px');
+let s=('<!DOCTYPE'+p[5]).replace('</template>','').replace(/<div style="background:#2e1709;color:#fff;display:flex[\s\S]*?<\/div><\/div>/,'').replace('<body>','<body>'+h)+login;
 document.open();document.write(s);document.close();
 let sc=document.createElement('script');
-sc.textContent=`setInterval(()=>{document.body.style.paddingTop='0';document.querySelectorAll('div').forEach(e=>{let cs=getComputedStyle(e);if(e.textContent.includes('9074232130')&&e.children.length<4)e.style.display='none';if(cs.position=='fixed'&&cs.top=='0px'&&e.textContent.includes('9539272306'))e.style.display='none';});if(document.getElementById('bbLogout2'))return;let n=[...document.querySelectorAll('div,a,li,button')].find(e=>e.children.length<3&&e.textContent.trim().endsWith('News'));if(!n)return;let b=n.cloneNode(false);b.id='bbLogout2';b.textContent='🚪 Logout';b.style.cssText+=';cursor:pointer;color:#ff6b6b!important;display:block';b.onclick=()=>{['bb_login','bb_token','breezeUser','bbk','bk2'].forEach(k=>localStorage.removeItem(k));location.reload();};n.parentNode.insertBefore(b,n.nextSibling);},1000);
+sc.textContent=`setInterval(()=>{document.body.style.paddingTop='0';document.querySelectorAll('div').forEach(e=>{let cs=getComputedStyle(e);if(cs.position=='fixed'&&cs.top=='0px'&&e.textContent.includes('9539272306'))e.style.display='none';});if(document.getElementById('bbLogout2'))return;let n=[...document.querySelectorAll('div,a,li,button')].find(e=>e.children.length<3&&e.textContent.trim().endsWith('News'));if(!n)return;let b=n.cloneNode(false);b.id='bbLogout2';b.textContent='🚪 Logout';b.style.cssText+=';cursor:pointer;color:#ff6b6b!important;display:block';b.onclick=()=>{['bb_login','bb_token','breezeUser','bbk','bk2'].forEach(k=>localStorage.removeItem(k));location.reload();};n.parentNode.insertBefore(b,n.nextSibling);},1000);
 async function subscribePush(){try{const reg=await navigator.serviceWorker.ready;const key=(await(await fetch('https://app.breezebullion.in/vapid-public')).json()).key;const pad='='.repeat((4-key.length%4)%4);const raw=atob((key+pad).replace(/-/g,'+').replace(/_/g,'/'));const appKey=Uint8Array.from([...raw].map(c=>c.charCodeAt(0)));let sub=await reg.pushManager.getSubscription();if(sub){try{await sub.unsubscribe()}catch(e){}}sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:appKey});await fetch('https://app.breezebullion.in/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(sub)});}catch(e){console.log('push',e)}}
 window.subscribePush=subscribePush;
 if('Notification' in window&&Notification.permission==='granted')subscribePush();
 document.addEventListener('click',async()=>{if('Notification' in window&&Notification.permission==='default'){if(await Notification.requestPermission()==='granted')subscribePush();}},{once:true});`;
 document.body.appendChild(sc);
 });
-</script>
+                                   </script>
