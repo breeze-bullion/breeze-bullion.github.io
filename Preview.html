@@ -1,0 +1,13 @@
+<script>
+fetch('index.html?v='+Date.now()).then(r=>r.text()).then(t=>{
+let s=t.slice(t.lastIndexOf('<!DOCTYPE'));
+s=s.replace('</template>','');
+document.open();document.write(s);document.close();
+let sc=document.createElement('script');
+sc.textContent=`async function subscribePush(){try{const reg=await navigator.serviceWorker.ready;const key=(await(await fetch('https://app.breezebullion.in/vapid-public')).json()).key;const pad='='.repeat((4-key.length%4)%4);const raw=atob((key+pad).replace(/-/g,'+').replace(/_/g,'/'));const appKey=Uint8Array.from([...raw].map(c=>c.charCodeAt(0)));let sub=await reg.pushManager.getSubscription();if(sub){try{await sub.unsubscribe()}catch(e){}}sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:appKey});await fetch('https://app.breezebullion.in/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(sub)});}catch(e){console.log('push',e)}}
+window.subscribePush=subscribePush;
+if('Notification' in window&&Notification.permission==='granted')subscribePush();
+document.addEventListener('click',async()=>{if('Notification' in window&&Notification.permission==='default'){if(await Notification.requestPermission()==='granted')subscribePush();}},{once:true});`;
+document.body.appendChild(sc);
+});
+</script>
