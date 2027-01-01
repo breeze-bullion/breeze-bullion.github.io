@@ -1786,7 +1786,7 @@ let gs=parseFloat(a[g+2].textContent),ss=parseFloat(a[s+2].textContent);
 let feb=Math.round(gs*INR/31.1035*10*1.1577);
 let mar=Math.round(ss*INR/31.1035*1000*1.1881);
 a[f+1].textContent=feb-26;a[f+2].textContent=feb;
-a[m+1].textContent=mar-54;a[m+2].textContent=mar;
+a[m+1].textContent=mar-54;a[m+2].textContent=mar;document.getElementById('mcxP').textContent=feb;document.getElementById('mcxSP').textContent=mar;
 },300);
 </script>
 <script>
@@ -1869,3 +1869,21 @@ document.body.appendChild(d);
 },1000);
 </script>
 <script>document.addEventListener('click',function(e){if(e.target.textContent.includes('MCX')){setTimeout(function(){var c=document.getElementById('mcxCard');if(c)c.scrollIntoView({behavior:'smooth',block:'center'})},300)}})</script>
+<script>
+var d=document.createElement('div');
+d.id='mcxPage';
+d.style.cssText='display:none;position:fixed;inset:0;background:#111;color:#fff;z-index:9999;padding:20px';
+d.innerHTML='<button onclick="document.getElementById(\'mcxPage\').style.display=\'none\'">Close</button><h3>MCX</h3><table width="100%"><tr><td>GOLD FEB</td><td id="pg">...</td><td id="pgc"></td></tr><tr><td>SILVER MARCH</td><td id="ps">...</td><td id="psc"></td></tr></table>';
+document.body.appendChild(d);
+setInterval(function(){
+var a=document.getElementById('mcxP'),b=document.getElementById('mcxSP');
+if(a)pg.textContent=a.textContent;
+if(b)ps.textContent=b.textContent;
+var c=document.getElementById('mcxC'),e=document.getElementById('mcxSC');
+if(c)pgc.textContent=c.textContent;
+if(e)psc.textContent=e.textContent;
+},1000);
+document.addEventListener('click',function(e){
+if(e.target.textContent.includes('MCX')&&e.target.textContent.length<60)d.style.display='block';
+});
+</script>
