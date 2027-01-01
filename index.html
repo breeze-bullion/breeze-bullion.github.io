@@ -1452,6 +1452,41 @@ setInterval(function(){function f(id){var es=document.querySelectorAll('[id="'+i
 function menuMcxLoad(){fetch('https://breeze-rate2.anees-blaze.workers.dev/?t='+Date.now()).then(r=>r.json()).then(j=>{var p=document.getElementById('menuMcxP'),q=document.getElementById('menuMcxSP');if(p&&j.gold)p.textContent=j.gold.ltp;if(q&&j.silver)q.textContent=j.silver.ltp}).catch(e=>{})}
 setInterval(menuMcxLoad,3000);menuMcxLoad();
 </script>
+<script>
+(function(){
+var items=[['crude','MCX Crude'],['aluminium','MCX Aluminium'],['copper','MCX Copper'],['nickel','MCX Nickel'],['naturalgas','MCX Natural Gas'],['zinc','MCX Zinc']];
+function build(){
+ var ref=document.getElementById('mcxSP'); if(!ref) return false;
+ if(document.getElementById('mcx_crude')) return true;
+ var card=ref.closest('.liveCard')||ref.parentElement;
+ var box=card.parentElement;
+ items.forEach(function(it){
+  var d=document.createElement('div'); d.className='liveCard';
+  d.innerHTML='<div>'+it[1]+'</div><b id="mcx_'+it[0]+'">...</b><span id="mcxc_'+it[0]+'"></span>';
+  box.appendChild(d);
+ });
+ return true;
+}
+var old={};
+async function load(){
+ try{
+  var r=await fetch('https://breeze-rate2.anees-blaze.workers.dev/?t='+Date.now());
+  var d=await r.json();
+  build();
+  items.forEach(function(it){
+   var v=d[it[0]]&&d[it[0]].ltp; if(!v) return;
+   var e=document.getElementById('mcx_'+it[0]); if(e)e.textContent=v.toLocaleString('en-IN');
+   var c=document.getElementById('mcxc_'+it[0]);
+   if(c&&old[it[0]]!=null){var diff=v-old[it[0]];c.textContent=(diff>=0?'+':'')+diff.toFixed(2);c.style.color=diff>=0?'#2ecc71':'#e74c3c';}
+   old[it[0]]=v;
+  });
+  var g=document.getElementById('menuMcxP'); if(g&&d.gold)g.textContent=d.gold.ltp.toLocaleString('en-IN');
+  var sv=document.getElementById('menuMcxSP'); if(sv&&d.silver)sv.textContent=d.silver.ltp.toLocaleString('en-IN');
+ }catch(e){}
+}
+build(); load(); setInterval(load,5000);
+})();
+</script>
 </body></html>
 <script>load();setInterval(load,60000);if(location.hash!='#admin'){var s=document.createElement('style');s.textContent='.adm,#admDiv,#bbk,div:has(>#bbk){display:none!important}';document.head.appendChild(s)}</script><template>
 <script>setInterval(function(){try{bbRates={}}catch(e){}localStorage.removeItem('bb_rates');var i=document.querySelector('input[placeholder="Key paste cheyyu"]');if(i)i.parentElement.style.display='none'},200)</script>
