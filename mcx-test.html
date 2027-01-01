@@ -1897,3 +1897,7 @@ document.addEventListener('click',function(e){
 if(e.target.textContent.includes('MCX')&&e.target.textContent.length<60)d.style.display='block';
 });
 </script>
+<script>
+function menuMcxLoad2(){fetch('https://breezebullion-mcx.breezebullion.workers.dev/?t='+Date.now()).then(r=>r.json()).then(j=>{var p=document.getElementById('menuMcxP'),q=document.getElementById('menuMcxSP');if(p&&j.gold)p.textContent=j.gold.ltp;if(q&&j.silver)q.textContent=j.silver.ltp}).catch(e=>{})}
+setInterval(menuMcxLoad2,3000);menuMcxLoad2();
+</script>
