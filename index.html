@@ -1498,11 +1498,12 @@ d.style.cssText='display:flex;justify-content:space-between;padding:6px 2px';
 d.innerHTML='<span>'+x[0]+'</span><b id="menu_'+x[1]+'">--</b>';
 b.appendChild(d);
 });
+try{var c=JSON.parse(localStorage.getItem('mcxR')||'{}');items.forEach(function(x){var e=document.getElementById('menu_'+x[1]);if(e&&c[x[1]])e.textContent=c[x[1]]})}catch(e){}
 }
 function tick(){
 rows();
 fetch('https://breeze-rate2.anees-blaze.workers.dev/?t='+Date.now())
-.then(function(r){return r.json()}).then(function(d){rows();
+.then(function(r){return r.json()}).then(function(d){try{var o={};items.forEach(function(x){if(d[x[1]])o[x[1]]=d[x[1]].ltp});localStorage.setItem('mcxR',JSON.stringify(o))}catch(e){}rows();
 var g=document.getElementById('menuMcxP');
 if(g&&d.gold)g.textContent=d.gold.ltp.toLocaleString('en-IN');
 var s=document.getElementById('menuMcxSP');
@@ -1978,11 +1979,12 @@ d.style.cssText='display:flex;justify-content:space-between;padding:6px 2px';
 d.innerHTML='<span>'+x[0]+'</span><b id="menu_'+x[1]+'">--</b>';
 b.appendChild(d);
 });
+try{var c=JSON.parse(localStorage.getItem('mcxR')||'{}');items.forEach(function(x){var e=document.getElementById('menu_'+x[1]);if(e&&c[x[1]])e.textContent=c[x[1]]})}catch(e){}
 }
 function tick(){
 rows();
 fetch('https://breeze-rate2.anees-blaze.workers.dev/?t='+Date.now())
-.then(function(r){return r.json()}).then(function(d){rows();
+.then(function(r){return r.json()}).then(function(d){try{var o={};items.forEach(function(x){if(d[x[1]])o[x[1]]=d[x[1]].ltp});localStorage.setItem('mcxR',JSON.stringify(o))}catch(e){}rows();
 var g=document.getElementById('menuMcxP');
 if(g&&d.gold)g.textContent=d.gold.ltp.toLocaleString('en-IN');
 var s=document.getElementById('menuMcxSP');
