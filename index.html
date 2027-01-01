@@ -1936,3 +1936,4 @@ if(e.target.textContent.includes('MCX')&&e.target.textContent.length<60)d.style.
 function menuMcxLoad2(){fetch('https://breeze-rate2.anees-blaze.workers.dev/?t='+Date.now()).then(r=>r.json()).then(j=>{var p=document.getElementById('menuMcxP'),q=document.getElementById('menuMcxSP');if(p&&j.gold)p.textContent=j.gold.ltp;if(q&&j.silver)q.textContent=j.silver.ltp}).catch(e=>{})}
 setInterval(menuMcxLoad2,3000);menuMcxLoad2();
 </script>
+<script>setTimeout(function(){var e=document.getElementById('menuMcxP');if(e)e.textContent='TEST123';},1000);</script>
