@@ -1454,8 +1454,8 @@ if(!febBox){febBox=document.createElement('div');febBox.style.cssText='padding:8
 febBox.style.display='block';
 let upd=function(){
 let a=[...document.querySelectorAll('*')].filter(x=>x.children.length==0);
-let f=a.findIndex(x=>x.textContent.trim()=='GOLD (FEB)');
-let m=a.findIndex(x=>x.textContent.trim()=='SILVER (MAR)');
+let f=a.findIndex(x=>x.textContent.trim()=='GOLD (FEB)'&&/\d/.test(a[a.indexOf(x)+1].textContent));
+let m=a.findIndex(x=>x.textContent.trim()=='SILVER (MAR)'&&/\d/.test(a[a.indexOf(x)+1].textContent));
 if(f>=0&&m>=0)febBox.innerHTML='GOLD (FEB) '+a[f+1].textContent+' / '+a[f+2].textContent+'<br>SILVER (MAR) '+a[m+1].textContent+' / '+a[m+2].textContent;
 };
 upd();setInterval(upd,1000);
