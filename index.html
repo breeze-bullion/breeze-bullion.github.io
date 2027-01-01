@@ -1937,3 +1937,33 @@ function menuMcxLoad2(){fetch('https://breeze-rate2.anees-blaze.workers.dev/?t='
 setInterval(menuMcxLoad2,3000);menuMcxLoad2();
 </script>
 <script>setTimeout(function(){var e=document.getElementById('menuMcxP');if(e)e.textContent='TEST123';},1000);</script>
+<script>
+(function(){
+var items=[['CRUDE OIL','crude'],['ALUMINIUM','aluminium'],['COPPER','copper'],['NICKEL','nickel'],['NATURAL GAS','naturalgas'],['ZINC','zinc']];
+function rows(){
+var b=document.getElementById('menuMcxBox'); if(!b)return;
+items.forEach(function(x){
+if(document.getElementById('menu_'+x[1]))return;
+var d=document.createElement('div');
+d.style.cssText='display:flex;justify-content:space-between;padding:6px 2px';
+d.innerHTML='<span>'+x[0]+'</span><b id="menu_'+x[1]+'">--</b>';
+b.appendChild(d);
+});
+}
+function tick(){
+rows();
+fetch('https://breeze-rate2.anees-blaze.workers.dev/?t='+Date.now())
+.then(function(r){return r.json()}).then(function(d){
+var g=document.getElementById('menuMcxP');
+if(g&&d.gold)g.textContent=d.gold.ltp.toLocaleString('en-IN');
+var s=document.getElementById('menuMcxSP');
+if(s&&d.silver)s.textContent=d.silver.ltp.toLocaleString('en-IN');
+items.forEach(function(x){
+var e=document.getElementById('menu_'+x[1]);
+if(e&&d[x[1]])e.textContent=d[x[1]].ltp.toLocaleString('en-IN');
+});
+}).catch(function(){});
+}
+tick(); setInterval(tick,5000);
+})();
+</script>
