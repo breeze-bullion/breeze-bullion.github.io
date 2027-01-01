@@ -1055,7 +1055,7 @@ render()}catch(e){setTimeout(load,3000)}}
 function live(){[['XAUUSD','g'],['XAGUSD','s']].forEach(function(x){fetch('https://biquote.io/api/'+x[0]).then(function(r){return r.json()}).then(function(d){if(x[1]=='g')GP=+d.bid;else SP=+d.bid;hl[x[1]]={h:+d.high,l:+d.low};render()}).catch(function(){})});setTimeout(live,1000)}
 function liveInr(){fetch('inr.json?t='+Date.now()).then(function(r){return r.json()}).then(function(d){inr=+d.p;hl.i={h:+d.h,l:+d.l};render()}).catch(function(){});setTimeout(liveInr,60000)}
 liveInr();
-function mcxLive(){fetch('https://breeze-rate.anees-blaze.workers.dev/').then(function(r){return r.json()}).then(function(d){MCX=d;render()}).catch(function(){});setTimeout(mcxLive,2000)}mcxLive();
+function mcxLive(){fetch('https://breeze-rate2.anees-blaze.workers.dev/').then(function(r){return r.json()}).then(function(d){MCX=d;render()}).catch(function(){});setTimeout(mcxLive,2000)}mcxLive();
 async function fetchRates(){try{
 var res=await fetch(DB+'/rates.json?t='+Date.now());var d=await res.json();
 if(d&&d.k22){var old=r.k22;r=d;localStorage.setItem('bk2',JSON.stringify(r));show();
@@ -1449,7 +1449,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('#bmenu a')
 setInterval(function(){function f(id){var es=document.querySelectorAll('[id="'+id+'"]');for(var i=0;i<es.length;i++)if(/[0-9]/.test(es[i].textContent))return es[i].textContent;return null}var p=document.getElementById('menuMcxP'),q=document.getElementById('menuMcxSP'),g=(typeof MCX!=='undefined'&&MCX.gold)?MCX.gold.ltp:f('mcxP'),v=(typeof MCX!=='undefined'&&MCX.silver)?MCX.silver.ltp:f('mcxSP');if(p&&g)p.textContent=g;if(q&&v)q.textContent=v},500);
 </script>
 <script>
-function menuMcxLoad(){fetch('https://breeze-rate.anees-blaze.workers.dev/?t='+Date.now()).then(r=>r.json()).then(j=>{var p=document.getElementById('menuMcxP'),q=document.getElementById('menuMcxSP');if(p&&j.gold)p.textContent=j.gold.ltp;if(q&&j.silver)q.textContent=j.silver.ltp}).catch(e=>{})}
+function menuMcxLoad(){fetch('https://breeze-rate2.anees-blaze.workers.dev/?t='+Date.now()).then(r=>r.json()).then(j=>{var p=document.getElementById('menuMcxP'),q=document.getElementById('menuMcxSP');if(p&&j.gold)p.textContent=j.gold.ltp;if(q&&j.silver)q.textContent=j.silver.ltp}).catch(e=>{})}
 setInterval(menuMcxLoad,3000);menuMcxLoad();
 </script>
 </body></html>
@@ -1741,7 +1741,7 @@ if(b>s){a[i+1].textContent=(s-0.01).toFixed(2);a[i+2].textContent=(b-0.01).toFix
 </script>
 <script>
 let INR=92.385;
-async function getINR(){try{let r=await fetch('https://breeze-rate.anees-blaze.workers.dev/');let d=await r.json();let v=d.usdinr?.ltp||d.usdinr||d.inr?.ltp||d.inr;if(v>80&&v<110)INR=+v}catch(e){}}
+async function getINR(){try{let r=await fetch('https://breeze-rate2.anees-blaze.workers.dev/');let d=await r.json();let v=d.usdinr?.ltp||d.usdinr||d.inr?.ltp||d.inr;if(v>80&&v<110)INR=+v}catch(e){}}
 getINR();setInterval(getINR,60000);
 setInterval(()=>{
 let a=[...document.querySelectorAll('*')].filter(e=>e.children.length==0&&e.textContent.trim());
@@ -1898,6 +1898,6 @@ if(e.target.textContent.includes('MCX')&&e.target.textContent.length<60)d.style.
 });
 </script>
 <script>
-function menuMcxLoad2(){fetch('https://breeze-rate.anees-blaze.workers.dev/?t='+Date.now()).then(r=>r.json()).then(j=>{var p=document.getElementById('menuMcxP'),q=document.getElementById('menuMcxSP');if(p&&j.gold)p.textContent=j.gold.ltp;if(q&&j.silver)q.textContent=j.silver.ltp}).catch(e=>{})}
+function menuMcxLoad2(){fetch('https://breeze-rate2.anees-blaze.workers.dev/?t='+Date.now()).then(r=>r.json()).then(j=>{var p=document.getElementById('menuMcxP'),q=document.getElementById('menuMcxSP');if(p&&j.gold)p.textContent=j.gold.ltp;if(q&&j.silver)q.textContent=j.silver.ltp}).catch(e=>{})}
 setInterval(menuMcxLoad2,3000);menuMcxLoad2();
 </script>
