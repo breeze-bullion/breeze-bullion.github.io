@@ -300,7 +300,7 @@ o.innerHTML='<button style="float:right;font-size:20px;padding:8px 16px" onclick
 document.body.appendChild(o);
 });
 },true);
-</script><style>#mynotif4{opacity:0;animation:nf 0s 2s forwards}@keyframes nf{to{opacity:1}}#admDiv,#adm{display:none!important}</style><script>window._realSI=window.setInterval;window._q=[];window.setInterval=function(f,t){window._q.push([f,t]);return 0};setTimeout(function(){window.setInterval=window._realSI;window._q.forEach(function(x){try{window._realSI(x[0],x[1])}catch(e){}})},3000);</script><script>window._realSI(function(){document.querySelectorAll('button,a').forEach(function(e){if(e.textContent.trim().endsWith('Admin'))e.style.display='none'})},300);</script><script>
+</script><style>#mynotif4{opacity:0;animation:nf 0s 2s forwards}@keyframes nf{to{opacity:1}}#admDiv,#adm{display:none!important}</style><script>window._realSI=window.setInterval;window._q=[];window.setInterval=function(f,t){window._q.push([f,t]);return 0};setTimeout(function(){window.setInterval=window._realSI;window._q.forEach(function(x){try{window._realSI(x[0],x[1])}catch(e){}})},300);</script><script>window._realSI(function(){document.querySelectorAll('button,a').forEach(function(e){if(e.textContent.trim().endsWith('Admin'))e.style.display='none'})},300);</script><script>
 if(location.hash=='#admin'){
 var x=document.createElement('div');
 x.style.cssText='position:fixed;inset:0;z-index:100001;background:#111;color:#d4af37;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px';
@@ -475,7 +475,7 @@ html body #adm:target{display:block!important;position:fixed!important;top:0!imp
 </style><style>
 #adm{display:none!important;position:fixed!important;top:0!important;left:0!important;width:100%!important;background:#fff!important;z-index:2147483647!important;padding:20px!important}
 </style>
-<template></template><script>window.setInterval=window._realSI;</script><script>let _p3=window.prompt,_c3=null,_t3=0;window.prompt=(m,d)=>{if(String(m).toLowerCase().includes('password')&&_c3&&Date.now()-_t3<120000)return _c3;_c3=_p3(m,d);_t3=Date.now();return _c3}</script><!DOCTYPE html><html><head><script>window.ip=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.ip=e})</script><meta charset="UTF-8">
+<template></template><script>window.setInterval=window._realSI;</script><script>let _p3=window.prompt,_c3=null,_t3=0;window.prompt=(m,d)=>{if(String(m).toLowerCase().includes('password')&&_c3&&Date.now()-_t3<120000)return _c3;_c3=_p3(m,d);_t3=Date.now();return _c3}</script><!DOCTYPE html><html><head><script>window._bbP=(window._bbP?window._bbP.then(function(d){window._bbP=null;if(!d)throw 0;return d}):fetch('https://breeze-rate2.anees-blaze.workers.dev/?t='+Date.now()).then(function(r){return r.json()})).catch(function(){return null});</script><script>window.ip=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.ip=e})</script><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>BREEZE BULLION</title>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#3b2d1a">
 <style>
@@ -1054,7 +1054,7 @@ render()}catch(e){setTimeout(load,3000)}}
 function live(){[['XAUUSD','g'],['XAGUSD','s']].forEach(function(x){fetch('https://biquote.io/api/'+x[0]).then(function(r){return r.json()}).then(function(d){if(x[1]=='g')GP=+d.bid;else SP=+d.bid;hl[x[1]]={h:+d.high,l:+d.low};render()}).catch(function(){})});setTimeout(live,1000)}
 function liveInr(){fetch('inr.json?t='+Date.now()).then(function(r){return r.json()}).then(function(d){inr=+d.p;hl.i={h:+d.h,l:+d.l};render()}).catch(function(){});setTimeout(liveInr,60000)}
 liveInr();
-function mcxLive(){fetch('https://breeze-rate2.anees-blaze.workers.dev/?t='+Date.now()).then(function(r){return r.json()}).then(function(d){MCX=d;render()}).catch(function(){});setTimeout(mcxLive,2000)}mcxLive();
+function mcxLive(){(window._bbP?window._bbP.then(function(d){window._bbP=null;if(!d)throw 0;return d}):fetch('https://breeze-rate2.anees-blaze.workers.dev/?t='+Date.now()).then(function(r){return r.json()})).then(function(d){MCX=d;render()}).catch(function(){});setTimeout(mcxLive,2000)}mcxLive();
 async function fetchRates(){try{
 var res=await fetch(DB+'/rates.json?t='+Date.now());var d=await res.json();
 if(d&&d.k22){var old=r.k22;r=d;localStorage.setItem('bk2',JSON.stringify(r));show();
@@ -1502,8 +1502,7 @@ try{var c=JSON.parse(localStorage.getItem('mcxR')||'{}');items.forEach(function(
 }
 function tick(){
 rows();
-fetch('https://breeze-rate2.anees-blaze.workers.dev/?t='+Date.now())
-.then(function(r){return r.json()}).then(function(d){try{var o={};items.forEach(function(x){if(d[x[1]])o[x[1]]=d[x[1]].ltp});localStorage.setItem('mcxR',JSON.stringify(o))}catch(e){}rows();
+(window._bbP?window._bbP.then(function(d){window._bbP=null;if(!d)throw 0;return d}):fetch('https://breeze-rate2.anees-blaze.workers.dev/?t='+Date.now()).then(function(r){return r.json()})).then(function(d){try{var o={};items.forEach(function(x){if(d[x[1]])o[x[1]]=d[x[1]].ltp});localStorage.setItem('mcxR',JSON.stringify(o))}catch(e){}rows();
 var g=document.getElementById('menuMcxP');
 if(g&&d.gold)g.textContent=d.gold.ltp.toLocaleString('en-IN');
 var s=document.getElementById('menuMcxSP');
@@ -1983,8 +1982,7 @@ try{var c=JSON.parse(localStorage.getItem('mcxR')||'{}');items.forEach(function(
 }
 function tick(){
 rows();
-fetch('https://breeze-rate2.anees-blaze.workers.dev/?t='+Date.now())
-.then(function(r){return r.json()}).then(function(d){try{var o={};items.forEach(function(x){if(d[x[1]])o[x[1]]=d[x[1]].ltp});localStorage.setItem('mcxR',JSON.stringify(o))}catch(e){}rows();
+(window._bbP?window._bbP.then(function(d){window._bbP=null;if(!d)throw 0;return d}):fetch('https://breeze-rate2.anees-blaze.workers.dev/?t='+Date.now()).then(function(r){return r.json()})).then(function(d){try{var o={};items.forEach(function(x){if(d[x[1]])o[x[1]]=d[x[1]].ltp});localStorage.setItem('mcxR',JSON.stringify(o))}catch(e){}rows();
 var g=document.getElementById('menuMcxP');
 if(g&&d.gold)g.textContent=d.gold.ltp.toLocaleString('en-IN');
 var s=document.getElementById('menuMcxSP');
